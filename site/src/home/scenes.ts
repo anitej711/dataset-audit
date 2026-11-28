@@ -1,5 +1,5 @@
 // Home page motion, all anime.js v4 (MIT): the hero intro and draggable ball, two scroll-linked scenes (a passing
-// move that ends in a goal; famous match balls splitting open into one another), and the league grid. Each function only
+// move that ends in a goal and a "SIUUUU"; three match balls splitting open into one another), and the league grid. Each function only
 // touches elements inside the element it's given; HomePage runs them inside an anime scope and reverts it on unmount.
 import { animate } from "animejs/animation";
 import { createTimeline } from "animejs/timeline";
@@ -109,6 +109,79 @@ function kicker(letters: HTMLElement[], ball: HTMLElement) {
   };
 }
 
+type Box = { l: number; t: number; r: number; b: number };
+
+/**
+ * Puts "kick me!" in the first free spot near the ball's resting place (above it, then to its left, then below; never
+ * over the title or the buttons) and draws a hand-drawn arrow from the words to the edge of the ball, so it points at
+ * the ball whatever the window size. Coordinates are the hero's, in px.
+ */
+function placeKickHint(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement) {
+  const text = hint.querySelector<HTMLElement>(".kick-hint__text")!;
+  const svg = hint.querySelector<SVGSVGElement>(".kick-hint__arrow")!;
+  const [line, head] = all<SVGPathElement>(svg, ".kick-hint__line");
+  const h = hero.getBoundingClientRect();
+  const W = ball.offsetWidth;
+  const bx = ball.offsetLeft;
+  const by = ball.offsetTop;
+  const cx = bx + W / 2;
+  const cy = by + W / 2;
+  const tw = text.offsetWidth;
+  const th = text.offsetHeight;
+  const pad = 10;
+  const blockers: Box[] = all(hero, ".hl, .eyebrow, .hero-x__sub, .hero-x__actions, .scroll-cue").map((el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top };
+  });
+  const free = ({ x, y }: { x: number; y: number }) =>
+    x >= pad &&
+    y >= pad &&
+    x + tw <= h.width - pad &&
+    y + th <= h.height - pad &&
+    !blockers.some((b) => x < b.r + pad && x + tw > b.l - pad && y < b.b + pad && y + th > b.t - pad);
+  const spots = [
+    { x: cx - tw - W * 0.2, y: by - th - W * 0.55 }, // above, to the left
+    { x: cx - tw / 2, y: by - th - W * 0.6 }, // straight above
+    { x: bx - tw - W * 0.8, y: cy - th - W * 0.35 }, // to the left
+    { x: cx - tw / 2, y: by + W + W * 0.5 }, // below
+    { x: bx - tw - W * 0.8, y: by + W + W * 0.2 }, // below, to the left
+  ];
+  const at = spots.find(free) ?? spots[0]!;
+  text.style.left = `${at.x}px`;
+  text.style.top = `${at.y}px`;
+
+  // From the side of the words that faces the ball, to just short of the ball's edge.
+  const tx = at.x + tw / 2;
+  const ty = at.y + th / 2;
+  const dx = cx - tx;
+  const dy = cy - ty;
+  const vertical = Math.abs(dy) * tw > Math.abs(dx) * th;
+  const sx = vertical ? tx + dx * 0.15 : tx + Math.sign(dx) * (tw / 2 + 6);
+  const sy = vertical ? ty + Math.sign(dy) * (th / 2 + 6) : ty + dy * 0.15;
+  const len = Math.hypot(cx - sx, cy - sy);
+  const ux = (cx - sx) / len;
+  const uy = (cy - sy) / len;
+  const ex = cx - ux * W * 0.62;
+  const ey = cy - uy * W * 0.62;
+  // Bow the line outwards (towards the right, away from the title) for a hand-drawn swoop.
+  let nx = -uy;
+  let ny = ux;
+  if (nx < 0) [nx, ny] = [-nx, -ny];
+  const bow = Math.min(60, len * 0.35);
+  const c1x = sx + (ex - sx) * 0.2 + nx * bow;
+  const c1y = sy + (ey - sy) * 0.2 + ny * bow;
+  const c2x = sx + (ex - sx) * 0.8 + nx * bow * 0.5;
+  const c2y = sy + (ey - sy) * 0.8 + ny * bow * 0.5;
+  const f = (n: number) => n.toFixed(1);
+  line!.setAttribute("d", `M${f(sx)} ${f(sy)}C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(ex)} ${f(ey)}`);
+  // Arrowhead: two short strokes back from the tip, either side of the line's final direction.
+  const ang = Math.atan2(ey - c2y, ex - c2x);
+  const hl = Math.max(10, Math.min(18, W * 0.2));
+  const wing = (a: number) => `${f(ex - hl * Math.cos(ang + a))} ${f(ey - hl * Math.sin(ang + a))}`;
+  head!.setAttribute("d", `M${wing(0.5)}L${f(ex)} ${f(ey)}L${wing(-0.5)}`);
+  svg.setAttribute("viewBox", `0 0 ${f(h.width)} ${f(h.height)}`);
+}
+
 /**
  * On arrival the ball rolls in from the left along the bottom of FOOTBALL (each letter hops as it passes), then bounces
  * to its resting place, where a hand-drawn "kick me!" arrow points at it. From then on it can be grabbed and thrown;
@@ -119,12 +192,18 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
   const word = all(hero, ".hero-line:not(.hero-line--accent) .hl");
   const kick = kicker(all(hero, ".hl"), ball);
   const W = ball.offsetWidth;
+  let gone = false;
   // Park the ball off the left edge (the hero clips it) until the letters have landed.
   set(ball, { x: -ball.offsetLeft - W * 2 });
+  // The note is placed from the ball's resting place; again once the handwriting font arrives, and on resize.
+  const place = () => {
+    if (hint && !gone) placeKickHint(hero, ball, hint);
+  };
+  void document.fonts?.ready.then(place);
+  window.addEventListener("resize", place);
 
   let drag: ReturnType<typeof createDraggable> | null = null;
   let tl: ReturnType<typeof createTimeline> | null = null;
-  let gone = false;
   const enableDrag = () => {
     if (gone) return;
     let grabbed = false;
@@ -160,6 +239,7 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
     const dur = Math.max(900, Math.min(1700, dist / 0.85));
     const turns = Math.round(dist / (Math.PI * W));
     set(ball, { x: startX - restX, y: rollY - restY });
+    place();
     tl = createTimeline({ onComplete: enableDrag });
     tl.add(ball, { x: endX - restX, duration: dur, ease: "inOut(1.3)", onUpdate: kick }, 0)
       .add(inner, { rotate: [0, turns * 360], duration: dur, ease: "inOut(1.3)" }, 0)
@@ -184,6 +264,7 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
   });
   return () => {
     gone = true;
+    window.removeEventListener("resize", place);
     window.clearTimeout(t);
     tl?.cancel();
     drag?.revert();
@@ -194,6 +275,9 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
 
 const linked = (section: HTMLElement) =>
   onScroll({ target: section, enter: "top top", leave: "bottom bottom", sync: 0.5 });
+
+/** Ends a scroll timeline at `at`, so whatever finished before then stays on screen for the rest of the scroll. */
+const holdUntil = (tl: ReturnType<typeof createTimeline>, at: number) => tl.add({ v: 0 }, { v: 1, duration: 1 }, at);
 
 const capIn = (tl: ReturnType<typeof createTimeline>, el: Element[], at: number) =>
   tl.add(el, { opacity: [0, 1], y: [40, 0], duration: 70, ease: "out(2)" }, at);
@@ -221,7 +305,23 @@ export function pitchScene(section: HTMLElement, counters: Counter[]) {
   capIn(tl, cap(3), 740);
   tl.add(all(svg, ".net-line"), { x: [0, 7], duration: 50, delay: stagger(3), ease: "out(2)" }, 780)
     .add(all(svg, ".net-line"), { x: [7, 0], duration: 90, delay: stagger(3), ease: "outElastic(1, .4)" }, 830)
-    .add(all(section, ".goal-l"), { opacity: [0, 1], scale: [2.6, 1], duration: 90, delay: stagger(14), ease: "out(3)" }, 790);
+    .add(all(section, ".goal-l"), { opacity: [0, 1], scale: [2.6, 1], duration: 70, delay: stagger(10), ease: "out(3)" }, 785)
+    // Then the celebration: GOAL blows away and SIUUUU jumps in, letter by letter.
+    .add(all(section, ".goal-l"), { opacity: [1, 0], scale: [1, 1.5], y: ["0%", "-30%"], duration: 40, delay: stagger(5) }, 895)
+    .add(
+      all(section, ".siu-l"),
+      {
+        opacity: [0, 1],
+        y: ["70%", "0%"],
+        scale: [0.3, 1],
+        rotate: () => [random(-25, 25), 0],
+        duration: 70,
+        delay: stagger(9),
+        ease: "outBack(2.2)",
+      },
+      910,
+    );
+  holdUntil(tl, 1130);
 
   counters.forEach((c, i) => {
     const { o, write } = counterTween(c);
@@ -232,50 +332,50 @@ export function pitchScene(section: HTMLElement, counters: Counter[]) {
 }
 
 /**
- * Scene 2: famous match balls, one after another. Scrolling splits each ball into six slices that fly apart, and the
- * next ball spins up out of the middle; the crowd story's captions run alongside.
+ * Scene 2: three match balls, one per caption. Scrolling splits each ball into six slices that fly apart while the
+ * next ball spins up out of the middle, and the caption beside it changes with it.
  */
 export function ballScene(section: HTMLElement, counters: Counter[]) {
   const balls = all<SVGGElement>(section, ".ballx");
   const labels = all(section, ".ball-label");
   const tl = createTimeline({ defaults: { ease: "linear" }, autoplay: linked(section) });
   const cap = (n: number) => all(section, `.cap-${n}`);
-  const step = 560 / Math.max(1, balls.length - 1);
-  for (let k = 0; k < balls.length - 1; k++) {
-    const at = 110 + k * step;
+  const n = balls.length;
+  const span = 1000 / n; // each ball (and its caption) gets an equal share of the scroll
+  capIn(tl, cap(1), 30);
+  for (let k = 0; k < n - 1; k++) {
+    const at = (k + 1) * span - 60;
     const slices = all<SVGGElement>(balls[k]!, ".wedge");
+    // Slice i spans the angles from -90deg + 60deg * i; it flies out along the middle of that span.
+    const dir = (i: number) => -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / slices.length;
     // Swap the whole ball for its six slices just as it starts to split (and back, scrolling up).
     tl.add(all(balls[k]!, ".ball-whole"), { opacity: [1, 0], duration: 1 }, at)
-      .add(all(balls[k]!, ".wedges"), { opacity: [0, 1], duration: 1 }, at);
-    // Slice i spans the angles from -90° + 60°·i; it flies out along the middle of that span.
-    const dir = (i: number) => -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / slices.length;
-    tl.add(
-      slices,
-      {
-        x: (_t: unknown, i = 0) => [0, Math.cos(dir(i)) * 75],
-        y: (_t: unknown, i = 0) => [0, Math.sin(dir(i)) * 75],
-        rotate: (_t: unknown, i = 0) => [0, i % 2 ? 30 : -30],
-        opacity: [1, 0],
-        duration: 80,
-        ease: "in(1.5)",
-      },
-      at,
-    )
-      .add(balls[k + 1]!, { opacity: [0, 1], scale: [0.3, 1], rotate: [-150, 0], duration: 95, ease: "out(2)" }, at + 22)
-      .add(labels[k]!, { opacity: [1, 0], y: [0, -14], duration: 30 }, at)
-      .add(labels[k + 1]!, { opacity: [0, 1], y: [14, 0], duration: 40 }, at + 55);
+      .add(all(balls[k]!, ".wedges"), { opacity: [0, 1], duration: 1 }, at)
+      .add(
+        slices,
+        {
+          x: (_t: unknown, i = 0) => [0, Math.cos(dir(i)) * 75],
+          y: (_t: unknown, i = 0) => [0, Math.sin(dir(i)) * 75],
+          rotate: (_t: unknown, i = 0) => [0, i % 2 ? 30 : -30],
+          opacity: [1, 0],
+          duration: 90,
+          ease: "in(1.5)",
+        },
+        at,
+      )
+      .add(balls[k + 1]!, { opacity: [0, 1], scale: [0.3, 1], rotate: [-150, 0], duration: 100, ease: "out(2)" }, at + 25)
+      .add(labels[k]!, { opacity: [1, 0], y: [0, -14], duration: 35 }, at)
+      .add(labels[k + 1]!, { opacity: [0, 1], y: [14, 0], duration: 45 }, at + 60);
+    capOut(tl, cap(k + 1), at - 10);
+    capIn(tl, cap(k + 2), at + 70);
   }
-  capIn(tl, cap(1), 40);
-  capOut(tl, cap(1), 590);
-  capIn(tl, cap(2), 630);
-  capOut(tl, cap(2), 840);
-  capIn(tl, cap(3), 880);
 
   counters.forEach((c, i) => {
     const { o, write } = counterTween(c);
     write();
-    tl.add(o, { p: [0, 1], duration: 120, onUpdate: write, onRender: write }, [60, 650][i] ?? 60);
+    tl.add(o, { p: [0, 1], duration: 120, onUpdate: write, onRender: write }, [50, span + 30][i] ?? 50);
   });
+  holdUntil(tl, 1000);
   return tl;
 }
 

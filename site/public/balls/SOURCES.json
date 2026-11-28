@@ -1,0 +1,45 @@
+{
+ "note": "Ball photos from Wikimedia Commons, cut out along the ball and resized. Nike and Adidas logos are trademarks of their owners, shown only to identify each ball's maker.",
+ "balls": {
+  "tango": {
+   "file": "Adidas Tango.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Adidas_Tango.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "author": "Warren Rohner from Cape Town, South Africa",
+   "changes": "cropped to the ball, background removed, resized"
+  },
+  "merlin": {
+   "file": "2019 Nike Merlin CBF.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:2019_Nike_Merlin_CBF.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "Ik ben groot",
+   "changes": "cropped to the ball, background removed, resized"
+  },
+  "alrihla": {
+   "file": "Al-Rihla.jpg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Al-Rihla.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "HyperionLEO",
+   "changes": "cropped to the ball, background removed, resized"
+  }
+ },
+ "brands": {
+  "nike": {
+   "file": "Logo NIKE.svg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg",
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Carolyn Davidson, Nike"
+  },
+  "adidas": {
+   "file": "Adidas Logo.svg",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg",
+   "licence": "Public domain",
+   "licence_url": null,
+   "author": "Adidas"
+  }
+ }
+}

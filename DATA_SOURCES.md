@@ -29,6 +29,13 @@ as trademarks of their owners. The rest are public domain or CC BY-SA (5 crests;
 Every file's article, file page, licence and author is in `site/public/crests/SOURCES.json`; every club, matched or
 not, is in `reports/logos.md`.
 
+## 4. Wikimedia Commons — match-ball photos and maker logos (home page images only)
+
+Three photos of match balls (Adidas Tango, Nike Merlin, Adidas Al Rihla), CC BY-SA 2.0 / 4.0, cut out from their
+backgrounds by `tools/fetch_balls.py`; each is credited (author and licence) under the ball and, with links, in the
+footer, and listed in `site/public/balls/SOURCES.json`. The Nike and Adidas logos are public-domain files on Commons but
+trademarks of their owners, shown only to identify each ball's maker.
+
 ## Freshness: historical, refreshed, and *not* live
 
 | Data | Status | How it updates |

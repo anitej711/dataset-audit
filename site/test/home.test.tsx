@@ -1,6 +1,6 @@
 // Home page: the league-wide numbers it quotes, and that it renders (in its static, reduced-motion form).
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 import type { LeagueFile, SiteIndex } from "../src/data/types";
@@ -62,22 +62,34 @@ describe("home page render", () => {
   });
 });
 
-describe("ball drawings", () => {
-  it("draws six balls from both makers with clean path data", async () => {
+describe("match balls", () => {
+  it("has three photos from both makers, each with its file, logo and the credit SOURCES.json gives", async () => {
     const { BALLS } = await import("../src/home/balls");
-    expect(BALLS).toHaveLength(6);
-    expect(new Set(BALLS.map((b) => b.maker))).toEqual(new Set(["Adidas", "Nike"]));
+    const pub = join(__dirname, "..", "public");
+    const sources = JSON.parse(readFileSync(join(pub, "balls", "SOURCES.json"), "utf8")) as {
+      balls: Record<string, { file_page: string; licence: string; licence_url: string; author: string }>;
+    };
+    expect(BALLS).toHaveLength(3);
+    expect(new Set(BALLS.map((b) => b.maker))).toEqual(new Set(["adidas", "nike"]));
     for (const b of BALLS) {
-      expect(b.shapes.length, b.key).toBeGreaterThan(5);
-      for (const s of b.shapes) expect(s.d, b.key).not.toMatch(/NaN|Infinity|undefined/);
+      expect(existsSync(join(pub, "balls", `${b.key}.webp`)), b.key).toBe(true);
+      expect(existsSync(join(pub, "brands", `${b.maker}.png`)), b.maker).toBe(true);
+      const src = sources.balls[b.key]!;
+      expect(b.credit.filePage).toBe(src.file_page);
+      expect(b.credit.licence).toBe(src.licence);
+      expect(b.credit.licenceUrl).toBe(src.licence_url);
+      expect(src.author.startsWith(b.credit.author), b.key).toBe(true);
     }
   });
 
-  it("lists every ball in the static (reduced-motion) page", () => {
+  it("lists every ball, with its credit, in the static (reduced-motion) page", async () => {
+    const { BALLS } = await import("../src/home/balls");
     const html = renderToString(<HomePage />);
-    for (const name of ["Adidas Telstar", "Adidas Tango", "Nike Total 90 Aerow", "Adidas Jabulani", "Adidas Brazuca", "Nike Flight"]) {
-      expect(html).toContain(name);
+    for (const b of BALLS) {
+      expect(html).toContain(b.name);
+      expect(html).toContain(`Photo: ${b.credit.author}, ${b.credit.licence}`);
     }
     expect(html).not.toContain("kick me");
+    expect(html).not.toContain("SIUUUU");
   });
 });

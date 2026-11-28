@@ -60,6 +60,8 @@ checked for every pair of clubs in `test/pair.test.ts`).
 pointer passes), then two scroll-linked scenes, then the league picker. Once the letters land, a ball rolls in from
 the left along the bottom of FOOTBALL, knocking each letter into a hop as it passes, and bounces to its resting place,
 where a hand-drawn arrow and "kick me!" (Caveat, SIL OFL 1.1, via `@fontsource/caveat`) are drawn in pointing at it.
+The words go in the first free spot near the ball (never over the title or buttons) and the arrow is drawn from them to
+the ball's edge in code (`placeKickHint`), so it points at the ball at any window size.
 From then on it can be grabbed and thrown, and any letter it touches hops the same way (`heroBall` in `scenes.ts`;
 the hit test sweeps the ball's path between frames, so a fast throw can't skip a letter).
 
@@ -71,12 +73,18 @@ along its top edge, and the grass fades out as it scrolls up. Scenes are anime.j
 with `sync`) on pinned stages:
 
 1. **The pitch:** the markings draw themselves, the players arrive, and a passing move is played upfield along an SVG
-   path into the net ("GOAL"), while captions count up the number of games, clubs and leagues.
-2. **The balls:** six famous match balls, Adidas and Nike, from the 1970 Telstar to the 2020 Nike Flight, on the left;
-   scrolling splits each ball into six slices that fly apart while the next one spins up out of the middle. The crowd
-   story runs on the right: the league-wide home edge normally, then in 2020/21 behind closed doors. The balls are our
-   own simplified drawings (`balls.ts`: patterns laid out on a sphere and projected), not official artwork, and are
-   computed when the chunk loads, so no artwork ships in the bundle.
+   path into the net: "GOAL", which then blows away for "SIUUUU". Captions count up the number of games, clubs and
+   leagues.
+2. **The balls:** three real match balls, one per caption: the Adidas Tango (1978 World Cup), a 2019 Nike Merlin and
+   the Adidas Al Rihla (2022 World Cup), each under its maker's logo. Scrolling splits each ball into six slices that
+   fly apart while the next spins up out of the middle. The crowd story runs alongside: the league-wide home edge
+   normally, then in 2020/21 behind closed doors, then "Your club?". The photos come from Wikimedia Commons (CC BY-SA),
+   cut out along the ball by `python tools/fetch_balls.py` into `public/balls/` (credits and licences in
+   `public/balls/SOURCES.json`, under each ball and in the footer); the Nike and Adidas logos (`public/brands/`) are
+   their trademarks.
+
+Both scenes hold their final state for the last stretch of the scroll, so the last caption (and SIUUUU) stays on
+screen before the scene moves on.
 
 Every number is computed in the browser from the league files (`summary.ts`, tested in `test/home.test.tsx`): games
 in completed seasons, home and away points per game, the 2020/21 home edge, and whether 2020/21 really was the lowest
@@ -84,7 +92,7 @@ season. Each league card leads with the league's name, its country and flag in t
 inline SVG flags, `src/components/Flag.tsx`) and a large logo on a light plate; the cards ripple in from the centre
 and tilt toward the pointer, the plate lifting off the card. The page is its own chunk (anime.js aside); the plain
 league picker shows while it loads. With reduced motion it is an ordinary page: the drawings appear finished, the
-six balls are shown side by side and every caption is listed.
+three balls are shown side by side and every caption is listed.
 
 ## Plain language and animation
 

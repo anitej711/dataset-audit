@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { api, useResource } from "../data/api";
 import { href, useRoute } from "../router";
 import { fmtDate } from "../lib/format";
+import { BALLS } from "../home/balls";
 
 export const FRESHNESS = "Refreshed historical data (updated weekly), not live scores";
 
@@ -143,7 +144,24 @@ export function Footer() {
             Club crests and league logos come from Wikipedia and Wikimedia Commons (
             <a href={`${import.meta.env.BASE_URL}crests/SOURCES.json`}>sources and licences</a>). They are trademarks of
             their owners, shown only to identify them. Clubs without one get a generated shield in approximate kit
-            colours. This site is not affiliated with any club, league or data provider.
+            colours. This site is not affiliated with any club, league, ball maker or data provider.
+          </p>
+          <p className="muted">
+            Ball photos on the home page, from Wikimedia Commons, cut out from their backgrounds:{" "}
+            {BALLS.map((b, i) => (
+              <span key={b.key}>
+                {i > 0 && "; "}
+                <a href={b.credit.filePage} rel="noopener" target="_blank">
+                  {b.name}
+                </a>{" "}
+                by {b.credit.author} (
+                <a href={b.credit.licenceUrl} rel="noopener license" target="_blank">
+                  {b.credit.licence}
+                </a>
+                )
+              </span>
+            ))}
+            . The Nike and Adidas logos are their trademarks.
           </p>
         </section>
       </div>
