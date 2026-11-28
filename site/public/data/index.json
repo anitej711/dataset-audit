@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "generated": "2026-11-27T17:56:41Z",
+ "freshness": "Refreshed historical data (updated weekly), not live scores",
+ "leagues": [
+  {
+   "code": "E0",
+   "slug": "premier-league",
+   "name": "Premier League",
+   "country": "England",
+   "clubs": 51,
+   "current_clubs": 20
+  },
+  {
+   "code": "E1",
+   "slug": "championship",
+   "name": "Championship",
+   "country": "England",
+   "clubs": 71,
+   "current_clubs": 24
+  },
+  {
+   "code": "E2",
+   "slug": "league-one",
+   "name": "League One",
+   "country": "England",
+   "clubs": 92,
+   "current_clubs": 24
+  },
+  {
+   "code": "E3",
+   "slug": "league-two",
+   "name": "League Two",
+   "country": "England",
+   "clubs": 80,
+   "current_clubs": 24
+  },
+  {
+   "code": "SC0",
+   "slug": "scottish-premiership",
+   "name": "Scottish Premiership",
+   "country": "Scotland",
+   "clubs": 20,
+   "current_clubs": 12
+  },
+  {
+   "code": "D1",
+   "slug": "bundesliga",
+   "name": "Bundesliga",
+   "country": "Germany",
+   "clubs": 45,
+   "current_clubs": 18
+  },
+  {
+   "code": "SP1",
+   "slug": "la-liga",
+   "name": "La Liga",
+   "country": "Spain",
+   "clubs": 48,
+   "current_clubs": 20
+  },
+  {
+   "code": "I1",
+   "slug": "serie-a",
+   "name": "Serie A",
+   "country": "Italy",
+   "clubs": 53,
+   "current_clubs": 20
+  },
+  {
+   "code": "F1",
+   "slug": "ligue-1",
+   "name": "Ligue 1",
+   "country": "France",
+   "clubs": 46,
+   "current_clubs": 18
+  },
+  {
+   "code": "N1",
+   "slug": "eredivisie",
+   "name": "Eredivisie",
+   "country": "Netherlands",
+   "clubs": 32,
+   "current_clubs": 18
+  },
+  {
+   "code": "P1",
+   "slug": "primeira-liga",
+   "name": "Primeira Liga",
+   "country": "Portugal",
+   "clubs": 47,
+   "current_clubs": 18
+  }
+ ]
+}

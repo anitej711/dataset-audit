@@ -2,7 +2,23 @@
 
 **An Exploratory Analysis of Home Advantage in the English Premier League**
 
-> **Status:** Milestones 1–3 of 5 done (validation pipeline, college notebook, shared logic + tests). Dashboard not started.
+> **Status:** Milestones 1–4: validation pipeline, college notebook, shared logic + tests, and the portfolio website.
+
+## Website
+
+**https://anitej711.github.io/dataset-audit/**: home advantage club by club across 11 leagues (585 clubs). Pick a
+league and a club for a scrolling story of chapters 1–10 against the league average, plus extras (Elo, head-to-head,
+goal minutes, season race, records), or compare any two clubs. Static React site built from the precomputed JSON in
+`site/public/data/` (aggregates only; refreshed historical data, not live scores).
+
+```bash
+cd site && npm install && npm run dev     # http://localhost:5173
+npm test                                  # every chapter of every club rendered and checked
+npm run build                             # → site/dist
+```
+
+Every push to `main` runs the tests, builds `site/` and publishes it to GitHub Pages
+(`.github/workflows/deploy-site.yml`). Details: [`site/README.md`](site/README.md).
 
 ## College notebook (Milestone 2)
 
@@ -56,8 +72,8 @@ python build_club_data.py      # one story JSON per club per league → site/pub
 ## Setup
 
 ```bash
-git clone https://github.com/<you>/football-analytics.git
-cd football-analytics
+git clone https://github.com/anitej711/dataset-audit.git
+cd dataset-audit
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
@@ -74,8 +90,8 @@ python run_pipeline.py --strict        # exit code 1 if any check FAILs (for CI)
 ### In Google Colab
 
 ```python
-!git clone https://github.com/<you>/football-analytics.git
-%cd football-analytics
+!git clone https://github.com/anitej711/dataset-audit.git
+%cd dataset-audit
 !pip install -q -r requirements.txt
 !python run_pipeline.py && python -m pytest -q
 ```
@@ -111,8 +127,10 @@ football-analytics/
 │   └── report.py            # Markdown + JSON report
 ├── tests/test_parsers.py
 ├── reports/                 # committed validation report
+├── site/                    # portfolio website (Vite + React), see site/README.md
+│   └── public/data/         # per-club story JSON (aggregates, built by build_club_data.py)
 ├── DATA_SOURCES.md          # attribution, licences, known source issues
-└── data/                    # git-ignored
+└── data/                    # raw downloads, git-ignored
 ```
 
 ## Rules the pipeline follows

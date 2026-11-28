@@ -1,6 +1,7 @@
 # Raw and processed match data stay out of Git: Football-Data.co.uk states no
 # redistribution licence. Re-create them with `python run_pipeline.py`.
-data/
+# Anchored to the top-level folder: site/public/data (published aggregates) and site/src/data (code) are tracked.
+/data/
 __pycache__/
 *.pyc
 .venv/

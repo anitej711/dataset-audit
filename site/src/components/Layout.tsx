@@ -1,0 +1,136 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { api, useResource } from "../data/api";
+import { href } from "../router";
+import { fmtDate } from "../lib/format";
+
+export const FRESHNESS = "Refreshed historical data (updated weekly), not live scores";
+
+function useFreshness() {
+  const index = useResource("index", api.index);
+  return {
+    label: index.state === "ready" ? index.data.freshness : FRESHNESS,
+    generated: index.state === "ready" ? index.data.generated : null,
+  };
+}
+
+export function FreshnessPill() {
+  const { label } = useFreshness();
+  return (
+    <p className="freshness" title="Built from historical match files. Nothing on this site is live.">
+      <span className="freshness__dot" aria-hidden="true" />
+      {label}
+    </p>
+  );
+}
+
+/** Publishes the pinned header's height as --header-h (0 when it scrolls away on phones), for sticky elements below it. */
+function useHeaderHeightVar() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const pinned = getComputedStyle(el).position === "sticky";
+      document.documentElement.style.setProperty("--header-h", `${pinned ? el.offsetHeight : 0}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return ref;
+}
+
+export function Header() {
+  const ref = useHeaderHeightVar();
+  return (
+    <header className="site-header" ref={ref}>
+      <div className="wrap site-header__inner">
+        <a className="wordmark" href={href.home()}>
+          <svg className="wordmark__mark" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M50 3 94 15v41c0 30-20 48-44 61C26 104 6 86 6 56V15Z" fill="currentColor" />
+            <path d="M14 60h72" stroke="var(--bg)" strokeWidth="6" />
+            <circle cx="50" cy="60" r="15" fill="none" stroke="var(--bg)" strokeWidth="6" />
+          </svg>
+          <span>
+            <span className="wordmark__name">Football analytics</span>
+            <span className="wordmark__sub">Home advantage · 11 leagues</span>
+          </span>
+        </a>
+        <div className="site-header__right">
+          <a className="site-nav" href={href.compare()}>
+            Compare clubs
+          </a>
+          <FreshnessPill />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function Footer() {
+  const { label, generated } = useFreshness();
+  return (
+    <footer className="site-footer">
+      <div className="wrap site-footer__grid">
+        <section>
+          <h2 className="site-footer__h">Sources</h2>
+          <ul className="plain-list">
+            <li>
+              Data:{" "}
+              <a href="https://www.football-data.co.uk/" rel="noopener" target="_blank">
+                Football-Data.co.uk
+              </a>{" "}
+              <span className="muted">— primary source. Only aggregates are published here; no match rows.</span>
+            </li>
+            <li>
+              Cross-check, fixtures and match lists:{" "}
+              <a href="https://github.com/openfootball/football.json" rel="noopener" target="_blank">
+                openfootball
+              </a>{" "}
+              <span className="muted">(CC0) — only results that agree with Football-Data.</span>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2 className="site-footer__h">Freshness</h2>
+          <p>{label}.</p>
+          {generated && <p className="muted">Data files built {fmtDate(generated)}.</p>}
+        </section>
+        <section>
+          <h2 className="site-footer__h">About the badges</h2>
+          <p className="muted">
+            Badges are generated shields in approximate kit colours, not official crests. This site is not affiliated
+            with any club, league or data provider.
+          </p>
+        </section>
+      </div>
+    </footer>
+  );
+}
+
+export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
+  return (
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {items.map((it, i) => (
+          <li key={i}>
+            {it.to ? (
+              <a href={it.to}>{it.label}</a>
+            ) : (
+              <span aria-current="page">{it.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function Page({ children }: { children: ReactNode }) {
+  return <div className="wrap page">{children}</div>;
+}
