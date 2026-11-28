@@ -10,11 +10,17 @@ import { Loading, Skeleton } from "./components/States";
 
 // The comparison page shares the chart code with the club story, so it loads as its own chunk too.
 const ComparePage = lazy(() => import("./compare/ComparePage"));
+// The animated home page (anime.js scenes) is its own chunk; the plain league picker shows while it loads.
+const HomePage = lazy(() => import("./home/HomePage"));
 
 function View({ route }: { route: Route }) {
   switch (route.name) {
     case "home":
-      return <LeaguePicker />;
+      return (
+        <Suspense fallback={<LeaguePicker />}>
+          <HomePage />
+        </Suspense>
+      );
     case "league":
       return <ClubPicker league={route.league} />;
     case "club":

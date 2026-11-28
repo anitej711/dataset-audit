@@ -1,13 +1,11 @@
-import { useRef } from "react";
 import { api, prefetch, useResource } from "../data/api";
-import { useIntro, Words } from "../anim/react";
 import type { LeagueSummary } from "../data/types";
 import { href } from "../router";
 import { plural } from "../lib/format";
 import { ErrorCard, Loading, Skeleton } from "../components/States";
 import { Page } from "../components/Layout";
 
-function LeagueCard({ l }: { l: LeagueSummary }) {
+export function LeagueCard({ l }: { l: LeagueSummary }) {
   return (
     <li>
       <a
@@ -33,16 +31,13 @@ function LeagueCard({ l }: { l: LeagueSummary }) {
 
 export function LeaguePicker() {
   const index = useResource("index", api.index);
-  const title = useRef<HTMLHeadingElement>(null);
-  const grid = useRef<HTMLUListElement>(null);
-  useIntro(title, grid, index.state === "ready");
 
   return (
     <Page>
       <section className="intro">
         <p className="eyebrow">Step 1 of 2 · Pick a league</p>
-        <h1 className="intro__title" tabIndex={-1} data-autofocus ref={title}>
-          <Words text="Home advantage, club by club" auto={false} />
+        <h1 className="intro__title" tabIndex={-1} data-autofocus>
+          Home advantage, club by club
         </h1>
         <p className="intro__lede">
           Choose a league, then a club. Each club gets its own story: how much better it does at home, what changed
@@ -69,7 +64,7 @@ export function LeaguePicker() {
             {index.data.leagues.length} leagues
           </h2>
           {/* index.json order: the four English divisions, then Scotland and the continental top flights */}
-          <ul className="league-grid" ref={grid}>
+          <ul className="league-grid">
             {index.data.leagues.map((l) => (
               <LeagueCard key={l.slug} l={l} />
             ))}

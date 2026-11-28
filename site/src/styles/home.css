@@ -1,0 +1,332 @@
+/* Home page: hero, two scroll-linked scenes, league picker. Loaded with the home chunk only.
+   .home--motion: sticky scenes driven by anime.js. .home--static (reduced motion, tests): ordinary sections. */
+.home {
+  overflow-x: clip;
+}
+
+/* ---------- hero ---------- */
+.hero-x {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - var(--header-h, 0px));
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-pitch {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.hero-pitch .pl {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.06);
+  stroke-width: 2;
+}
+.hero-x::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60% 55% at 25% 40%, rgb(var(--accent-rgb) / 0.13), transparent 70%);
+  pointer-events: none;
+}
+.hero-x__inner {
+  display: grid;
+  gap: 20px;
+  padding-block: 40px 140px;
+}
+.hero-x__title {
+  display: grid;
+  font-size: clamp(3.1rem, 14.5vw, 12.5rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
+.hero-line--accent {
+  color: var(--accent);
+}
+.hl,
+.lh,
+.goal-l {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+.hl {
+  cursor: default;
+}
+.hero-x__sub {
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  color: var(--muted);
+}
+.hero-x__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-ball {
+  position: absolute;
+  z-index: 2;
+  right: clamp(16px, 9vw, 160px);
+  top: 18%;
+  width: clamp(64px, 8.5vw, 118px);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.55));
+}
+.hero-ball:active {
+  cursor: grabbing;
+}
+.ball-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-hint {
+  position: absolute;
+  right: clamp(16px, 9vw, 160px);
+  text-align: right;
+  top: calc(18% + clamp(72px, 9.5vw, 132px));
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cue-ball {
+  fill: var(--accent);
+}
+
+/* ---------- scroll scenes ---------- */
+.scene {
+  position: relative;
+}
+.home--motion .scene {
+  height: 340vh;
+}
+.scene__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.home--motion .scene__stage {
+  position: sticky;
+  top: var(--header-h, 0px);
+  height: calc(100svh - var(--header-h, 0px));
+}
+.pitch,
+.crowd {
+  display: block;
+  width: min(100% - 2 * var(--gutter), 1100px);
+  max-height: 72%;
+  margin-bottom: 18vh;
+}
+.home--static .pitch,
+.home--static .crowd {
+  max-height: 60vh;
+  margin: 32px auto 0;
+}
+.pitch .pl {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 2.5;
+}
+.trail {
+  fill: none;
+  stroke: rgb(var(--accent-rgb) / 0.7);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.p-home,
+.p-away,
+.fan {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.p-home {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.p-away {
+  fill: var(--league);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+.pball circle {
+  fill: #fff;
+  stroke: #0b0d12;
+  stroke-width: 2.5;
+}
+.home--motion .pball {
+  opacity: 0;
+}
+.home--static .pball {
+  display: none;
+}
+.net-line {
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 1.3;
+}
+.goal-word {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(3.4rem, 13vw, 10rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  text-shadow: 0 10px 40px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.goal-l {
+  opacity: 0;
+}
+.crowd-pitch {
+  fill: rgb(var(--accent-rgb) / 0.06);
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 2;
+}
+.crowd-mark {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 2;
+}
+.fan--home {
+  fill: var(--accent);
+}
+.fan--away {
+  fill: var(--league);
+}
+
+/* captions */
+.scene__caps {
+  position: absolute;
+  inset: auto 0 0 0;
+  min-height: 40%;
+  background: linear-gradient(to top, var(--bg) 55%, transparent);
+  pointer-events: none;
+}
+.scene__cap {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(20px, 5vh, 48px);
+  max-width: 640px;
+  margin-inline: auto;
+  pointer-events: auto;
+}
+.home--motion .scene__cap {
+  opacity: 0;
+}
+.home--static .scene__caps {
+  position: static;
+  min-height: 0;
+  background: none;
+  width: min(100% - 2 * var(--gutter), 760px);
+  padding-block: 8px 48px;
+}
+.home--static .scene__cap {
+  position: static;
+  margin-top: 24px;
+}
+.cap-big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cap-unit {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.cap-text {
+  margin-top: 10px;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--muted);
+  max-width: 56ch;
+}
+.cap-btn {
+  margin-top: 12px;
+  display: inline-flex;
+}
+
+/* ---------- leagues ---------- */
+.home-leagues {
+  padding-block: 72px 110px;
+}
+.home-leagues__title {
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.home-leagues__lede {
+  margin-block: 14px 28px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.home .league-grid {
+  perspective: 900px;
+}
+.home .league-card {
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 720px) {
+  .pitch,
+  .crowd {
+    max-height: 48%;
+    margin-bottom: 34vh;
+  }
+  .scene__caps {
+    min-height: 52%;
+  }
+  .hero-x__inner {
+    padding-block: 32px 150px;
+  }
+  .hero-ball {
+    top: auto;
+    bottom: 84px;
+    right: 22px;
+  }
+  .hero-hint {
+    top: auto;
+    bottom: 60px;
+    right: 14px;
+  }
+}

@@ -215,38 +215,3 @@ export function useEntrance(
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures `marks` and `draw`
   }, [root, key]);
 }
-
-let introPlayed = false;
-
-/**
- * Landing intro, once per visit: the header wordmark and the title's words (`.w` inside `title`) play straight away;
- * the league cards (children of `grid`) ripple out from the centre once they have loaded.
- */
-export function useIntro(title: RefObject<HTMLElement | null>, grid: RefObject<HTMLElement | null>, cardsReady: boolean) {
-  const phase = useRef<"idle" | "head" | "done">(introPlayed ? "done" : "idle");
-  useLayoutEffect(() => {
-    const t = title.current;
-    if (phase.current !== "idle" || !t || !animationsOn()) return;
-    const wordmark = document.querySelector(".site-header .wordmark");
-    t.setAttribute("data-anim", "pending");
-    if (wordmark) hide([wordmark]);
-    const reveal = () => {
-      t.removeAttribute("data-anim");
-      if (wordmark) unhide([wordmark]);
-    };
-    phase.current = "head";
-    introPlayed = true;
-    withAnim((a) => a.playIntro({ wordmark, title: t, cards: [], cols: 1 }), reveal);
-  }, [title]);
-  useLayoutEffect(() => {
-    const g = grid.current;
-    if (!cardsReady || phase.current !== "head" || !g || !animationsOn()) return;
-    phase.current = "done";
-    const cards = [...g.children];
-    if (cards.length === 0) return;
-    const firstTop = (cards[0] as HTMLElement).offsetTop;
-    const cols = Math.max(1, cards.filter((c) => (c as HTMLElement).offsetTop === firstTop).length);
-    hide(cards);
-    withAnim((a) => a.ripple(cards, cols), () => unhide(cards));
-  }, [cardsReady, grid]);
-}

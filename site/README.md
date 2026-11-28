@@ -54,6 +54,23 @@ league, longest unbeaten run). Each club is shown against its own league over it
 with similar colours: club B switches to its other kit colour or a stand-in (`pairAccents` in `src/lib/color.ts`,
 checked for every pair of clubs in `test/pair.test.ts`).
 
+## Home page
+
+`src/home/`: a giant animated "Football analytics" title (letters drop in with an elastic bounce and hop when the
+pointer passes; a ball drops onto the page and can be grabbed and thrown), then two scroll-linked scenes, then the
+league picker. Scenes are anime.js timelines tied to scroll (`onScroll` with `sync`) on pinned stages:
+
+1. **The pitch:** the markings draw themselves, the players arrive, and a passing move is played upfield along an SVG
+   path into the net ("GOAL"), while captions count up the number of games, clubs and leagues.
+2. **The crowd:** a stand of fans does a Mexican wave (grid stagger); scrolling empties the stadium for 2020/21, with
+   the league-wide home edge then and normally, and fills it again.
+
+Every number is computed in the browser from the league files (`summary.ts`, tested in `test/home.test.tsx`): games
+in completed seasons, home and away points per game, the 2020/21 home edge, and whether 2020/21 really was the lowest
+season. The league cards ripple in from the centre and tilt toward the pointer. The page is its own chunk (about
+20 KB gzip plus anime.js); the plain league picker shows while it loads. With reduced motion it is an ordinary page:
+the drawings appear finished and every caption is listed.
+
 ## Plain language and animation
 
 - Every chapter and extra leads with a plain question as its headline. Each step shows one big number (it counts up)

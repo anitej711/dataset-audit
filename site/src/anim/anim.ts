@@ -1,7 +1,6 @@
 // Entrance animations with anime.js v4 (MIT). This module is only ever loaded with import() (see ./env), so anime
 // lives in its own chunk. Motion still runs the chart step transitions; everything here plays once, on entry.
 import { animate } from "animejs/animation";
-import { createTimeline } from "animejs/timeline";
 import { stagger } from "animejs/utils";
 import { createDrawable } from "animejs/svg";
 
@@ -80,29 +79,6 @@ export function settle(els: Element[], step = 30, cap = 24) {
   });
 }
 
-/** Landing intro: wordmark, then the title's words, then the league cards rippling out from the centre of the grid. */
-export function playIntro(o: { wordmark: Element | null; title: HTMLElement; cards: Element[]; cols: number }) {
-  const rows = Math.max(1, Math.ceil(o.cards.length / Math.max(1, o.cols)));
-  const tl = createTimeline({ defaults: { ease: "out(3)" } });
-  if (o.wordmark) tl.add(o.wordmark, { opacity: [0, 1], scale: [0.85, 1], duration: 450 });
-  tl.add(o.title.querySelectorAll(".w"), {
-    opacity: [0, 1],
-    y: ["0.6em", "0em"],
-    duration: 600,
-    delay: stagger(55),
-    onBegin: () => o.title.removeAttribute("data-anim"),
-  }, o.wordmark ? "-=250" : 0);
-  if (o.cards.length > 0)
-    tl.add(o.cards, {
-      opacity: [0, 1],
-      y: [18, 0],
-      scale: [0.96, 1],
-      duration: 600,
-      delay: stagger(60, { grid: [o.cols, rows], from: "center" }),
-    }, "-=350");
-  return tl;
-}
-
 /** Bars or cells grow from an edge (or pop from the centre), one after another. */
 export function grow(els: Element[], how: "pop" | "up" | "down" | "right", step = 25, cap = 40) {
   if (els.length === 0) return;
@@ -111,19 +87,6 @@ export function grow(els: Element[], how: "pop" | "up" | "down" | "right", step 
     [prop]: [0, 1],
     duration: how === "pop" ? 480 : 650,
     delay: (_t?: unknown, i = 0) => Math.min(i, cap) * step,
-    ease: "out(3)",
-  });
-}
-
-/** Cards fade and rise in a ripple from the centre of their grid. */
-export function ripple(cards: Element[], cols: number) {
-  const rows = Math.max(1, Math.ceil(cards.length / Math.max(1, cols)));
-  animate(cards, {
-    opacity: [0, 1],
-    y: [18, 0],
-    scale: [0.96, 1],
-    duration: 600,
-    delay: stagger(60, { grid: [cols, rows], from: "center" }),
     ease: "out(3)",
   });
 }
