@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { scaleLinear } from "d3-scale";
 import { m } from "motion/react";
 import { inset, padDomain, spreadSome, type Size } from "./core";
+import { useEntrance } from "../anim/react";
 
 export type SlopeKind = "club" | "club-alt" | "league";
 
@@ -45,8 +47,11 @@ export function SlopeChart({
   const labA = spreadSome(series.map((s) => (s.show ? pos(s.a) : null)), 18, box.y0, box.y1);
   const labB = spreadSome(series.map((s) => (s.show ? pos(s.b) : null)), 18, box.y0, box.y1);
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-dot", how: "pop" }], true);
+
   return (
-    <g className="slope">
+    <g className="slope" ref={root}>
       <text x={box.x0} y={16} className="c-axis-label">
         {unit}
       </text>

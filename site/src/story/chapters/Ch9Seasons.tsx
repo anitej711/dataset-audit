@@ -5,20 +5,24 @@ import { fmt2, fmtSigned, ordinal, plural } from "../../lib/format";
 import { startYear } from "../../lib/season";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { Scrolly, type StepDef } from "../Scrolly";
+import { whole } from "../plain";
 import { C } from "../text";
 
 type K = "position" | "venue" | "now";
 
 export function Ch9Seasons({ ch, ctx }: { ch: ClubFile["ch9"]; ctx: StoryCtx }) {
-  const lede = <>Where {ctx.club.name} finished each season, and how home and away form compared year by year.</>;
-  if (ch.status === "not_available") return <Chapter id="ch9" status={ch.status} reason={ch.reason} lede={lede} />;
+  const headline = `Where did ${ctx.club.name} finish each season?`;
+  const lede = <>Their final league position every season, and how their home and away results compared year by year.</>;
+  if (ch.status === "not_available")
+    return <Chapter id="ch9" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="ch9"
       status={ch.status}
       lede={lede}
-      sample={`Only ${plural(ch.by_season.length, "completed season")} here, so there is little of a trend to see.`}
-      foot={<>{ch.note} Shortened seasons are drawn hollow.</>}
+      headline={headline}
+      sample={`there ${ch.by_season.length === 1 ? "is only one finished season" : `are only ${plural(ch.by_season.length, "finished season")}`} here, so there’s little of a trend to see.`}
+      foot={<>{ch.note} Seasons that were cut short are drawn hollow.</>}
     >
       <Ch9Story d={ch} ctx={ctx} />
       <SeasonTable d={ch} ctx={ctx} />
@@ -43,31 +47,37 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
     {
       key: "position",
       title: "League position",
-      body: (
+      big: {
+        value: best.pos,
+        from: maxTeams,
+        format: (n: number) => ordinal(Math.max(1, Math.round(n))),
+        unit: rows.length === 1 ? `place in their one season here (${best.season})` : `best finish (${best.season})`,
+      },
+      plain: (
         <>
-          <p>
-            {rows.length === 1 ? (
-              <>
-                In their one season here ({best.season}), {club.name} finished <C>{ordinal(best.pos)}</C> of {best.teams}.{" "}
-              </>
-            ) : (
-              <>
-                In {plural(rows.length, "season")}, {club.name} finished between <C>{ordinal(best.pos)}</C> ({best.season}) and{" "}
-                <C>{ordinal(worst.pos)}</C> ({worst.season}).{" "}
-              </>
-            )}
-            {firsts > 0 ? (
-              <>
-                They finished top <C>{firsts === 1 ? "once" : `${firsts} times`}</C> (ringed).
-              </>
-            ) : (
-              <>The best season’s champions were {ctx.nameOf(best.champion)} ({best.champion_pts} points).</>
-            )}
-          </p>
-          {lastDone - first + 1 > rows.length && (
-            <p className="step__aside">Gaps in the line are seasons spent outside {ctx.theLeague}.</p>
+          {rows.length === 1 ? (
+            <>
+              In {best.season} {club.name} finished {ordinal(best.pos)} of {best.teams}.{" "}
+            </>
+          ) : (
+            <>
+              Over {plural(rows.length, "season")} {club.name} finished anywhere from {ordinal(best.pos)} to{" "}
+              {ordinal(worst.pos)}.{" "}
+            </>
           )}
+          {firsts > 0 ? (
+            <>They finished top {firsts === 1 ? "once" : `${firsts} times`} (ringed on the chart).</>
+          ) : (
+            <>They never finished top here.</>
+          )}
+          {lastDone - first + 1 > rows.length && <> Gaps in the line are seasons spent outside {ctx.theLeague}.</>}
         </>
+      ),
+      nerd: (
+        <p>
+          Best: <C>{ordinal(best.pos)}</C> ({best.season}); worst: <C>{ordinal(worst.pos)}</C> ({worst.season}); first places:{" "}
+          {firsts}. Champions in {best.season}: {ctx.nameOf(best.champion)} ({best.champion_pts} points).
+        </p>
       ),
     },
   ];
@@ -75,10 +85,12 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
     steps.push({
       key: "venue",
       title: "Home and away, each season",
-      body: (
+      big: { value: homeBetter, format: whole, unit: `of ${rows.length} seasons with more points per game at home than away` },
+      plain: <>The gap between the two lines is how much better (or worse) {club.name} did at home that season.</>,
+      nerd: (
         <p>
-          Points per match were higher at home than away in <C>{homeBetter}</C> of {rows.length} seasons. The space between
-          the two lines is that season’s home edge.
+          Seasons with home points per match above away: {homeBetter} of {rows.length}. Every season’s figures are in the table
+          below.
         </p>
       ),
     });
@@ -86,13 +98,16 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
     steps.push({
       key: "now",
       title: `${cur.season} so far`,
-      body: (
+      big: {
+        value: cur.pos,
+        from: cur.teams,
+        format: (n: number) => ordinal(Math.max(1, Math.round(n))),
+        unit: `of ${cur.teams}, after ${plural(cur.P, "game")}`,
+      },
+      plain: (
         <>
-          <p>
-            In the season in progress, {club.name} were <C>{ordinal(cur.pos)}</C> of {cur.teams} after{" "}
-            {plural(cur.P, "match", "matches")}, with {cur.Pts} points ({fmt2(cur.ppg)} per match).
-          </p>
-          <p className="step__aside">From the weekly data refresh, not live. The season in progress is left out of every other figure.</p>
+          That’s {cur.Pts} points so far ({fmt2(cur.ppg)} a game). This comes from the weekly data update, not live scores,
+          and the season in progress isn’t used anywhere else in the story.
         </>
       ),
     });
@@ -100,12 +115,12 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
   return (
     <Scrolly
       steps={steps}
-      label={`League position and home and away points per match for ${club.name}, season by season.`}
+      label={`Chart: ${club.name}'s final league position and points per game at home and away, season by season.`}
       legend={(k) =>
         k === "venue" ? (
           <Legend
             items={[
-              { kind: "club", label: "Home points per match" },
+              { kind: "club", label: "Points per game at home" },
               { kind: "club-dash", label: "Away" },
             ]}
           />
@@ -127,7 +142,7 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
               domain={[0, 3]}
               yTicks={[0, 1, 2, 3]}
               yFormat={(v) => String(v)}
-              yLabel="Points per match"
+              yLabel="Points per game"
               series={[
                 { key: "home", kind: "club", points: rows.map((r) => ({ year: startYear(r.season), v: r.home_ppg, hollow: r.short_season })) },
                 { key: "away", kind: "club-alt", points: rows.map((r) => ({ year: startYear(r.season), v: r.away_ppg })) },
@@ -146,7 +161,7 @@ function Ch9Story({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
             invert
             yTicks={ticks}
             yFormat={ordinal}
-            yLabel="Final position"
+            yLabel="Final league position"
             series={[
               {
                 key: "pos",
@@ -171,23 +186,23 @@ function SeasonTable({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
   return (
     <details className="season-table">
       <summary>All {plural(d.by_season.length, "season")} as a table</summary>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={`${ctx.club.name}: every season as a table`}>
         <table>
           <caption className="sr-only">{ctx.club.name}: final table position and record by season</caption>
           <thead>
             <tr>
               <th scope="col">Season</th>
-              <th scope="col">Pos</th>
-              <th scope="col">P</th>
-              <th scope="col">W</th>
-              <th scope="col">D</th>
-              <th scope="col">L</th>
-              <th scope="col">GF</th>
-              <th scope="col">GA</th>
-              <th scope="col">Pts</th>
-              <th scope="col">Home ppm</th>
-              <th scope="col">Away ppm</th>
-              <th scope="col">Home edge</th>
+              <th scope="col">Position</th>
+              <th scope="col">Played</th>
+              <th scope="col">Won</th>
+              <th scope="col">Drawn</th>
+              <th scope="col">Lost</th>
+              <th scope="col">Scored</th>
+              <th scope="col">Let in</th>
+              <th scope="col">Points</th>
+              <th scope="col">Points per game at home</th>
+              <th scope="col">Away</th>
+              <th scope="col">Extra at home</th>
               <th scope="col" className="left">
                 Champions
               </th>
@@ -224,7 +239,7 @@ function SeasonTable({ d, ctx }: { d: Ch9; ctx: StoryCtx }) {
           </tbody>
         </table>
       </div>
-      <p className="muted small">ppm = points per match. * shortened season.</p>
+      <p className="muted small">* Season cut short.</p>
     </details>
   );
 }

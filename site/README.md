@@ -6,7 +6,7 @@ No backend, no live data: one JSON file is fetched per page.
 ```bash
 npm install
 npm run dev         # http://localhost:5173
-npm test            # vitest (~1 min): renders every chapter, extra and comparison for all 585 clubs, colours, routes
+npm test            # vitest (~2 min): renders every chapter, extra and comparison for all 585 clubs, colours, routes, wording
 npm run build       # typecheck + production build → dist/ (relative paths: works on GitHub Pages or Vercel)
 npm run preview     # serve dist/ locally
 ```
@@ -54,6 +54,21 @@ league, longest unbeaten run). Each club is shown against its own league over it
 with similar colours: club B switches to its other kit colour or a stand-in (`pairAccents` in `src/lib/color.ts`,
 checked for every pair of clubs in `test/pair.test.ts`).
 
+## Plain language and animation
+
+- Every chapter and extra leads with a plain question as its headline. Each step shows one big number (it counts up)
+  and one plain sentence; every precise figure (intervals, ratings, exact rates) sits in a collapsed
+  "For the stats-minded" part under it. Terms that can't be avoided have a definition on hover, focus or tap
+  (`src/story/Term.tsx`). Plain wording only rounds the number beside it (`src/story/plain.ts`, tested in
+  `test/plain.test.ts`): "about half a point" is never more than 1/12 of a point off.
+- Entrances use anime.js v4 (MIT): landing intro (wordmark, title words, league cards rippling from the centre),
+  club tiles and badges, the hero (name letters, badge, count-ups), chapter headlines word by word, big numbers
+  counting up, chart lines drawing themselves, dots and bars growing in, extras and comparison rows staggering in.
+  Motion still runs the chart step transitions.
+- anime.js lives in its own chunk (`src/anim/anim.ts`, ~16 KB gzip), loaded on demand (`src/anim/env.ts`); if it is
+  slow or fails, everything shows its final state after 1.5 s. With `prefers-reduced-motion`, nothing is hidden or
+  animated. Only opacity and transforms animate, and numbers reserve their width, so nothing shifts.
+
 ## Accessibility and performance
 
 - axe-core finds no violations on the main pages (run in the dev server: load `/node_modules/axe-core/axe.min.js`
@@ -61,8 +76,8 @@ checked for every pair of clubs in `test/pair.test.ts`).
   numbers that only appear in a chart are in a "The numbers behind the chart" table under it.
 - Hover details on charts also open on tap. Charts respect `prefers-reduced-motion` (transitions off).
 - Pages fit a 320 px-wide screen without sideways scrolling.
-- Payloads: main JS 81 KB gzip; a club page adds its JSON (~6–14 KB gzip), its league file (~10 KB) and, once, the
-  story code (~74 KB). Opening a club renders the whole story in one ~0.1 s task on a desktop machine.
+- Payloads: main JS 83 KB gzip; anime.js 16 KB (on demand); a club page adds its JSON (~6–14 KB gzip), its league file
+  (~10 KB) and, once, the story code (~80 KB). Opening a club renders the whole story in one ~0.1 s task on a desktop.
 
 ## Deploy
 

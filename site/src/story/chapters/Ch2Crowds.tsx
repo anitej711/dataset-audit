@@ -4,35 +4,40 @@ import { SlopeChart } from "../../charts/SlopeChart";
 import { plural, seasonSpan } from "../../lib/format";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { Scrolly, type StepDef } from "../Scrolly";
+import { Term } from "../Term";
+import { edgeWords, moreFewer, oneDp } from "../plain";
 import { against, C, ciText, fmt2, fmtSigned, hasCi, L } from "../text";
 
 type K = "league" | "club" | "cards";
 
 export function Ch2Crowds({ ch, ctx }: { ch: ClubFile["ch2"]; ctx: StoryCtx }) {
+  const headline = `Do fans actually help ${ctx.club.name} at home?`;
   const lede = (
     <>
-      In 2020 and 2021 most matches were played behind closed doors. Did {ctx.club.name}’s home edge shrink without fans,
-      and by more or less than {ctx.theLeague}’s?
+      In 2020 and 2021 most games were played in <Term k="closed-doors">empty stadiums</Term>. That’s a rare chance to see
+      what playing at home is worth without a crowd.
     </>
   );
-  if (ch.status === "not_available") return <Chapter id="ch2" status={ch.status} reason={ch.reason} lede={lede} />;
+  if (ch.status === "not_available")
+    return <Chapter id="ch2" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   const cl = ch.club.closed;
   return (
     <Chapter
       id="ch2"
       status={ch.status}
       lede={lede}
+      headline={headline}
       sample={
         <>
-          Only {plural(cl.n_home, "home match", "home matches")} and {plural(cl.n_away, "away match", "away matches")} were
-          behind closed doors, so the club’s closed-door figure is rough. That is true of every club: the closed-door
-          period lasted about one season.
+          only {plural(cl.n_home, "home game")} and {plural(cl.n_away, "away game")} were played without fans, so the
+          club’s no-fans figure is rough. That’s true of every club: the empty-stadium period lasted about one season.
         </>
       }
       foot={
         <>
-          Closed doors: {ch.closed_seasons.join(", ")}. With fans: the other matches of {seasonSpan(ch.baseline_seasons[0], ch.baseline_seasons.at(-1))}
-          . Matches with limited crowds are left out of both groups. {ch.note}
+          Without fans: {ch.closed_seasons.join(", ")}. With fans: the other games of{" "}
+          {seasonSpan(ch.baseline_seasons[0], ch.baseline_seasons.at(-1))}. Games with limited crowds are left out of both
+          groups. {ch.note}
         </>
       }
     >
@@ -51,68 +56,100 @@ function Ch2Story({ d, ctx }: { d: Ch2; ctx: StoryCtx }) {
     [cards.closed.home_yellows, cards.closed.away_yellows, cards.crowds.home_yellows, cards.crowds.away_yellows].every(
       (v) => typeof v === "number",
     );
-
   const zero = against(change_ci, 0);
   const vsLeague = against(change_ci, lg.change);
+
+  const certainty =
+    zero === "inside"
+      ? `With only ${plural(closed.n_home, "home game")} in empty stadiums, a change this size could easily be luck.`
+      : zero === "below"
+        ? "Even with so few games, that’s a clear drop."
+        : zero === "above"
+          ? "Even with so few games, that’s a clear rise."
+          : "There are too few games to say how sure that is.";
+
   const steps: StepDef<K>[] = [
     {
       key: "league",
-      title: "The league",
-      body: (
+      title: ctx.leagueName,
+      big: { value: lg.change, format: fmtSigned, tone: "league", unit: "points per game: change in the home boost without fans" },
+      plain: (
+        <>
+          Across {ctx.theLeague}, home teams went from {edgeWords(lg.crowds_edge)} with fans to{" "}
+          {edgeWords(lg.closed_edge)} in empty stadiums.
+        </>
+      ),
+      nerd: (
         <p>
-          Home sides in {ctx.theLeague} had an edge of <L>{fmtSigned(lg.crowds_edge)}</L> points per match with fans
-          and <L>{fmtSigned(lg.closed_edge)}</L> behind closed doors ({lg.n_closed.toLocaleString("en-GB")} matches): a
-          change of <L>{fmtSigned(lg.change)}</L>.
+          League home edge (points per home match minus per away match): <L>{fmtSigned(lg.crowds_edge)}</L> with fans,{" "}
+          <L>{fmtSigned(lg.closed_edge)}</L> behind closed doors ({lg.n_closed.toLocaleString("en-GB")} matches). Change{" "}
+          <L>{fmtSigned(lg.change)}</L>.
         </p>
       ),
     },
     {
       key: "club",
       title: club.name,
-      body: (
+      big: { value: change, format: fmtSigned, unit: "points per game: change in the home boost without fans" },
+      plain: (
+        <>
+          {club.name} went from {edgeWords(crowds.edge)} with fans to {edgeWords(closed.edge)} without. {certainty}
+        </>
+      ),
+      nerd: (
         <>
           <p>
-            {club.name}’s home edge was <C>{fmtSigned(crowds.edge)}</C> with fans ({crowds.n_home} home and{" "}
-            {crowds.n_away} away matches) and <C>{fmtSigned(closed.edge)}</C> behind closed doors: a change of{" "}
+            Home edge <C>{fmtSigned(crowds.edge)}</C> with fans ({crowds.n_home} home and {crowds.n_away} away matches),{" "}
+            <C>{fmtSigned(closed.edge)}</C> behind closed doors ({closed.n_home} home, {closed.n_away} away). Change{" "}
             <C>{fmtSigned(change)}</C>
-            {hasCi(change_ci) && <> ({ciText(change_ci)})</>}.
-          </p>
-          <p>
-            {zero === "inside"
-              ? "The interval includes zero: with so few closed-door matches, the change can’t be told apart from chance."
-              : zero === "unknown"
-                ? "There are too few matches for an interval."
-                : zero === "below"
-                  ? "The whole interval is below zero: a clear drop without fans."
-                  : "The whole interval is above zero: the edge grew without fans."}{" "}
-            {vsLeague === "inside" && (
+            {hasCi(change_ci) && (
               <>
-                It also includes the league’s change (<L>{fmtSigned(lg.change)}</L>), so the club’s change isn’t clearly
-                different from the league’s.
+                {" "}
+                (<Term k="interval">95% interval</Term> {ciText(change_ci).replace("95% interval ", "")})
               </>
             )}
+            .
           </p>
+          {vsLeague === "inside" && (
+            <p>
+              The interval also includes the league’s change (<L>{fmtSigned(lg.change)}</L>), so the club’s change isn’t
+              clearly different from the league’s.
+            </p>
+          )}
         </>
       ),
     },
   ];
-  if (cardsOk)
+  if (cardsOk) {
+    const c = cards!;
     steps.push({
       key: "cards",
       title: "Yellow cards",
-      body: (
+      big: {
+        value: c.closed.home_yellows!,
+        format: fmt2,
+        unit: `yellow cards per home game without fans (${fmt2(c.crowds.home_yellows!)} with fans)`,
+      },
+      plain: (
+        <>
+          Without a crowd, referees showed {club.name} {moreFewer(c.closed.home_yellows!, c.crowds.home_yellows!)} yellow
+          cards at home: about {oneDp(c.closed.home_yellows!)} a game against {oneDp(c.crowds.home_yellows!)}. Away it was
+          about {oneDp(c.closed.away_yellows!)} against {oneDp(c.crowds.away_yellows!)}.
+        </>
+      ),
+      nerd: (
         <p>
-          {club.name} were shown <C>{fmt2(cards!.crowds.home_yellows!)}</C> yellow cards per home match with fans and{" "}
-          <C>{fmt2(cards!.closed.home_yellows!)}</C> behind closed doors. Away: <C>{fmt2(cards!.crowds.away_yellows!)}</C>{" "}
-          with fans, <C>{fmt2(cards!.closed.away_yellows!)}</C> without.
+          Yellow cards per match: at home <C>{fmt2(c.crowds.home_yellows!)}</C> with fans, <C>{fmt2(c.closed.home_yellows!)}</C>{" "}
+          without; away <C>{fmt2(c.crowds.away_yellows!)}</C> with fans, <C>{fmt2(c.closed.away_yellows!)}</C> without.
         </p>
       ),
     });
+  }
 
   return (
     <Scrolly
       steps={steps}
-      label={`Slope chart: home edge with fans and behind closed doors, ${club.name} against the league.`}
+      label={`Chart: the extra points per game at home with fans and in empty stadiums, ${club.name} against the ${ctx.leagueName} average.`}
       legend={(k) =>
         k === "cards" ? (
           <Legend
@@ -122,7 +159,12 @@ function Ch2Story({ d, ctx }: { d: Ch2; ctx: StoryCtx }) {
             ]}
           />
         ) : (
-          <Legend items={[...(k === "club" ? [{ kind: "club" as const, label: club.name }] : []), { kind: "league", label: "League" }]} />
+          <Legend
+            items={[
+              ...(k === "club" ? [{ kind: "club" as const, label: club.name }] : []),
+              { kind: "league", label: `${ctx.leagueName} average` },
+            ]}
+          />
         )
       }
       render={(k, size) =>
@@ -130,8 +172,8 @@ function Ch2Story({ d, ctx }: { d: Ch2; ctx: StoryCtx }) {
           <SlopeChart
             size={size}
             left="With fans"
-            right="Closed doors"
-            unit="Yellow cards per match"
+            right="Empty stadiums"
+            unit="Yellow cards per game"
             format={fmt2}
             series={[
               { key: "h", kind: "club", a: cards!.crowds.home_yellows, b: cards!.closed.home_yellows, show: true },
@@ -142,8 +184,8 @@ function Ch2Story({ d, ctx }: { d: Ch2; ctx: StoryCtx }) {
           <SlopeChart
             size={size}
             left="With fans"
-            right="Closed doors"
-            unit="Home edge, points per match"
+            right="Empty stadiums"
+            unit="Extra points per game at home"
             format={fmtSigned}
             include={[0]}
             series={[

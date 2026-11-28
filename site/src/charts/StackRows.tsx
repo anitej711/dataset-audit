@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, m } from "motion/react";
-import { inset, type Size } from "./core";
+import { fitLabel, inset, type Size } from "./core";
+import { useEntrance } from "../anim/react";
 
 export interface StackPart {
   key: "W" | "D" | "L";
@@ -22,10 +24,14 @@ export function StackRows({ size, rows }: { size: Size; rows: StackRow[] }) {
   const x = scaleLinear().domain([0, 1]).range([box.x0, box.x1]);
   const rowH = Math.min(84, (box.y1 - box.y0) / Math.max(1, rows.length));
   const barH = Math.min(30, rowH * 0.42);
+  const narrow = size.width < 460;
   const top = box.y0 + (box.y1 - box.y0 - rowH * rows.length) / 2;
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-seg", how: "right" }], false);
+
   return (
-    <g className="stackrows">
+    <g className="stackrows" ref={root}>
       <AnimatePresence initial={false}>
         {rows.map((row, i) => {
           const total = row.parts.reduce((s, p) => s + p.v, 0) || 1;
@@ -34,10 +40,12 @@ export function StackRows({ size, rows }: { size: Size; rows: StackRow[] }) {
           return (
             <m.g key={row.key} initial={{ opacity: 0, y: ry }} animate={{ opacity: 1, y: ry }} exit={{ opacity: 0 }}>
               <text x={box.x0} y={-10} className="c-rowlabel">
-                {row.label}
+                <title>{row.label}</title>
+                {fitLabel(row.label, (narrow ? box.x1 - box.x0 : box.x1 - box.x0 - 90))}
               </text>
               {row.note && (
-                <text x={box.x1} y={-10} textAnchor="end" className="c-tick">
+                // beside the label when there's room; under the bar on narrow screens so they don't collide
+                <text x={box.x1} y={narrow ? barH + 14 : -10} textAnchor="end" className="c-tick">
                   {row.note}
                 </text>
               )}

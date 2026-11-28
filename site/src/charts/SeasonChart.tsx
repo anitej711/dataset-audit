@@ -1,9 +1,10 @@
-import { useState, type PointerEvent as ReactPointerEvent } from "react";
+import { type PointerEvent as ReactPointerEvent, useRef, useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { AnimatePresence, m } from "motion/react";
 import { inset, Tip, XAxis, YAxis, type Size } from "./core";
 import { seasonTick, seasonTicks } from "../lib/season";
+import { useEntrance } from "../anim/react";
 
 export interface SeasonPoint {
   year: number;
@@ -88,8 +89,11 @@ export function SeasonChart({
     setHover({ year: Math.min(last, Math.max(first, yr)), py: box.y0 + e.clientY - r.top });
   };
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-dot", how: "pop" }], true);
+
   return (
-    <g className="seasonchart">
+    <g className="seasonchart" ref={root}>
       <YAxis y={y} box={box} ticks={yTicks} format={yFormat} label={yLabel} zero={zero} />
       <XAxis x={x} box={box} ticks={xt} format={seasonTick} />
       {refs.map((r) => (

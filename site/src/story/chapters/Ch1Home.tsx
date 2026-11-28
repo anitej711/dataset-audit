@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { m } from "motion/react";
@@ -9,6 +10,9 @@ import { Chapter, type StoryCtx } from "../Chapter";
 import { Scrolly, type StepDef } from "../Scrolly";
 import { Numbers, or } from "../Numbers";
 import { C, ciText, fmt2, fmtSigned, L, verdict } from "../text";
+import { linkPlain, pointsWords, vsLeaguePlain } from "../plain";
+import { Term } from "../Term";
+import { useDrawOnView, usePopInOnce } from "../../anim/react";
 
 type Cloud = LeagueFile["team_seasons"];
 type StepKey = "league" | "club" | "seasons" | "cloud";
@@ -29,39 +33,38 @@ function pearson(xs: number[], ys: number[]): number {
   return sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0;
 }
 
-function linkWords(r: number): string {
-  const a = Math.abs(r);
-  const strength = a < 0.1 ? "almost no link" : a < 0.3 ? "a weak link" : a < 0.5 ? "a moderate link" : "a strong link";
-  if (a < 0.1) return strength;
-  return `${strength}: ${r > 0 ? "stronger" : "weaker"} sides tended to have bigger home edges`;
-}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const int = (n: number) => Math.round(n).toLocaleString("en-GB");
 
 export function Ch1Home({ ch, ctx }: { ch: ClubFile["ch1"]; ctx: StoryCtx }) {
+  const headline = `How much does playing at home help ${ctx.club.name}?`;
   const lede = (
     <>
-      How many more points per match did {ctx.club.name} take at home than away, and how does that compare with{" "}
-      {ctx.theLeague} over the same seasons?
+      Most teams do better at their own ground. Here’s how much better {ctx.club.name} did, and whether that’s unusual for{" "}
+      {ctx.theLeague}.
     </>
   );
-  if (ch.status === "not_available") return <Chapter id="ch1" status={ch.status} reason={ch.reason} lede={lede} />;
+  if (ch.status === "not_available")
+    return <Chapter id="ch1" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   const n = ch.by_season.length;
   return (
     <Chapter
       id="ch1"
       status={ch.status}
       lede={lede}
-      sample={`${ctx.club.name} played ${plural(n, "completed season")} here; a single season can swing the home edge a long way.`}
+      headline={headline}
+      sample={`${ctx.club.name} played only ${n === 1 ? "one season" : plural(n, "season")} here, and a single season can swing these numbers a lot.`}
       foot={
         <>
-          Home edge = points per home match minus points per away match (3 for a win, 1 for a draw). The interval is a 95%
-          bootstrap interval.
+          How it’s worked out: points per home game minus points per away game (3 for a win, 1 for a draw). The shaded band
+          is a 95% bootstrap interval.
         </>
       }
     >
       <Ch1Story d={ch} ctx={ctx} />
       <Numbers
-        caption={`${ctx.club.name}: points per match at home and away, and home edge against the league, by season`}
-        head={["Season", "Home ppm", "Away ppm", "Home edge", "League edge"]}
+        caption={`${ctx.club.name}: points per game at home and away, and the extra at home against the league, by season`}
+        head={["Season", "Points per game at home", "Points per game away", "Extra at home", "League: extra at home"]}
         rows={ch.by_season.map((r) => [
           `${r.season}${r.short_season ? " *" : ""}`,
           or(r.home_ppg, fmt2),
@@ -80,41 +83,94 @@ function Ch1Story({ d, ctx }: { d: Ch1; ctx: StoryCtx }) {
   const rows = d.by_season.filter((r) => r.edge !== null) as (Ch1["by_season"][number] & { edge: number })[];
   const best = rows.reduce((a, b) => (b.edge > a.edge ? b : a), rows[0]!);
   const worst = rows.reduce((a, b) => (b.edge < a.edge ? b : a), rows[0]!);
+  const pos = rows.filter((r) => r.edge > 0).length;
   const neg = rows.filter((r) => r.edge < 0).length;
+  const level = rows.length - pos - neg;
   const short = rows.filter((r) => r.short_season).map((r) => r.season);
+  const seasonsHere = rows.length === 1 ? "the one season" : `the ${plural(rows.length, "season")}`;
 
   const cloud: Cloud = ctx.league?.team_seasons ?? [];
   const mine = cloud.filter((t) => t.team === club.fd_name);
   const r = pearson(cloud.map((t) => t.ppg), cloud.map((t) => t.home_edge));
 
+  const le = o.league_edge;
+  const vs = vsLeaguePlain(o.edge_ci, le, ctx.theLeague);
+  const clubPlain =
+    o.edge >= 0.05 ? (
+      <>
+        {club.name} picked up {pointsWords(o.edge)} more per game at home than away: {vs}.
+      </>
+    ) : o.edge <= -0.05 ? (
+      <>
+        {club.name} actually picked up {pointsWords(o.edge)} more per game away than at home: {vs}.
+      </>
+    ) : (
+      <>
+        {club.name} picked up about the same at home as away: {vs}.
+      </>
+    );
+
   const steps: StepDef<StepKey>[] = [
     {
       key: "league",
-      title: "The league",
-      body: (
+      title: cap(ctx.theLeague),
+      big: {
+        value: le,
+        format: fmtSigned,
+        tone: "league",
+        unit: (
+          <>
+            <Term k="points">points</Term> per game better at home
+          </>
+        ),
+      },
+      plain:
+        le >= 0.05 ? (
+          <>
+            In {seasonsHere} {club.name} spent in {ctx.theLeague}, home teams picked up {pointsWords(le)} more per game than
+            away teams.
+          </>
+        ) : (
+          <>
+            In {seasonsHere} {club.name} spent in {ctx.theLeague}, home and away teams picked up about the same per game.
+          </>
+        ),
+      nerd: (
         <p>
-          In the {rows.length === 1 ? "one season" : plural(rows.length, "season")} {club.name} spent in {ctx.theLeague},
-          the league’s home edge averaged{" "}
-          <L>{fmtSigned(o.league_edge)}</L> points per match. The grey line is that edge, season by season.
+          League <Term k="home-edge">home edge</Term> (points per home match minus points per away match), averaged over the
+          same {plural(rows.length, "season")}: <L>{fmtSigned(le)}</L>. The grey line shows it season by season.
         </p>
       ),
     },
     {
       key: "club",
       title: club.name,
-      body: (
+      big: {
+        value: o.edge,
+        format: fmtSigned,
+        unit: o.edge >= 0 ? "points per game better at home" : "points per game: better away",
+      },
+      plain: clubPlain,
+      nerd: (
         <>
           <p>
-            {club.name} took <C>{fmt2(o.home_ppg)}</C> points per home match and <C>{fmt2(o.away_ppg)}</C> per away match: a
-            home edge of <C>{fmtSigned(o.edge)}</C>
-            {ciText(o.edge_ci) && <> ({ciText(o.edge_ci)})</>}.
+            Points per match: <C>{fmt2(o.home_ppg)}</C> at home, <C>{fmt2(o.away_ppg)}</C> away. Home edge{" "}
+            <C>{fmtSigned(o.edge)}</C>
+            {ciText(o.edge_ci) && (
+              <>
+                {" "}
+                (<Term k="interval">95% interval</Term> {ciText(o.edge_ci).replace("95% interval ", "")}, from a{" "}
+                <Term k="bootstrap">bootstrap</Term>)
+              </>
+            )}
+            .
           </p>
           <p>
-            That is {verdict(o.edge_ci, o.league_edge)} (<L>{fmtSigned(o.league_edge)}</L>).
+            League average over the same seasons: <L>{fmtSigned(le)}</L>. The club’s figure is {verdict(o.edge_ci, le)}.
           </p>
-          <p className="step__aside">
-            In goal difference per match, home minus away: <C>{fmtSigned(o.goal_edge)}</C>, league{" "}
-            <L>{fmtSigned(o.league_goal_edge)}</L>.
+          <p>
+            <Term k="goal-difference">Goal difference</Term> per match, home minus away: <C>{fmtSigned(o.goal_edge)}</C>{" "}
+            (league <L>{fmtSigned(o.league_goal_edge)}</L>).
           </p>
         </>
       ),
@@ -124,23 +180,36 @@ function Ch1Story({ d, ctx }: { d: Ch1; ctx: StoryCtx }) {
     steps.push({
       key: "seasons",
       title: "Season by season",
-      body: (
+      big: { value: pos, format: int, unit: `of ${rows.length} seasons better at home` },
+      plain:
+        neg === 0 && level === 0 ? (
+          <>
+            {club.name} did better at home than away in every one of their {rows.length} seasons here. The biggest gap came
+            in {best.season}.
+          </>
+        ) : (
+          <>
+            The biggest home boost came in {best.season}.
+            {neg > 0 && (
+              <>
+                {" "}
+                In {neg === 1 ? "one season" : `${neg} seasons`} they actually did better away (the dots below the dashed
+                zero line).
+              </>
+            )}
+            {level > 0 && <> In {level === 1 ? "one season" : `${level} seasons`} there was no difference.</>}
+          </>
+        ),
+      nerd: (
         <>
           <p>
             Biggest home edge: <C>{best.season}</C> ({fmtSigned(best.edge)}). Smallest: <C>{worst.season}</C> (
-            {fmtSigned(worst.edge)}).
-          </p>
-          <p>
-            {neg === 0 ? (
-              <>The edge was positive in every one of the {rows.length} seasons.</>
-            ) : (
-              <>
-                In <C>{neg}</C> of {rows.length} seasons {club.name} did better away than at home (below the zero line).
-              </>
-            )}
+            {fmtSigned(worst.edge)}). Seasons below zero: {neg}.
           </p>
           {short.length > 0 && (
-            <p className="step__aside">Hollow dots are shortened seasons ({short.join(", ")}).</p>
+            <p>
+              Hollow dots are <Term k="short-season">shortened seasons</Term> ({short.join(", ")}).
+            </p>
           )}
         </>
       ),
@@ -148,38 +217,44 @@ function Ch1Story({ d, ctx }: { d: Ch1; ctx: StoryCtx }) {
   if (mine.length > 0 && cloud.length >= 20)
     steps.push({
       key: "cloud",
-      title: `Against every ${ctx.leagueName} side`,
-      body: (
+      title: `Every ${ctx.leagueName} team, every season`,
+      big: { value: cloud.length, format: int, unit: "team seasons, one grey dot each", tone: "league" },
+      plain: (
         <>
-          <p>
-            Each grey dot is one club’s season in {ctx.theLeague} ({cloud.length.toLocaleString("en-GB")} in all): points per
-            match across, home edge up. {club.name}’s {plural(mine.length, "season")} {mine.length === 1 ? "is" : "are"} in
-            colour.
-          </p>
-          <p>
-            Across the league there is {linkWords(r)} (correlation {r.toFixed(2).replace("-", "−")}).
-          </p>
+          Do better teams get a bigger boost from playing at home? Across {ctx.theLeague},{" "}
+          {Math.abs(r) < 0.1
+            ? "hardly at all: the better teams (further right) don’t sit noticeably higher."
+            : r > 0
+              ? `${linkPlain(r)}: the better teams (further right) tend to sit a little higher.`
+              : `${linkPlain(r)}, and the other way round: the better teams (further right) tend to sit a little lower.`}{" "}
+          {club.name}’s {mine.length === 1 ? "season is" : "seasons are"} in colour.
         </>
+      ),
+      nerd: (
+        <p>
+          <Term k="correlation">Correlation</Term> between points per match and home edge across all{" "}
+          {cloud.length.toLocaleString("en-GB")} team-seasons: r = {r.toFixed(2).replace("-", "−")}.
+        </p>
       ),
     });
 
   return (
     <Scrolly
       steps={steps}
-      label={`${club.name}'s home edge by season against the league average, then every team-season in the league.`}
-      legend={(k) => {
-        return (
-          <Legend
-            items={[
-              ...(k !== "league" ? [{ kind: "club" as const, label: club.name }] : []),
-              k === "cloud"
-                ? { kind: "league" as const, label: "Every club’s seasons" }
-                : { kind: "league" as const, label: "League average" },
-              ...(k === "club" || k === "seasons" ? [{ kind: "band" as const, label: `${club.name} overall, 95% interval` }] : []),
-            ]}
-          />
-        );
-      }}
+      label={`Chart: how many more points per game ${club.name} picked up at home than away, season by season, against the ${ctx.leagueName} average; then every team's season in the league.`}
+      legend={(k) => (
+        <Legend
+          items={[
+            ...(k !== "league" ? [{ kind: "club" as const, label: `${club.name}, each season` }] : []),
+            k === "cloud"
+              ? { kind: "league" as const, label: `Every ${ctx.leagueName} team’s season` }
+              : { kind: "league" as const, label: `${ctx.leagueName} average` },
+            ...(k === "club" || k === "seasons"
+              ? [{ kind: "band" as const, label: `${club.name} overall (band: likely range)` }]
+              : []),
+          ]}
+        />
+      )}
       render={(k, size) => <Ch1Chart size={size} step={k} d={d} cloud={cloud} mine={mine} best={best} worst={worst} />}
     />
   );
@@ -233,12 +308,15 @@ function Ch1Chart({
 
   const ci = d.overall.edge_ci;
   const showMean = step === "club" || step === "seasons";
+  const root = useRef<SVGGElement>(null);
+  useDrawOnView(root); // the league line draws itself the first time the chart is in view
+  usePopInOnce(root, ".c-dot--club", step === "club"); // the club's season dots pop in when they first appear
 
   return (
-    <g>
-      <YAxis y={y} box={box} ticks={y.ticks(5)} format={fmtSigned} label="Home edge, points per match" zero />
+    <g ref={root}>
+      <YAxis y={y} box={box} ticks={y.ticks(5)} format={fmtSigned} label="Extra points per game at home" zero />
       {scatter ? (
-        <XAxis x={xPpg} box={box} ticks={xPpg.ticks(6)} format={fmt2} label="Points per match in the season" />
+        <XAxis x={xPpg} box={box} ticks={xPpg.ticks(6)} format={fmt2} label="Points per game over the season (better teams →)" />
       ) : (
         <XAxis x={xTime} box={box} ticks={seasonTicks(first, last, Math.max(2, Math.floor((box.x1 - box.x0) / 78)))} format={seasonTick} />
       )}

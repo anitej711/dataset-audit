@@ -1,9 +1,11 @@
+import { useRef } from "react";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { m } from "motion/react";
 import type { Ch10 } from "../data/types";
 import { inset, padDomain, YAxis, type Size } from "./core";
 import { fmtSigned } from "../lib/format";
 import { seasonTick, startYear } from "../lib/season";
+import { useEntrance } from "../anim/react";
 
 /**
  * "total": actual points (club colour) against the model's expected points (outline), per season.
@@ -25,14 +27,17 @@ export function ModelBars({ size, rows, mode }: { size: Size; rows: Ch10["by_sea
   const y0 = y(Math.max(dom[0], 0));
   const bar = (v: number) => ({ y: Math.min(y(v), y(0)), height: Math.abs(y(v) - y(0)) });
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-bar", how: "up" }], false);
+
   return (
-    <g className="modelbars">
+    <g className="modelbars" ref={root}>
       <YAxis
         y={y}
         box={box}
         ticks={y.ticks(5)}
         format={(v) => (mode === "total" ? String(v) : fmtSigned(v).replace(".00", ""))}
-        label={mode === "total" ? "Points in the season" : "Actual minus expected points"}
+        label={mode === "total" ? "Points in the season" : "Points above (+) or below (−) what the model expected"}
         zero={mode === "venue"}
       />
       {rows.map((r, i) => {

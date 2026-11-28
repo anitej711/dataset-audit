@@ -7,29 +7,34 @@ import { startYear } from "../../lib/season";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { C, L } from "../text";
 import { Numbers, or } from "../Numbers";
+import { Lead } from "../Scrolly";
+import { Term } from "../Term";
 
 const r0 = (n: number) => Math.round(n).toLocaleString("en-GB");
 
 export function E1Elo({ ch, ctx }: { ch: ClubFile["e1"]; ctx: StoryCtx }) {
+  const headline = `How strong was ${ctx.club.name}, season by season?`;
   const lede = (
     <>
-      An Elo rating rises when a club does better than expected in a match and falls when it does worse; surprises move it
-      more. This is {ctx.club.name}’s rating at the end of each season, against the league’s middle and top.
+      A <Term k="elo">strength rating</Term> that goes up when a team does better than expected and down when it does
+      worse. Here is {ctx.club.name}’s at the end of each season, against the league’s middle and top.
     </>
   );
-  if (ch.status === "not_available") return <Chapter id="e1" status={ch.status} reason={ch.reason} lede={lede} />;
+  if (ch.status === "not_available")
+    return <Chapter id="e1" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="e1"
       status={ch.status}
       lede={lede}
-      sample={`Only ${plural(ch.by_season.length, "season")} of ratings here, so there is little of a trend.`}
+      headline={headline}
+      sample={`there ${ch.by_season.length === 1 ? "is only one season" : `are only ${plural(ch.by_season.length, "season")}`} of ratings here, so there’s little of a trend.`}
       foot={<>{ch.note} Ratings are within this league only, so they can’t be compared across leagues.</>}
     >
       <E1Body d={ch} ctx={ctx} />
       <Numbers
         caption={`${ctx.club.name}: end-of-season Elo rating with the league median and highest`}
-        head={["Season", "Elo", "League median", "League’s highest"]}
+        head={["Season", "Rating (Elo)", "League middle", "League’s highest"]}
         rows={ch.by_season.map((r) => {
           const l = ctx.league?.elo.find((e) => e.season === r.season);
           return [r.season, r0(r.elo), or(l?.median, r0), or(l?.max, r0)];
@@ -57,43 +62,42 @@ function E1Body({ d, ctx }: { d: E1; ctx: StoryCtx }) {
 
   return (
     <div className="extra">
-      <div className="extra__text">
-        <p>
-          Peak: <C>{r0(peak.elo)}</C> at the end of {peak.season}. Latest: <C>{r0(last.elo)}</C> ({last.season}
-          {last.season === current ? ", so far" : ""})
-          {lg.get(last.season) && (
-            <>
-              , against a league median of <L>{r0(lg.get(last.season)!.median)}</L>
-            </>
-          )}
-          .
-        </p>
-        {ctx.league && (
-          <p className="muted">
-            {tops > 0 ? (
-              <>
-                {club.name} ended <C>{tops === 1 ? "one season" : `${tops} seasons`}</C> with the league’s highest rating.
-              </>
-            ) : (
-              <>{club.name} never ended a completed season with the league’s highest rating.</>
-            )}
+      <Lead
+        title="Strength rating"
+        big={{ value: peak.elo, format: r0, from: Math.min(peak.elo, 1000), unit: `highest rating, at the end of ${peak.season}` }}
+        plain={
+          <>
+            Their latest rating is {r0(last.elo)}
+            {last.season === current ? " (this season so far)" : ""}
+            {lg.get(last.season) && <>, where a middle-of-the-table team sits around {r0(lg.get(last.season)!.median)}</>}.{" "}
+            {ctx.league &&
+              (tops > 0
+                ? `${club.name} ended ${tops === 1 ? "one season" : `${tops} seasons`} as the league’s highest-rated team.`
+                : `${club.name} never ended a finished season as the league’s highest-rated team.`)}
+          </>
+        }
+        nerd={
+          <p>
+            End-of-season <Term k="elo">Elo</Term>: peak <C>{r0(peak.elo)}</C> ({peak.season}), latest <C>{r0(last.elo)}</C> (
+            {last.season}){lg.get(last.season) && <>; league median <L>{r0(lg.get(last.season)!.median)}</L>, highest <L>{r0(lg.get(last.season)!.max)}</L></>}
+            . {d.note}
           </p>
-        )}
-      </div>
+        }
+      />
       <figure className="extra__figure">
         <Legend
           items={[
             { kind: "club", label: club.name },
             ...(ctx.league
               ? [
-                  { kind: "league" as const, label: "League median" },
+                  { kind: "league" as const, label: "Middle of the league" },
                   { kind: "league-dash" as const, label: "League’s highest" },
                 ]
               : []),
           ]}
         />
         <div className="extra__chart">
-          <ChartBox label={`${club.name}'s end-of-season Elo rating against the league median and highest rating.`}>
+          <ChartBox label={`Chart: ${club.name}'s strength rating at the end of each season, against the middle and the top of the league.`}>
             {(size) => (
               <SeasonChart
                 size={size}
@@ -101,7 +105,7 @@ function E1Body({ d, ctx }: { d: E1; ctx: StoryCtx }) {
                 domain={y.domain() as [number, number]}
                 yTicks={y.ticks(5)}
                 yFormat={r0}
-                yLabel="Elo rating, end of season"
+                yLabel="Strength rating at the end of the season"
                 series={[
                   ...(ctx.league
                     ? [

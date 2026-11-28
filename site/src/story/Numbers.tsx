@@ -18,7 +18,7 @@ export function Numbers({
   return (
     <details className="season-table numbers">
       <summary>{summary}</summary>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label={caption}>
         <table>
           <caption className="sr-only">{caption}</caption>
           <thead>

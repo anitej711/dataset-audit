@@ -26,6 +26,10 @@ export interface Metric {
   noChart?: boolean;
   /** Only meaningful within one league (Elo ratings are league-specific). */
   sameLeagueOnly?: boolean;
+  /** Show the value as is instead of counting up (e.g. positions). */
+  noCount?: boolean;
+  /** Where the count-up starts (default 0). */
+  countFrom?: number;
   get: (c: ClubFile) => MetricValue;
 }
 
@@ -42,8 +46,8 @@ export const METRICS: Metric[] = [
   {
     key: "home-edge",
     chapter: "hero",
-    label: "Home edge",
-    help: "Points per home match minus points per away match",
+    label: "Extra points per game at home",
+    help: "Points per home game minus points per away game",
     format: fmtSigned,
     signed: true,
     get: ({ hero, ch1 }) =>
@@ -54,7 +58,7 @@ export const METRICS: Metric[] = [
   {
     key: "home-ppg",
     chapter: "hero",
-    label: "Points per home match",
+    label: "Points per home game",
     help: "3 for a win, 1 for a draw",
     format: fmt2,
     get: ({ hero, ch1 }) => (hero.home_ppg === null ? missing(ch1) : { v: hero.home_ppg, status: hero.status }),
@@ -62,7 +66,7 @@ export const METRICS: Metric[] = [
   {
     key: "away-ppg",
     chapter: "hero",
-    label: "Points per away match",
+    label: "Points per away game",
     help: "3 for a win, 1 for a draw",
     format: fmt2,
     get: ({ hero, ch1 }) => (hero.away_ppg === null ? missing(ch1) : { v: hero.away_ppg, status: hero.status }),
@@ -70,8 +74,8 @@ export const METRICS: Metric[] = [
   {
     key: "goal-edge",
     chapter: "ch1",
-    label: "Home edge in goals",
-    help: "Goal difference per match, home minus away",
+    label: "Extra goal difference per game at home",
+    help: "Goals scored minus let in, per game, home minus away",
     format: fmtSigned,
     signed: true,
     get: ({ ch1 }) =>
@@ -82,8 +86,8 @@ export const METRICS: Metric[] = [
   {
     key: "crowds",
     chapter: "ch2",
-    label: "Change in home edge without fans",
-    help: "Behind closed doors minus with fans, points per match",
+    label: "Change in the home boost without fans",
+    help: "Empty stadiums minus with fans, points per game",
     format: fmtSigned,
     signed: true,
     get: ({ ch2 }) =>
@@ -95,7 +99,7 @@ export const METRICS: Metric[] = [
     key: "away-yellows",
     chapter: "ch3",
     label: "Extra yellow cards away",
-    help: "Yellows per away match minus per home match",
+    help: "Yellow cards per away game minus per home game",
     format: fmtSigned,
     signed: true,
     get: ({ ch3 }) =>
@@ -111,7 +115,7 @@ export const METRICS: Metric[] = [
   {
     key: "rule-goals",
     chapter: "ch4",
-    label: "Goals per match after 2023/24",
+    label: "Goals per game after 2023/24",
     help: "After the change ÷ before, both teams (English leagues only)",
     format: times,
     get: ({ ch4 }) =>
@@ -122,7 +126,7 @@ export const METRICS: Metric[] = [
   {
     key: "home-scored",
     chapter: "ch5",
-    label: "Goals per home match",
+    label: "Goals per home game",
     help: "Scored, at home",
     format: fmt2,
     get: ({ ch5 }) =>
@@ -134,7 +138,7 @@ export const METRICS: Metric[] = [
     key: "home-clean",
     chapter: "ch5",
     label: "Clean sheets at home",
-    help: "Share of home matches without conceding",
+    help: "Share of home games without letting in a goal",
     format: pct,
     get: ({ ch5 }) =>
       ch5.status === "not_available"
@@ -177,7 +181,7 @@ export const METRICS: Metric[] = [
     key: "shot-share",
     chapter: "ch7",
     label: "Share of shots at home",
-    help: "The club’s shots out of all shots in its home matches",
+    help: "The club’s shots out of all shots in its home games",
     format: pct,
     get: ({ ch7 }) =>
       ch7.status === "not_available"
@@ -198,8 +202,8 @@ export const METRICS: Metric[] = [
   {
     key: "corners-win",
     chapter: "ch8",
-    label: "Won the match when winning the corner count",
-    help: "Share of those matches won",
+    label: "Won the game when they had more corners",
+    help: "Share of those games won",
     format: pct,
     get: ({ ch8 }) =>
       ch8.status === "not_available"
@@ -209,8 +213,8 @@ export const METRICS: Metric[] = [
   {
     key: "ppg",
     chapter: "ch9",
-    label: "Points per match, all seasons",
-    help: "Total points ÷ total matches, completed seasons",
+    label: "Points per game, all seasons",
+    help: "Total points ÷ total games, finished seasons",
     format: fmt2,
     get: ({ ch9 }) => {
       if (ch9.status === "not_available") return missing(ch9);
@@ -226,14 +230,15 @@ export const METRICS: Metric[] = [
     help: "Highest final position in this league",
     format: ordinal,
     noChart: true,
+    noCount: true,
     get: ({ ch9 }) =>
       ch9.status === "not_available" ? missing(ch9) : { v: Math.min(...ch9.by_season.map((r) => r.pos)), status: ch9.status },
   },
   {
     key: "vs-model",
     chapter: "ch10",
-    label: "Points above the model, per match",
-    help: "Actual minus expected points (Elo + form), 2019/20 on",
+    label: "Points above expectations, per game",
+    help: "Points got minus points a forecasting model expected, 2019/20 on",
     format: fmtSigned,
     signed: true,
     get: ({ ch10 }) => {
@@ -245,10 +250,11 @@ export const METRICS: Metric[] = [
   {
     key: "elo-peak",
     chapter: "e1",
-    label: "Highest end-of-season Elo",
-    help: "Completed seasons; Elo is league-specific",
+    label: "Highest strength rating (Elo)",
+    help: "End of a finished season; ratings are league-specific",
     format: (v) => fmtInt(Math.round(v)),
     sameLeagueOnly: true,
+    countFrom: 1000,
     get: ({ e1, hero }) => {
       if (e1.status === "not_available") return missing(e1);
       const lastDone = hero.seasons.at(-1);
@@ -260,8 +266,8 @@ export const METRICS: Metric[] = [
     key: "unbeaten",
     chapter: "e5",
     label: "Longest unbeaten run",
-    help: "League matches, 2010/11 on",
-    format: (v) => `${fmtInt(v)} matches`,
+    help: "League games, 2010/11 on",
+    format: (v) => `${fmtInt(Math.round(v))} games`,
     get: ({ e5 }) => (e5.status === "not_available" ? missing(e5) : { v: e5.longest_unbeaten.length, status: e5.status }),
   },
 ];

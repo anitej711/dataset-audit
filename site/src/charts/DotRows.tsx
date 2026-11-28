@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { scaleLinear } from "d3-scale";
 import { AnimatePresence, m } from "motion/react";
-import { inset, XAxis, type Size } from "./core";
+import { fitLabel, inset, XAxis, type Size } from "./core";
+import { useEntrance } from "../anim/react";
 
 export type MarkStyle = "club" | "club-hollow" | "league" | "league-hollow";
 
@@ -48,8 +50,11 @@ export function DotRows({
   const top = box.y0 + (box.y1 - box.y0 - rowH * rows.length) / 2;
   const rowY = (i: number) => top + rowH * i + rowH * 0.62;
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-dot", how: "pop" }, { sel: ".c-ci, .c-conn", how: "right" }], false);
+
   return (
-    <g className="dotrows">
+    <g className="dotrows" ref={root}>
       <XAxis x={x} box={box} ticks={ticks} format={tickFormat} label={axisLabel} />
       {refs.map((r) => (
         <m.g key={r.key} initial={false} animate={{ x: x(r.v) }}>
@@ -70,7 +75,8 @@ export function DotRows({
           return (
             <m.g key={row.key} initial={{ opacity: 0, y: rowY(i) }} animate={{ opacity: 1, y: rowY(i) }} exit={{ opacity: 0 }}>
               <text x={box.x0} y={-17} className="c-rowlabel">
-                {row.label}
+                <title>{row.label}</title>
+                {fitLabel(row.label, box.x1 - box.x0 + 30)}
               </text>
               <line x1={box.x0} x2={box.x1} className="c-track" />
               {row.connect && lo && hi && (

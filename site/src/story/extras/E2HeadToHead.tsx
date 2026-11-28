@@ -1,10 +1,13 @@
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useRef, useState } from "react";
 import type { ClubFile, E2, H2H } from "../../data/types";
 import { Badge } from "../../components/Badge";
 import { href } from "../../router";
 import { fmt2, plural, searchKey } from "../../lib/format";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { C } from "../text";
+import { Lead } from "../Scrolly";
+import { whole } from "../plain";
+import { useStaggerIn } from "../../anim/react";
 
 type Sort = "played" | "best" | "worst" | "name";
 const SORTS: { key: Sort; label: string }[] = [
@@ -16,14 +19,17 @@ const SORTS: { key: Sort; label: string }[] = [
 const PAGE = 24;
 
 export function E2HeadToHead({ ch, ctx, leagueSlug }: { ch: ClubFile["e2"]; ctx: StoryCtx; leagueSlug: string }) {
-  const lede = <>Every opponent {ctx.club.name} met in {ctx.theLeague}, with the record against each.</>;
-  if (ch.status === "not_available") return <Chapter id="e2" status={ch.status} reason={ch.reason} lede={lede} />;
+  const headline = `Who did ${ctx.club.name} do best and worst against?`;
+  const lede = <>Every team {ctx.club.name} played in {ctx.theLeague}, with their record against each.</>;
+  if (ch.status === "not_available")
+    return <Chapter id="e2" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="e2"
       status={ch.status}
       lede={lede}
-      foot={<>Completed seasons only. Points per match: 3 for a win, 1 for a draw.</>}
+      headline={headline}
+      foot={<>Finished seasons only. Points per game: 3 for a win, 1 for a draw. The big number on each tile is points per game.</>}
     >
       <E2Body d={ch} ctx={ctx} leagueSlug={leagueSlug} />
     </Chapter>
@@ -52,16 +58,27 @@ function E2Body({ d, ctx, leagueSlug }: { d: E2; ctx: StoryCtx; leagueSlug: stri
   };
   const shown = opps.filter((o) => !q || searchKey(`${ctx.nameOf(o.opp)} ${o.opp}`).includes(q)).sort(cmp[sort]);
   const visible = all || q ? shown : shown.slice(0, PAGE);
+  const grid = useRef<HTMLUListElement>(null);
+  useStaggerIn(grid, ":scope > li", { step: 30 });
 
   return (
     <div className="h2h">
-      <div className="extra__text">
-        <p>
-        {club.name} played {plural(opps.length, "different opponent")}. Best record against a side met at least{" "}
-        {plural(minP, "time")}: <C>{ctx.nameOf(best.opp)}</C> ({fmt2(best.ppg)} points per match from {best.P}). Worst:{" "}
-        <C>{ctx.nameOf(worst.opp)}</C> ({fmt2(worst.ppg)} from {worst.P}).
-        </p>
-      </div>
+      <Lead
+        title="Opponents"
+        big={{ value: opps.length, format: whole, unit: `different teams played in ${ctx.theLeague}` }}
+        plain={
+          <>
+            Of the teams they met at least {plural(minP, "time")}, {club.name} did best against {ctx.nameOf(best.opp)} (
+            {fmt2(best.ppg)} points a game) and worst against {ctx.nameOf(worst.opp)} ({fmt2(worst.ppg)}).
+          </>
+        }
+        nerd={
+          <p>
+            Best record (at least {plural(minP, "match", "matches")}): <C>{ctx.nameOf(best.opp)}</C>, {fmt2(best.ppg)} points per
+            match from {best.P}. Worst: <C>{ctx.nameOf(worst.opp)}</C>, {fmt2(worst.ppg)} from {worst.P}.
+          </p>
+        }
+      />
       <div className="h2h__controls">
         <div className="seg" role="group" aria-label="Sort opponents">
           {SORTS.map((s) => (
@@ -81,7 +98,7 @@ function E2Body({ d, ctx, leagueSlug }: { d: E2; ctx: StoryCtx; leagueSlug: stri
       {shown.length === 0 ? (
         <p className="muted">No opponent matches “{query}”.</p>
       ) : (
-        <ul className="h2h__grid">
+        <ul className="h2h__grid" ref={grid}>
           {visible.map((o) => (
             <Tile key={o.opp} o={o} ctx={ctx} leagueSlug={leagueSlug} />
           ))}
@@ -118,11 +135,11 @@ function Tile({ o, ctx, leagueSlug }: { o: H2H; ctx: StoryCtx; leagueSlug: strin
         <span className="recbar__seg rec--l" style={{ flexGrow: o.L }} />
       </span>
       <span className="h2h__meta">
-        P{o.P} · W{o.W} D{o.D} L{o.L} · {o.GF}–{o.GA}
+        {o.P} games: {o.W} won, {o.D} drawn, {o.L} lost · goals {o.GF}–{o.GA}
         <span className="muted"> · last {o.last_season}</span>
       </span>
       <span className="h2h__venue muted">
-        Home {o.home_ppg === null ? "–" : fmt2(o.home_ppg)} · Away {o.away_ppg === null ? "–" : fmt2(o.away_ppg)}
+        Points per game at home {o.home_ppg === null ? "–" : fmt2(o.home_ppg)}, away {o.away_ppg === null ? "–" : fmt2(o.away_ppg)}
       </span>
     </>
   );

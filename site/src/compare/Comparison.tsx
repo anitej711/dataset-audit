@@ -1,4 +1,4 @@
-import { useContext, type CSSProperties } from "react";
+import { useContext, useRef, type CSSProperties } from "react";
 import type { ClubFile } from "../data/types";
 import { padDomain, StaticRender, useSize } from "../charts/core";
 import { Badge } from "../components/Badge";
@@ -7,9 +7,12 @@ import { chapterMeta } from "../lib/chapters";
 import { bestOn, pairAccents, rgbTriplet } from "../lib/color";
 import { plural, seasonSpan, theLeague } from "../lib/format";
 import { METRICS, type Metric, type MetricValue } from "./metrics";
+import { Count, useStaggerIn } from "../anim/react";
 
 /** Two loaded club files side by side. Each club is measured against its own league over its own seasons. */
 export function Comparison({ a, b }: { a: ClubFile; b: ClubFile }) {
+  const rows = useRef<HTMLElement>(null);
+  useStaggerIn(rows, ".cmp-row, .cmp-group__h", { step: 28 });
   const sameLeague = a.league.slug === b.league.slug;
   if (sameLeague && a.club.slug === b.club.slug)
     return (
@@ -38,7 +41,7 @@ export function Comparison({ a, b }: { a: ClubFile; b: ClubFile }) {
   }
 
   return (
-    <article className="cmp" style={style} aria-label={`${a.club.name} compared with ${b.club.name}`}>
+    <article className="cmp" style={style} aria-label={`${a.club.name} compared with ${b.club.name}`} ref={rows}>
       {sameLeague ? <HeadToHead a={a} b={b} /> : <p className="notice cmp-note">
           Different leagues: each club is measured against its own league over its own seasons. Grey marks show that
           league’s figure, so compare each club’s gap to its league as well as the raw numbers.
@@ -91,7 +94,7 @@ function HeadToHead({ a, b }: { a: ClubFile; b: ClubFile }) {
     <section className="card cmp-h2h" aria-label="Against each other">
       <h2 className="cmp-group__h">Against each other</h2>
       <p>
-        {plural(rec.P, "league match", "league matches")} in completed seasons (last {rec.last_season}):{" "}
+        {plural(rec.P, "league game")} in finished seasons (last {rec.last_season}):{" "}
         <strong className="cmp-a">{a.club.name}</strong> won <strong className="cmp-a">{rec.W}</strong>, {rec.D} drawn,{" "}
         <strong className="cmp-b">{b.club.name}</strong> won <strong className="cmp-b">{rec.L}</strong>. Goals {rec.GF}–{rec.GA}.
       </p>
@@ -118,9 +121,11 @@ function Value({ mv, m, side, name }: { mv: MetricValue; m: Metric; side: "a" | 
   return (
     <div className={`cmp-val cmp-val--${side}`}>
       <span className="sr-only">{name}: </span>
-      <span className="cmp-val__v">{m.format(mv.v)}</span>
+      <span className="cmp-val__v">
+        {m.noCount ? m.format(mv.v) : <Count value={mv.v} format={m.format} from={m.countFrom} />}
+      </span>
       {typeof mv.league === "number" && <span className="cmp-val__sub v-league">league {m.format(mv.league)}</span>}
-      {mv.status === "small_sample" && <span className="cmp-val__warn">small sample</span>}
+      {mv.status === "small_sample" && <span className="cmp-val__warn">few games</span>}
     </div>
   );
 }

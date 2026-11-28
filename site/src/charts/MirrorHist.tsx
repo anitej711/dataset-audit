@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { m } from "motion/react";
 import { inset, type Size } from "./core";
+import { useEntrance } from "../anim/react";
 
 /**
  * Goals per match as shares: scored above the axis, conceded below. Club bars in the club colour,
@@ -31,13 +33,16 @@ export function MirrorHist({
   const bw = x.bandwidth();
   const pct = (v: number) => `${Math.round(v * 100)}%`;
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [{ sel: ".c-bar--club", how: "up" }, { sel: ".c-bar--club-soft", how: "down" }], false);
+
   return (
-    <g className="mirror">
+    <g className="mirror" ref={root}>
       <text x={box.x0} y={box.y0 - 10} className="c-axis-label">
-        Scored ↑ share of matches
+        Goals scored ↑ (share of games)
       </text>
       <text x={box.x0} y={box.y1 + 18} className="c-axis-label">
-        Conceded ↓
+        Goals let in ↓
       </text>
       {labels.map((lab, i) => {
         const x0 = x(lab) ?? 0;

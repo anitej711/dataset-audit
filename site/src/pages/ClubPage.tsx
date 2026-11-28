@@ -1,4 +1,4 @@
-import { Suspense, useEffect, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
 import { api, useResource } from "../data/api";
 import type { ChapterKey, ClubFile, Hero, LeagueFile } from "../data/types";
 import { href } from "../router";
@@ -10,6 +10,7 @@ import { Breadcrumbs, Page } from "../components/Layout";
 import { EdgeVsLeague, PpgDumbbell, RecordBar } from "../components/HeroCharts";
 import { ErrorCard, Loading, NotFound, Skeleton, StatusChip } from "../components/States";
 import { LazyStory } from "../story/lazy";
+import { Count, useStaggerIn, Words } from "../anim/react";
 
 export function ClubPage({ league, club, chapter }: { league: string; club: string; chapter?: ChapterKey }) {
   const res = useResource(`club:${league}/${club}`, () => api.club(league, club));
@@ -139,8 +140,10 @@ function HeroHead({ data, league }: { data: ClubFile; league: LeagueFile | null 
   const { club, hero } = data;
   const seasons = hero.seasons;
   const lastHere = seasons.at(-1);
+  const head = useRef<HTMLElement>(null);
+  useStaggerIn(head, ".hero__badge", { kind: "settle" });
   return (
-    <header className="hero">
+    <header className="hero" ref={head}>
       <Badge
         slug={club.slug}
         name={club.name}
@@ -156,16 +159,16 @@ function HeroHead({ data, league }: { data: ClubFile; league: LeagueFile | null 
           {league && <> · {league.league.country}</>}
         </p>
         <h1 className="hero__name" tabIndex={-1} data-autofocus>
-          {club.name}
+          <Words text={club.name} by="letter" />
         </h1>
         <p className="hero__sub">
           {hero.n_seasons > 0 ? (
             <>
-              {plural(hero.n_seasons, "completed season")} in {theLeague(data.league.name)}
+              {plural(hero.n_seasons, "finished season")} in {theLeague(data.league.name)}
               {seasons.length > 0 && <> · {seasonSpan(seasons[0], lastHere)}</>}
             </>
           ) : (
-            <>No completed season in {theLeague(data.league.name)} yet</>
+            <>No finished season in {theLeague(data.league.name)} yet</>
           )}
         </p>
         <p className="hero__tags">
@@ -203,10 +206,10 @@ function HeroStats({ hero, leagueName }: { hero: Hero; leagueName: string }) {
       <div className="stat-grid">
         {home_edge !== null && (
           <Stat
-            label="Home edge"
+            label="Extra points per game at home"
             value={
               <>
-                {fmtSigned(home_edge)} <span className="stat__unit">pts per match</span>
+                <Count value={home_edge} format={fmtSigned} /> <span className="stat__unit">home minus away</span>
               </>
             }
             wide
@@ -215,7 +218,7 @@ function HeroStats({ hero, leagueName }: { hero: Hero; leagueName: string }) {
             <p className="stat__note">
               {home_edge_ci && (
                 <>
-                  95% interval {fmtSigned(home_edge_ci[0])} to {fmtSigned(home_edge_ci[1])}.{" "}
+                  Likely range (95% interval) {fmtSigned(home_edge_ci[0])} to {fmtSigned(home_edge_ci[1])}.{" "}
                 </>
               )}
               {league_home_edge !== null && (
@@ -229,31 +232,40 @@ function HeroStats({ hero, leagueName }: { hero: Hero; leagueName: string }) {
         )}
 
         {home_ppg !== null && away_ppg !== null && (
-          <Stat label="Points per match">
+          <Stat label="Points per game">
             <dl className="pair">
               <div>
                 <dt>Home</dt>
-                <dd className="stat__value">{fmt2(home_ppg)}</dd>
+                <dd className="stat__value">
+                  <Count value={home_ppg} format={fmt2} />
+                </dd>
               </div>
               <div>
                 <dt>Away</dt>
-                <dd className="stat__value stat__value--soft">{fmt2(away_ppg)}</dd>
+                <dd className="stat__value stat__value--soft">
+                  <Count value={away_ppg} format={fmt2} />
+                </dd>
               </div>
             </dl>
             <PpgDumbbell home={home_ppg} away={away_ppg} />
           </Stat>
         )}
 
-        <Stat label="Matches" value={fmtInt(hero.matches)}>
+        <Stat label="Games" value={<Count value={hero.matches} format={(n) => fmtInt(Math.round(n))} />}>
           <RecordBar {...hero.record} />
         </Stat>
 
         <Stat
-          label="Home-edge rank"
+          label="Rank for home boost"
           value={
             hero.home_edge_rank !== null ? (
               <>
-                {ordinal(hero.home_edge_rank)} <span className="stat__unit">of {hero.home_edge_rank_of}</span>
+                <Count
+                  value={hero.home_edge_rank}
+                  from={hero.home_edge_rank_of}
+                  format={(n) => ordinal(Math.max(1, Math.round(n)))}
+                />{" "}
+                <span className="stat__unit">of {hero.home_edge_rank_of}</span>
               </>
             ) : (
               <span className="stat__value--muted">Not ranked</span>
@@ -262,27 +274,30 @@ function HeroStats({ hero, leagueName }: { hero: Hero; leagueName: string }) {
         >
           <p className="stat__note">
             {hero.home_edge_rank !== null
-              ? `Among the ${hero.home_edge_rank_of} clubs with 5+ completed ${leagueName} seasons (1st = biggest home edge).`
-              : `Ranking needs 5+ completed seasons in ${theLeague(leagueName)}; ${plural(hero.home_edge_rank_of, "club")} qualify.`}
+              ? `Out of the ${hero.home_edge_rank_of} clubs with 5 or more finished ${leagueName} seasons (1st = biggest home boost).`
+              : `Ranking needs 5 or more finished seasons in ${theLeague(leagueName)}; ${plural(hero.home_edge_rank_of, "club")} qualify.`}
           </p>
         </Stat>
 
         <Stat label="Best season" value={best_season ? best_season.season : "—"}>
           {best_season && (
             <p className="stat__note">
-              Finished {ordinal(best_season.pos)} with {best_season.pts} points from {best_season.P} matches (
-              {fmt2(best_season.ppg)} per match, the club’s highest here).
+              Finished {ordinal(best_season.pos)} with {best_season.pts} points from {best_season.P} games (
+              {fmt2(best_season.ppg)} per game, the club’s highest here).
             </p>
           )}
           <p className="stat__note">
-            <strong className="stat__inline">{plural(hero.first_places, "first place")}</strong>{" "}
-            <span title={hero.first_places_note}>— finished top of the on-pitch table.</span>
+            <strong className="stat__inline">
+              <Count value={hero.first_places} format={(n) => plural(Math.round(n), "first place")} />
+            </strong>{" "}
+            <span title={hero.first_places_note}>(finished top of the table on the pitch).</span>
           </p>
         </Stat>
       </div>
       <p className="glossary muted small">
-        <strong>Home edge</strong> = points per home match minus points per away match (3 for a win, 1 for a draw).
-        Intervals are 95% bootstrap intervals. Completed seasons only; the season in progress is left out.{" "}
+        <strong>Extra points per game at home</strong> = points per home game minus points per away game (3 for a win, 1
+        for a draw). Likely ranges are 95% bootstrap intervals. Finished seasons only; the season in progress is left
+        out.{" "}
         {hero.first_places_note}
       </p>
     </>

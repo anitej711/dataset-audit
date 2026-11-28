@@ -134,8 +134,9 @@
 }
 .chapter__n {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -701,7 +702,12 @@
 }
 .extra {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* wide tables and strips scroll inside instead of widening the page */
   gap: 14px;
+}
+.extra > *,
+.h2h > * {
+  min-width: 0;
 }
 .extra__text {
   display: grid;
@@ -915,4 +921,159 @@
 }
 .hero__actions {
   margin-top: 6px;
+}
+
+/* ---------- plain-language steps ---------- */
+.step__kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.big {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 10px;
+  line-height: 1.05;
+}
+.big .countup {
+  font-size: clamp(2.3rem, 7vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.big--club .countup {
+  color: var(--accent);
+}
+.big--league .countup {
+  color: var(--league);
+}
+.countup__n {
+  display: inline-block;
+}
+.big__unit {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.step__plain {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.nerd {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  font-size: 0.875rem;
+}
+.nerd summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+  width: fit-content;
+}
+.nerd summary:hover {
+  color: var(--text);
+}
+.nerd__body {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--text);
+}
+.chapter__formal {
+  color: var(--muted);
+}
+.chapter__title--plain {
+  font-size: clamp(1.8rem, 4.4vw, 2.8rem);
+  max-width: 24ch;
+}
+
+/* ---------- term definitions ---------- */
+.term {
+  position: relative;
+  display: inline;
+}
+.term__btn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.term__btn.chip {
+  text-decoration: none;
+  cursor: help;
+}
+.term__tip {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: calc(100% + 8px);
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  /* closed bubbles take no space (a hidden-but-laid-out bubble near the edge would widen the page on phones);
+     screen readers still get the text through aria-describedby */
+  display: none;
+  pointer-events: none;
+}
+.term__tip.is-open {
+  display: block;
+}
+
+/* ---------- entrance animations (anime.js) ---------- */
+.words .w {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere; /* a very long club name can still break on a narrow phone */
+}
+.chapter__head > * {
+  min-width: 0;
+}
+[data-anim="pending"] .w {
+  opacity: 0;
+}
+/* marks that pop in grow from their own centre */
+.c-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media print {
+  .words .w {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* extras: the lead block above each extra's chart or grid */
+.lead {
+  max-width: 640px;
+  padding: 16px 18px;
+}
+.extra__chart .c-bar {
+  transform-box: fill-box;
 }

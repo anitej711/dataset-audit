@@ -165,6 +165,12 @@ export function spread(ys: number[], gap: number, lo = -Infinity, hi = Infinity)
   return res;
 }
 
+/** Shorten a label to fit `width` px (about 6.7 px per character at the row-label size), ending in "…". */
+export function fitLabel(label: string, width: number): string {
+  const max = Math.max(8, Math.floor(width / 6.7));
+  return label.length <= max ? label : `${label.slice(0, max - 1).trimEnd()}…`;
+}
+
 /** `spread` over the entries that are not null; null entries come back unchanged (as 0). */
 export function spreadSome(ys: (number | null)[], gap: number, lo = -Infinity, hi = Infinity): number[] {
   const idx = ys.map((y, i) => (y === null ? -1 : i)).filter((i) => i >= 0);

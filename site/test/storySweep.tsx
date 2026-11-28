@@ -55,6 +55,9 @@ export function sweep({ w, h, withLeague, part, every = 1 }: { w: number; h: num
           continue;
         }
         steps += (html.match(/data-step=/g) ?? []).length;
+        // every chapter and extra leads with a plain question, available or not
+        const plainHeads = (html.match(/chapter__title--plain/g) ?? []).length;
+        if (plainHeads !== 15) problems.push(`${data.club.slug}: ${plainHeads} plain headlines, expected 15`);
         for (const p of problemsIn(html)) problems.push(`${data.club.slug}: ${p}`);
       }
       expect(problems).toEqual([]);

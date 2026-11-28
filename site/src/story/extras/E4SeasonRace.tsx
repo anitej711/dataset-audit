@@ -8,12 +8,14 @@ import { fmtDate, ordinal, plural } from "../../lib/format";
 import { seasonTick, startYear } from "../../lib/season";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { C, L } from "../text";
+import { Lead } from "../Scrolly";
+import { useEntrance } from "../../anim/react";
 
 export function E4SeasonRace({ ch, ctx, table }: { ch: ClubFile["e4"]; ctx: StoryCtx; table: TableRow[] }) {
+  const headline = `How did ${ctx.club.name}’s seasons unfold?`;
   const lede = (
     <>
-      {ctx.club.name}’s points, match by match, through each season, with the champions’ line for comparison. Pick a
-      season.
+      Their points piling up game by game through a season, with the champions’ line to compare. Pick a season.
     </>
   );
   const skipped: E4["skipped"] = ("skipped" in ch ? ch.skipped : undefined) ?? [];
@@ -30,12 +32,14 @@ export function E4SeasonRace({ ch, ctx, table }: { ch: ClubFile["e4"]; ctx: Stor
         .{" "}
       </>
     ) : null;
-  if (ch.status === "not_available") return <Chapter id="e4" status={ch.status} reason={ch.reason} lede={lede} />;
+  if (ch.status === "not_available")
+    return <Chapter id="e4" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="e4"
       status={ch.status}
       lede={lede}
+      headline={headline}
       foot={
         <>
           {skippedNote}Source: {ch.source}. Seasons are shown only when every result agrees.
@@ -77,32 +81,48 @@ function E4Body({ d, ctx, table }: { d: E4; ctx: StoryCtx; table: TableRow[] }) 
           </button>
         ))}
       </div>
-      <div className="extra__text" aria-live="polite">
-        {s.current ? (
-          <p>
-            {s.season} so far: <C>{pts}</C> points from {plural(s.points.length, "match", "matches")}, up to{" "}
-            {fmtDate(s.matches.at(-1)![0])}. Later results aren’t confirmed by both sources yet.
-          </p>
-        ) : (
-          <p>
-            {s.season}: <C>{pts}</C> points from {s.points.length} matches
-            {row && (
+      <div aria-live="polite">
+        <Lead
+          title={s.current ? `${s.season} so far` : s.season}
+          big={{ value: pts, format: (n: number) => String(Math.round(n)), unit: `points from ${plural(s.points.length, "game")}` }}
+          plain={
+            s.current ? (
               <>
-                , finishing <C>{ordinal(row.pos)}</C> of {row.teams}
+                Up to {fmtDate(s.matches.at(-1)![0])}. Later results aren’t confirmed by both sources yet, so they aren’t
+                shown.
               </>
-            )}
-            .{" "}
-            {champ && cpts !== undefined ? (
-              <>
-                The champions, {ctx.nameOf(champ.team)}, finished on <L>{cpts}</L> ({cpts - pts} more).
-              </>
-            ) : row?.pos === 1 ? (
-              <>{club.name} were the champions.</>
             ) : (
-              <>The champions’ line isn’t shown: not all of their results could be confirmed by both sources.</>
-            )}
-          </p>
-        )}
+              <>
+                {row && <>They finished {ordinal(row.pos)} of {row.teams}. </>}
+                {champ && cpts !== undefined ? (
+                  <>
+                    The champions, {ctx.nameOf(champ.team)}, finished on {cpts}: {cpts - pts} more.
+                  </>
+                ) : row?.pos === 1 ? (
+                  <>{club.name} were the champions.</>
+                ) : (
+                  <>The champions’ line isn’t shown: not all of their results could be confirmed by both sources.</>
+                )}
+              </>
+            )
+          }
+          nerd={
+            <p>
+              {s.season}: <C>{pts}</C> points from {s.points.length} matches
+              {row && (
+                <>
+                  , final position <C>{ordinal(row.pos)}</C> of {row.teams}
+                </>
+              )}
+              {champ && cpts !== undefined && (
+                <>
+                  ; champions {ctx.nameOf(champ.team)} <L>{cpts}</L>
+                </>
+              )}
+              . Hover or tap the chart for each game.
+            </p>
+          }
+        />
       </div>
       <figure className="extra__figure">
         <Legend
@@ -119,7 +139,7 @@ function E4Body({ d, ctx, table }: { d: E4; ctx: StoryCtx; table: TableRow[] }) 
       </figure>
       <details className="season-table">
         <summary>All {plural(s.matches.length, "result")} in {s.season}</summary>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={`${club.name}, ${s.season}: results`}>
           <table>
             <caption className="sr-only">
               {club.name}, {s.season}: results in order
@@ -198,10 +218,12 @@ function RaceChart({
     setHover({ i: Math.min(n, Math.max(1, i)), py: box.y0 + e.clientY - r.top });
   };
 
+  const root = useRef<SVGGElement>(null);
+  useEntrance(root, [], true);
   return (
-    <g>
-      <YAxis y={y} box={box} ticks={y.ticks(5)} format={String} label="Points" />
-      <XAxis x={x} box={box} ticks={xt} format={String} label="Match" />
+    <g ref={root}>
+      <YAxis y={y} box={box} ticks={y.ticks(5)} format={String} label="Points so far" />
+      <XAxis x={x} box={box} ticks={xt} format={String} label="Game number" />
       {champ.length > 0 && (
         <>
           <m.path initial={false} animate={{ d: withStart(champ) }} className="c-line c-line--league c-line--dash" />

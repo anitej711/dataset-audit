@@ -1,15 +1,20 @@
+import { useRef } from "react";
 import type { ClubFile, E5, RecordMatch, Run } from "../../data/types";
+import { Count, useStaggerIn } from "../../anim/react";
 import { fmtDate, fmtInt } from "../../lib/format";
 import { Chapter, type StoryCtx } from "../Chapter";
 
 export function E5Records({ ch, ctx }: { ch: ClubFile["e5"]; ctx: StoryCtx }) {
-  const lede = <>{ctx.club.name}’s biggest results and longest runs in {ctx.theLeague}, from match-by-match results.</>;
-  if (ch.status === "not_available") return <Chapter id="e5" status={ch.status} reason={ch.reason} lede={lede} />;
+  const headline = `${ctx.club.name}’s biggest wins and longest runs`;
+  const lede = <>Their best and worst results and longest streaks in {ctx.theLeague}, from game-by-game results.</>;
+  if (ch.status === "not_available")
+    return <Chapter id="e5" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="e5"
       status={ch.status}
       lede={lede}
+      headline={headline}
       foot={
         <>
           From {ch.from_season} to the latest data, including the season in progress. Source: {ch.source}.{" "}
@@ -54,7 +59,8 @@ function RunCard({ title, r }: { title: string; r: Run }) {
       {r.length > 0 && r.from && r.to ? (
         <>
           <p className="record__big">
-            {r.length} <span className="record__unit">{r.length === 1 ? "match" : "matches"}</span>
+            <Count value={r.length} format={(n) => String(Math.round(n))} />{" "}
+            <span className="record__unit">{r.length === 1 ? "game" : "games"}</span>
           </p>
           <p className="muted small">
             {fmtDate(r.from)} to {fmtDate(r.to)}
@@ -68,13 +74,15 @@ function RunCard({ title, r }: { title: string; r: Run }) {
 }
 
 function E5Body({ d, ctx }: { d: E5; ctx: StoryCtx }) {
+  const box = useRef<HTMLDivElement>(null);
+  useStaggerIn(box, ".record", { step: 60 });
   return (
-    <div className="records">
+    <div className="records" ref={box}>
       <ul className="records__grid" aria-label="Biggest results">
         <MatchCard title="Biggest home win" r={d.biggest_home_win} ctx={ctx} />
         <MatchCard title="Biggest away win" r={d.biggest_away_win} ctx={ctx} />
         <MatchCard title="Heaviest defeat" r={d.heaviest_defeat} ctx={ctx} />
-        <MatchCard title="Most goals in a match" r={d.highest_scoring} ctx={ctx} />
+        <MatchCard title="Most goals in a game" r={d.highest_scoring} ctx={ctx} />
       </ul>
       <ul className="records__grid" aria-label="Longest runs">
         <RunCard title="Longest unbeaten run" r={d.longest_unbeaten} />

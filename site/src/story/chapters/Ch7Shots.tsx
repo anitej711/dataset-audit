@@ -8,30 +8,35 @@ import { startYear } from "../../lib/season";
 import { Chapter, type StoryCtx } from "../Chapter";
 import { Scrolly, type StepDef } from "../Scrolly";
 import { Numbers, or } from "../Numbers";
+import { Term } from "../Term";
+import { whole } from "../plain";
 import { C, fmt1, L, pct } from "../text";
 
 type K = "share" | "seasons" | "finishing";
 
 export function Ch7Shots({ ch, ctx }: { ch: ClubFile["ch7"]; ctx: StoryCtx }) {
+  const headline = `Did ${ctx.club.name} take more of the shots at home?`;
   const lede = (
     <>
-      Did {ctx.club.name} take a bigger share of the shots at home, and did they finish better there? The share is the
-      club’s shots out of all shots in its matches.
+      Shots show who was attacking. Here’s the share of all the shots in their games that {ctx.club.name} took, and how
+      many of their efforts went in.
     </>
   );
-  if (ch.status === "not_available") return <Chapter id="ch7" status={ch.status} reason={ch.reason} lede={lede} />;
+  if (ch.status === "not_available")
+    return <Chapter id="ch7" status={ch.status} reason={ch.reason} lede={lede} headline={headline} />;
   return (
     <Chapter
       id="ch7"
       status={ch.status}
       lede={lede}
-      sample={`Shot data covers only ${fmtInt(ch.home.club.n + ch.away.club.n)} of the club’s matches here.`}
+      headline={headline}
+      sample={`shot data covers only ${fmtInt(ch.home.club.n + ch.away.club.n)} of the club’s games here.`}
       foot={<>Seasons with shot data: {seasonSpan(ch.seasons[0], ch.seasons.at(-1))}.</>}
     >
       <Ch7Story d={ch} ctx={ctx} />
       <Numbers
-        caption={`${ctx.club.name}: share of shots at home and away by season`}
-        head={["Season", "Home shot share", "Away shot share"]}
+        caption={`${ctx.club.name}: share of the shots at home and away, by season`}
+        head={["Season", "Share of shots at home", "Share of shots away"]}
         rows={ch.by_season.map((r) => [r.season, or(r.home_shot_share, pct), or(r.away_shot_share, pct)])}
       />
     </Chapter>
@@ -50,17 +55,20 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
     {
       key: "share",
       title: "Share of the shots",
-      body: (
+      big: { value: h.club.shot_share, format: pct, unit: `of all the shots in home games (away: ${pct(a.club.shot_share)})` },
+      plain: (
         <>
-          <p>
-            At home {club.name} took <C>{pct(h.club.shot_share)}</C> of the shots in their matches (league home sides{" "}
-            <L>{pct(h.league.shot_share)}</L>); away, <C>{pct(a.club.shot_share)}</C> (<L>{pct(a.league.shot_share)}</L>).
-          </p>
-          <p className="step__aside">
-            Shots on target: <C>{pct(h.club.sot_share)}</C> at home, <C>{pct(a.club.sot_share)}</C> away. Per match they had{" "}
-            <C>{fmt1(h.club.shots_per_match)}</C> shots at home and <C>{fmt1(a.club.shots_per_match)}</C> away.
-          </p>
+          At home {club.name} took {pct(h.club.shot_share)} of the shots in their games; a typical {ctx.leagueName} home team
+          took {pct(h.league.shot_share)}. Away they took {pct(a.club.shot_share)} (typical away team:{" "}
+          {pct(a.league.shot_share)}).
         </>
+      ),
+      nerd: (
+        <p>
+          <Term k="shot-on-target">Shots on target</Term>: <C>{pct(h.club.sot_share)}</C> of those in home matches,{" "}
+          <C>{pct(a.club.sot_share)}</C> away (league <L>{pct(h.league.sot_share)}</L> and <L>{pct(a.league.sot_share)}</L>).
+          Shots per match: <C>{fmt1(h.club.shots_per_match)}</C> at home, <C>{fmt1(a.club.shots_per_match)}</C> away.
+        </p>
       ),
     },
   ];
@@ -68,10 +76,16 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
     steps.push({
       key: "seasons",
       title: "Season by season",
-      body: (
+      big: { value: homeAbove, format: whole, unit: `of ${seasons.length} seasons with more shots than the opponent at home` },
+      plain: (
+        <>
+          Above the 50% line means more shots than the other team. Away from home {club.name} managed that in {awayAbove} of{" "}
+          {seasons.length} seasons.
+        </>
+      ),
+      nerd: (
         <p>
-          {club.name} out-shot their opponents at home in <C>{homeAbove}</C> of {seasons.length} seasons, and away in{" "}
-          <C>{awayAbove}</C>. Above the 50% line means more shots than the opponent.
+          Seasons with a home shot share above 50%: {homeAbove} of {seasons.length}; away: {awayAbove} of {seasons.length}.
         </p>
       ),
     });
@@ -79,41 +93,49 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
     steps.push({
       key: "finishing",
       title: "Finishing",
-      body: (
+      big: {
+        value: h.club.goals_per_sot!,
+        format: pct,
+        unit: (
+          <>
+            of <Term k="shot-on-target">shots on target</Term> went in at home (away: {pct(a.club.goals_per_sot!)})
+          </>
+        ),
+      },
+      plain: (
         <>
-          <p>
-            {club.name} scored with <C>{pct(h.club.goals_per_sot!)}</C> of their shots on target at home and{" "}
-            <C>{pct(a.club.goals_per_sot!)}</C> away (league home sides <L>{pct(h.league.goals_per_sot!)}</L>, away sides{" "}
-            <L>{pct(a.league.goals_per_sot!)}</L>).
-          </p>
-          {h.club.opp_goals_per_sot !== null && a.club.opp_goals_per_sot !== null && (
-            <p className="step__aside">
-              Opponents scored with <C>{pct(h.club.opp_goals_per_sot)}</C> of their shots on target at {club.name}’s ground
-              and <C>{pct(a.club.opp_goals_per_sot)}</C> at their own.
-            </p>
-          )}
+          A typical {ctx.leagueName} team scored with {pct(h.league.goals_per_sot!)} of its shots on target at home and{" "}
+          {pct(a.league.goals_per_sot!)} away.
         </>
       ),
+      nerd:
+        h.club.opp_goals_per_sot !== null && a.club.opp_goals_per_sot !== null ? (
+          <p>
+            Opponents scored with <C>{pct(h.club.opp_goals_per_sot)}</C> of their shots on target at {club.name}’s ground and{" "}
+            <C>{pct(a.club.opp_goals_per_sot)}</C> at their own (league <L>{pct(h.league.opp_goals_per_sot ?? 0)}</L> and{" "}
+            <L>{pct(a.league.opp_goals_per_sot ?? 0)}</L>).
+          </p>
+        ) : undefined,
     });
 
   return (
     <Scrolly
       steps={steps}
-      label={`${club.name}'s share of shots at home and away against the league, by season, and goals per shot on target.`}
+      label={`Chart: ${club.name}'s share of the shots at home and away against the league, by season, and how many shots on target went in.`}
       legend={(k) =>
         k === "seasons" ? (
           <Legend
             items={[
               { kind: "club", label: "Home" },
               { kind: "club-dash", label: "Away" },
-              { kind: "league-dash", label: "50%" },
+              { kind: "league-dash", label: "Half the shots" },
             ]}
           />
         ) : (
           <Legend
             items={[
               { kind: "club", label: club.name },
-              { kind: "league", label: "League" },
+              { kind: "league", label: `${ctx.leagueName} average` },
             ]}
           />
         )
@@ -130,7 +152,7 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
               domain={y.domain() as [number, number]}
               yTicks={y.ticks(5)}
               yFormat={pct}
-              yLabel="Share of shots in the match"
+              yLabel="Share of all the shots in the game"
               refs={[{ key: "half", v: 0.5, label: "50%" }]}
               series={[
                 { key: "home", kind: "club", points: seasons.map((r) => ({ year: startYear(r.season), v: r.home_shot_share })) },
@@ -150,14 +172,14 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
         const rows =
           k === "finishing"
             ? [
-                pair("g-h", "Goals per shot on target, at home", h.club.goals_per_sot, h.league.goals_per_sot),
-                pair("g-a", "Goals per shot on target, away", a.club.goals_per_sot, a.league.goals_per_sot),
-                pair("o-h", "Opponents’ goals per shot on target, at home", h.club.opp_goals_per_sot, h.league.opp_goals_per_sot),
-                pair("o-a", "Opponents’ goals per shot on target, away", a.club.opp_goals_per_sot, a.league.opp_goals_per_sot),
+                pair("g-h", "Shots on target that went in, at home", h.club.goals_per_sot, h.league.goals_per_sot),
+                pair("g-a", "Shots on target that went in, away", a.club.goals_per_sot, a.league.goals_per_sot),
+                pair("o-h", "Opponents’ shots on target that went in, at home", h.club.opp_goals_per_sot, h.league.opp_goals_per_sot),
+                pair("o-a", "Opponents’ shots on target that went in, away", a.club.opp_goals_per_sot, a.league.opp_goals_per_sot),
               ]
             : [
-                pair("s-h", "Share of shots, at home", h.club.shot_share, h.league.shot_share),
-                pair("s-a", "Share of shots, away", a.club.shot_share, a.league.shot_share),
+                pair("s-h", "Share of the shots, at home", h.club.shot_share, h.league.shot_share),
+                pair("s-a", "Share of the shots, away", a.club.shot_share, a.league.shot_share),
                 pair("t-h", "Share of shots on target, at home", h.club.sot_share, h.league.sot_share),
                 pair("t-a", "Share of shots on target, away", a.club.sot_share, a.league.sot_share),
               ];
@@ -170,7 +192,7 @@ function Ch7Story({ d, ctx }: { d: Ch7; ctx: StoryCtx }) {
             domain={x.domain() as [number, number]}
             ticks={x.ticks(5)}
             format={pct}
-            axisLabel={k === "finishing" ? "Goals per shot on target" : "Share of all shots in the match"}
+            axisLabel={k === "finishing" ? "Share of shots on target that went in" : "Share of all the shots in the game"}
             refs={k === "share" ? [{ key: "half", v: 0.5, label: "50%" }] : []}
           />
         );

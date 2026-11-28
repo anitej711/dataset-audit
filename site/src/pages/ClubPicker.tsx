@@ -7,6 +7,7 @@ import { Badge } from "../components/Badge";
 import { Breadcrumbs, Page } from "../components/Layout";
 import { ErrorCard, Loading, NotFound, Skeleton } from "../components/States";
 import { loadStory } from "../story/lazy";
+import { useStaggerIn } from "../anim/react";
 
 export function ClubPicker({ league }: { league: string }) {
   const res = useResource(`league:${league}`, () => api.league(league));
@@ -54,6 +55,9 @@ function ClubList({ data }: { data: LeagueFile }) {
   const [query, setQuery] = useState("");
   const q = searchKey(useDeferredValue(query));
   const input = useRef<HTMLInputElement>(null);
+  const lists = useRef<HTMLDivElement>(null);
+  useStaggerIn(lists, ".club-card", { step: 22 });
+  useStaggerIn(lists, ".club-card .badge", { kind: "settle", step: 22 });
 
   useEffect(() => {
     document.title = `${league.name} clubs · Football analytics`;
@@ -137,6 +141,7 @@ function ClubList({ data }: { data: LeagueFile }) {
         </div>
       )}
 
+      <div ref={lists}>
       {current.length > 0 && (
         <ClubSection
           id="current"
@@ -156,6 +161,7 @@ function ClubList({ data }: { data: LeagueFile }) {
           league={league.slug}
         />
       )}
+      </div>
     </>
   );
 }
