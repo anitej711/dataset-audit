@@ -173,12 +173,14 @@ code {
 
 /* ---------- header / footer ---------- */
 .site-header {
+  /* 1 = the usual translucent bar; the home page fades it in from 0 as you scroll (Layout.tsx useHeaderFade). */
+  --hdr: 1;
   position: sticky;
   top: 0;
   z-index: 5;
-  border-bottom: 1px solid var(--border);
-  background: rgb(11 13 18 / 0.82);
-  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) calc(var(--hdr) * 100%), transparent);
+  background: rgb(11 13 18 / calc(0.82 * var(--hdr)));
+  backdrop-filter: blur(calc(12px * var(--hdr)));
 }
 /* Full width, so the wordmark sits at the top-left of the window; one slim row at every size. */
 .site-header__inner {

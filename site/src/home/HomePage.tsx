@@ -1,7 +1,8 @@
-// The landing page: a giant animated title with a ball you can fling, two scroll-linked football scenes, then the
-// league picker. Every number is computed from the league files (summary.ts). With reduced motion (or in tests) the
+// The landing page: a giant animated title with a ball you can kick about, two scroll-linked football scenes (a passing
+// move that ends in a goal; famous match balls opening into one another beside the crowd story), then the league
+// picker. Every number is computed from the league files (summary.ts). With reduced motion (or in tests) the
 // scenes render as ordinary sections with every caption shown, and nothing animates.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createScope } from "animejs/scope";
 import { api, useResource } from "../data/api";
 import { animationsOn } from "../anim/env";
@@ -10,7 +11,9 @@ import { LeagueCard } from "../pages/LeaguePicker";
 import { ErrorCard, Loading, Skeleton } from "../components/States";
 import { pointsWords } from "../story/plain";
 import { summarise, type HomeSummary } from "./summary";
-import { crowdScene, grassFade, heroBall, heroIntro, leagueGrid, pitchScene, type Counter } from "./scenes";
+import { ballScene, grassFade, heroBall, heroIntro, leagueGrid, pitchScene, type Counter } from "./scenes";
+import { BALLS, BALL_R, type BallDesign } from "./balls";
+import "@fontsource/caveat/latin-700.css";
 import "../styles/home.css";
 
 const Letters = ({ text, cls }: { text: string; cls: string }) => (
@@ -144,13 +147,11 @@ export default function HomePage() {
   const index = useResource("index", api.index);
   const { summary, clubs, leagues } = useSummary();
   const [motion] = useState(() => animationsOn());
-  const cols = useMemo(() => (typeof window !== "undefined" && window.innerWidth >= 720 ? 40 : 22), []);
-  const rows = 6;
 
   const root = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
   const ball = useRef<HTMLDivElement>(null);
-  const hint = useRef<HTMLParagraphElement>(null);
+  const hint = useRef<HTMLDivElement>(null);
   const s1 = useRef<HTMLElement>(null);
   const s2 = useRef<HTMLElement>(null);
   const lg = useRef<HTMLElement>(null);
@@ -184,12 +185,11 @@ export default function HomePage() {
       const offHero = heroIntro(hero.current!);
       const offBall = heroBall(hero.current!, ball.current!, hint.current);
       pitchScene(s1.current!, c1);
-      const offCrowd = crowdScene(s2.current!, c2, cols, rows * 2);
+      ballScene(s2.current!, c2);
       grassFade(grass.current!, lg.current!);
       return () => {
         offHero();
         offBall();
-        offCrowd();
       };
     });
     return () => scope.revert();
@@ -269,9 +269,13 @@ export default function HomePage() {
             <div className="hero-ball" ref={ball} aria-hidden="true">
               <Ball />
             </div>
-            <p className="hero-hint" ref={hint} aria-hidden="true">
-              Throw the ball
-            </p>
+            <div className="kick-hint" ref={hint} aria-hidden="true">
+              <span className="kick-hint__text">kick me!</span>
+              <svg className="kick-hint__arrow" viewBox="0 0 120 90">
+                <path className="kick-hint__line" d="M30 40c-6 14 2 30 20 36 18 6 40 4 58-6" />
+                <path className="kick-hint__line" d="M95 61c5 3 10 6 14 9-5 2-11 4-16 7" />
+              </svg>
+            </div>
             <div className="scroll-cue" aria-hidden="true">
               <svg viewBox="0 0 20 40" width="16" height="32">
                 <circle className="cue-ball" cx="10" cy="30" r="6" />
@@ -330,34 +334,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ scene 2: the crowd */}
-      <section className="scene scene--crowd" ref={s2} aria-labelledby="s2-h">
+      {/* ------------------------------------------------ scene 2: famous balls beside the crowd story */}
+      <section className="scene scene--balls" ref={s2} aria-labelledby="s2-h">
         <h2 id="s2-h" className="sr-only">
           Does the crowd help?
         </h2>
-        <div className="scene__stage">
-          <svg className="crowd" viewBox="0 0 1000 560" aria-hidden="true">
-            <rect className="crowd-pitch" x="40" y="200" width="920" height="160" rx="6" />
-            <line className="crowd-mark" x1="500" y1="200" x2="500" y2="360" />
-            <circle className="crowd-mark" cx="500" cy="280" r="36" />
-            {Array.from({ length: rows * 2 }, (_, r) =>
-              Array.from({ length: cols }, (_, c) => {
-                const top = r < rows;
-                const ry = top ? 30 + r * 27 : 385 + (r - rows) * 27;
-                const away = top && c >= Math.round(cols * 0.78);
-                return (
-                  <circle
-                    key={`${r}-${c}`}
-                    className={`fan ${away ? "fan--away" : "fan--home"}`}
-                    cx={40 + (c + 0.5) * (920 / cols)}
-                    cy={ry}
-                    r={Math.min(9, (920 / cols) * 0.34)}
-                  />
-                );
-              }),
-            )}
-          </svg>
-          <div className="scene__caps">
+        <div className="scene__stage balls-stage">
+          {motion ? (
+            <div className="balls-left" aria-hidden="true">
+              <BallStack />
+              <div className="ball-labels">
+                {BALLS.map((b, k) => (
+                  <p key={b.key} className={`ball-label ball-label-${k}`}>
+                    <strong>{b.name}</strong> {b.when}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ul className="balls-static" aria-label="Six famous match balls (drawings)">
+              {BALLS.map((b) => (
+                <li key={b.key}>
+                  <svg viewBox={`${-BALL_R - 4} ${-BALL_R - 4} ${2 * BALL_R + 8} ${2 * BALL_R + 8}`} aria-hidden="true">
+                    <BallDefs prefix={`s-${b.key}`} />
+                    <BallArt ball={b} prefix={`s-${b.key}`} />
+                  </svg>
+                  <p className="ball-label">
+                    <strong>{b.name}</strong> {b.when}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="scene__caps scene__caps--side">
             <Cap n={1} big={num("gap", s ? fmtSigned(s.gap) : "…")} unit="points per game more for home teams">
               {s ? (
                 <>
@@ -422,6 +431,92 @@ export default function HomePage() {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Shading, rim and clip shared by the ball drawings (ids carry a prefix so several sets can live on one page). */
+function BallDefs({ prefix }: { prefix: string }) {
+  return (
+    <defs>
+      <radialGradient id={`${prefix}-shade`} cx="35%" cy="30%" r="80%">
+        <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
+        <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.45" />
+      </radialGradient>
+      <clipPath id={`${prefix}-disc`}>
+        <circle r={BALL_R} />
+      </clipPath>
+    </defs>
+  );
+}
+
+/** One ball drawing (balls.ts), centred on (0, 0). */
+function BallArt({ ball, prefix, id }: { ball: BallDesign; prefix: string; id?: string }) {
+  return (
+    <g id={id}>
+      <circle r={BALL_R} fill="#f4f5f7" />
+      <g clipPath={`url(#${prefix}-disc)`}>
+        {ball.shapes.map((s, i) => (
+          <path
+            key={i}
+            d={s.d}
+            fill={s.fill ?? "none"}
+            stroke={s.stroke ?? "none"}
+            strokeWidth={s.width}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </g>
+      <circle r={BALL_R} fill={`url(#${prefix}-shade)`} />
+      <circle r={BALL_R - 0.5} fill="none" stroke="rgb(0 0 0 / 0.4)" />
+    </g>
+  );
+}
+
+const WEDGES = 6;
+/** A pie slice of the ball (slightly larger than it), for breaking a ball open. */
+const wedge = (i: number) => {
+  const r = BALL_R * 1.08;
+  const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / WEDGES;
+  const a1 = a0 + (2 * Math.PI) / WEDGES;
+  const p = (a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+  return `M0 0L${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}Z`;
+};
+
+/**
+ * Every ball, stacked. Each is drawn whole (shown at rest) and again as six slices (shown only while the scroll scene
+ * splits it open, so no hairlines show where slices meet).
+ */
+function BallStack() {
+  const prefix = "b" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const box = BALL_R * 1.35;
+  return (
+    <svg className="balls" viewBox={`${-box} ${-box} ${2 * box} ${2 * box}`}>
+      <BallDefs prefix={prefix} />
+      <defs>
+        {Array.from({ length: WEDGES }, (_, i) => (
+          <clipPath key={i} id={`${prefix}-w${i}`}>
+            <path d={wedge(i)} />
+          </clipPath>
+        ))}
+        {BALLS.map((b, k) => (
+          <BallArt key={b.key} ball={b} prefix={prefix} id={`${prefix}-ball${k}`} />
+        ))}
+      </defs>
+      {BALLS.map((b, k) => (
+        <g key={b.key} className={`ballx ballx-${k}`}>
+          <use className="ball-whole" href={`#${prefix}-ball${k}`} />
+          <g className="wedges">
+            {Array.from({ length: WEDGES }, (_, i) => (
+              <g key={i} className="wedge">
+                <use href={`#${prefix}-ball${k}`} clipPath={`url(#${prefix}-w${i})`} />
+              </g>
+            ))}
+          </g>
+        </g>
+      ))}
+    </svg>
   );
 }
 

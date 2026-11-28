@@ -58,25 +58,33 @@ checked for every pair of clubs in `test/pair.test.ts`).
 
 `src/home/`: a giant animated "Football analytics" title (letters drop in with an elastic bounce and hop when the
 pointer passes), then two scroll-linked scenes, then the league picker. Once the letters land, a ball rolls in from
-the left along the top of FOOTBALL, knocking each letter into a hop as it passes, and bounces to its resting place;
-from then on it can be grabbed and thrown, and any letter it touches hops the same way (`heroBall` in `scenes.ts`;
-the hit test sweeps the ball's path between frames, so a fast throw can't skip a letter). A faint mown-grass pitch
-(CSS stripes plus an SVG turbulence texture, no image file) sits behind the hero and both scenes and fades out as the
-league picker scrolls into view. Scenes are anime.js timelines tied to scroll (`onScroll` with `sync`) on pinned
-stages:
+the left along the bottom of FOOTBALL, knocking each letter into a hop as it passes, and bounces to its resting place,
+where a hand-drawn arrow and "kick me!" (Caveat, SIL OFL 1.1, via `@fontsource/caveat`) are drawn in pointing at it.
+From then on it can be grabbed and thrown, and any letter it touches hops the same way (`heroBall` in `scenes.ts`;
+the hit test sweeps the ball's path between frames, so a fast throw can't skip a letter).
+
+A faint mown-grass pitch (CSS stripes plus an SVG turbulence texture, no image file) sits behind everything down to the
+league picker, the header included: on the home page the header starts see-through and fades into the usual
+translucent bar over the first few hundred pixels of scrolling (`useHeaderFade` in `Layout.tsx`). Captions carry their
+own soft glow rather than a dark band, so the grass runs on behind them. The league picker is opaque with a soft fade
+along its top edge, and the grass fades out as it scrolls up. Scenes are anime.js timelines tied to scroll (`onScroll`
+with `sync`) on pinned stages:
 
 1. **The pitch:** the markings draw themselves, the players arrive, and a passing move is played upfield along an SVG
    path into the net ("GOAL"), while captions count up the number of games, clubs and leagues.
-2. **The crowd:** a stand of fans does a Mexican wave (grid stagger); scrolling empties the stadium for 2020/21, with
-   the league-wide home edge then and normally, and fills it again.
+2. **The balls:** six famous match balls, Adidas and Nike, from the 1970 Telstar to the 2020 Nike Flight, on the left;
+   scrolling splits each ball into six slices that fly apart while the next one spins up out of the middle. The crowd
+   story runs on the right: the league-wide home edge normally, then in 2020/21 behind closed doors. The balls are our
+   own simplified drawings (`balls.ts`: patterns laid out on a sphere and projected), not official artwork, and are
+   computed when the chunk loads, so no artwork ships in the bundle.
 
 Every number is computed in the browser from the league files (`summary.ts`, tested in `test/home.test.tsx`): games
 in completed seasons, home and away points per game, the 2020/21 home edge, and whether 2020/21 really was the lowest
 season. Each league card leads with the league's name, its country and flag in the top-right corner (simplified
 inline SVG flags, `src/components/Flag.tsx`) and a large logo on a light plate; the cards ripple in from the centre
-and tilt toward the pointer, the plate lifting off the card. The page is its own chunk (about
-20 KB gzip plus anime.js); the plain league picker shows while it loads. With reduced motion it is an ordinary page:
-the drawings appear finished and every caption is listed.
+and tilt toward the pointer, the plate lifting off the card. The page is its own chunk (anime.js aside); the plain
+league picker shows while it loads. With reduced motion it is an ordinary page: the drawings appear finished, the
+six balls are shown side by side and every caption is listed.
 
 ## Plain language and animation
 

@@ -57,7 +57,27 @@ describe("home page render", () => {
     expect(html).toContain("Football analytics");
     expect(html).toContain("home--static");
     expect(html).toContain("scene--pitch");
-    expect(html).toContain("scene--crowd");
+    expect(html).toContain("scene--balls");
     expect(html).not.toMatch(/NaN|undefined/);
+  });
+});
+
+describe("ball drawings", () => {
+  it("draws six balls from both makers with clean path data", async () => {
+    const { BALLS } = await import("../src/home/balls");
+    expect(BALLS).toHaveLength(6);
+    expect(new Set(BALLS.map((b) => b.maker))).toEqual(new Set(["Adidas", "Nike"]));
+    for (const b of BALLS) {
+      expect(b.shapes.length, b.key).toBeGreaterThan(5);
+      for (const s of b.shapes) expect(s.d, b.key).not.toMatch(/NaN|Infinity|undefined/);
+    }
+  });
+
+  it("lists every ball in the static (reduced-motion) page", () => {
+    const html = renderToString(<HomePage />);
+    for (const name of ["Adidas Telstar", "Adidas Tango", "Nike Total 90 Aerow", "Adidas Jabulani", "Adidas Brazuca", "Nike Flight"]) {
+      expect(html).toContain(name);
+    }
+    expect(html).not.toContain("kick me");
   });
 });

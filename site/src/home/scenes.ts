@@ -1,5 +1,5 @@
 // Home page motion, all anime.js v4 (MIT): the hero intro and draggable ball, two scroll-linked scenes (a passing
-// move that ends in a goal; a stadium that does the wave, then empties), and the league grid. Each function only
+// move that ends in a goal; famous match balls splitting open into one another), and the league grid. Each function only
 // touches elements inside the element it's given; HomePage runs them inside an anime scope and reverts it on unmount.
 import { animate } from "animejs/animation";
 import { createTimeline } from "animejs/timeline";
@@ -110,8 +110,9 @@ function kicker(letters: HTMLElement[], ball: HTMLElement) {
 }
 
 /**
- * On arrival the ball rolls in from the left along the top of FOOTBALL (each letter hops as it passes), then bounces
- * to its resting place. From then on it can be grabbed and thrown; letters it touches hop the same way.
+ * On arrival the ball rolls in from the left along the bottom of FOOTBALL (each letter hops as it passes), then bounces
+ * to its resting place, where a hand-drawn "kick me!" arrow points at it. From then on it can be grabbed and thrown;
+ * letters it touches hop the same way.
  */
 export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement | null) {
   const inner = ball.querySelector<SVGElement>(".ball-svg")!;
@@ -151,8 +152,8 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
     if (!first || !lastL) return enableDrag();
     const restX = ball.offsetLeft;
     const restY = ball.offsetTop;
-    // Hero coordinates of the ball's top-left corner along the roll: resting on the letters, slightly sunk in.
-    const rollY = first.top - h.top - W * 0.72;
+    // Hero coordinates of the ball's top-left corner along the roll: its centre runs along the lower part of the letters.
+    const rollY = first.top - h.top + first.height * 0.8 - W / 2;
     const startX = -W * 1.6;
     const endX = lastL.right - h.left + W * 0.15;
     const dist = endX - startX;
@@ -166,7 +167,11 @@ export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement
       .add(ball, { x: 0, duration: 900, ease: "out(2)", onUpdate: kick }, dur)
       .add(ball, { y: [{ to: Math.min(rollY, restY) - restY - W * 0.6, duration: 320, ease: "out(2)" }, { to: 0, duration: 680, ease: "outBounce" }] }, dur)
       .add(inner, { rotate: (turns + 1) * 360, duration: 1000, ease: "out(2)" }, dur);
-    if (hint) tl.add(hint, { opacity: [0, 1], duration: 500 }, dur + 900);
+    if (hint) {
+      tl.add(hint, { opacity: [0, 1], duration: 200 }, dur + 950)
+        .add(hint.querySelector(".kick-hint__text")!, { opacity: [0, 1], rotate: [-18, -8], scale: [0.7, 1], duration: 500, ease: "outBack(2)" }, dur + 950)
+        .add(createDrawable(all<SVGGeometryElement>(hint, ".kick-hint__line")), { draw: ["0 0", "0 1"], duration: 420, delay: stagger(380), ease: "inOut(2)" }, dur + 1150);
+    }
   };
   // Start once the title's letters have (nearly) settled.
   const t = window.setTimeout(roll, 1500);
@@ -226,48 +231,60 @@ export function pitchScene(section: HTMLElement, counters: Counter[]) {
   return tl;
 }
 
-/** Scene 2: a stand of fans does the wave; scrolling empties the stadium (2020/21), then fills it again. */
-export function crowdScene(section: HTMLElement, counters: Counter[], cols: number, rows: number) {
-  const fans = all<SVGElement>(section, ".fan");
-  const wave = animate(fans, {
-    y: [{ to: -9, duration: 260, ease: "out(2)" }, { to: 0, duration: 420, ease: "in(2)" }],
-    delay: stagger(26, { grid: [cols, rows], from: "first", axis: "x" }),
-    loop: true,
-    loopDelay: 700,
-  });
-  // Only wave while the stadium is on screen.
-  wave.pause();
-  const io = new IntersectionObserver(([e]) => (e?.isIntersecting ? wave.play() : wave.pause()));
-  io.observe(section);
-
+/**
+ * Scene 2: famous match balls, one after another. Scrolling splits each ball into six slices that fly apart, and the
+ * next ball spins up out of the middle; the crowd story's captions run alongside.
+ */
+export function ballScene(section: HTMLElement, counters: Counter[]) {
+  const balls = all<SVGGElement>(section, ".ballx");
+  const labels = all(section, ".ball-label");
   const tl = createTimeline({ defaults: { ease: "linear" }, autoplay: linked(section) });
   const cap = (n: number) => all(section, `.cap-${n}`);
-  tl.add(fans, { opacity: [0, 1], scale: [0.3, 1], duration: 160, delay: stagger(0.4, { from: "random" }) }, 0);
-  capIn(tl, cap(1), 60);
-  capOut(tl, cap(1), 360);
-  tl.add(fans, { opacity: [1, 0.07], scale: [1, 0.55], duration: 200, delay: stagger(0.3, { from: "random" }) }, 360);
-  capIn(tl, cap(2), 420);
-  capOut(tl, cap(2), 720);
-  tl.add(fans, { opacity: [0.07, 1], scale: [0.55, 1], duration: 140, delay: stagger(0.25, { from: "random" }) }, 720);
-  capIn(tl, cap(3), 760);
+  const step = 560 / Math.max(1, balls.length - 1);
+  for (let k = 0; k < balls.length - 1; k++) {
+    const at = 110 + k * step;
+    const slices = all<SVGGElement>(balls[k]!, ".wedge");
+    // Swap the whole ball for its six slices just as it starts to split (and back, scrolling up).
+    tl.add(all(balls[k]!, ".ball-whole"), { opacity: [1, 0], duration: 1 }, at)
+      .add(all(balls[k]!, ".wedges"), { opacity: [0, 1], duration: 1 }, at);
+    // Slice i spans the angles from -90° + 60°·i; it flies out along the middle of that span.
+    const dir = (i: number) => -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / slices.length;
+    tl.add(
+      slices,
+      {
+        x: (_t: unknown, i = 0) => [0, Math.cos(dir(i)) * 75],
+        y: (_t: unknown, i = 0) => [0, Math.sin(dir(i)) * 75],
+        rotate: (_t: unknown, i = 0) => [0, i % 2 ? 30 : -30],
+        opacity: [1, 0],
+        duration: 80,
+        ease: "in(1.5)",
+      },
+      at,
+    )
+      .add(balls[k + 1]!, { opacity: [0, 1], scale: [0.3, 1], rotate: [-150, 0], duration: 95, ease: "out(2)" }, at + 22)
+      .add(labels[k]!, { opacity: [1, 0], y: [0, -14], duration: 30 }, at)
+      .add(labels[k + 1]!, { opacity: [0, 1], y: [14, 0], duration: 40 }, at + 55);
+  }
+  capIn(tl, cap(1), 40);
+  capOut(tl, cap(1), 590);
+  capIn(tl, cap(2), 630);
+  capOut(tl, cap(2), 840);
+  capIn(tl, cap(3), 880);
 
   counters.forEach((c, i) => {
     const { o, write } = counterTween(c);
     write();
-    tl.add(o, { p: [0, 1], duration: 120, onUpdate: write, onRender: write }, [80, 440][i] ?? 80);
+    tl.add(o, { p: [0, 1], duration: 120, onUpdate: write, onRender: write }, [60, 650][i] ?? 60);
   });
-  return () => {
-    io.disconnect();
-    wave.pause();
-  };
+  return tl;
 }
 
 /** The grass behind the hero and scenes fades out while the league picker scrolls up into view. */
 export function grassFade(grass: HTMLElement, leagues: HTMLElement) {
   animate(grass, {
     opacity: [1, 0],
-    ease: "linear",
-    autoplay: onScroll({ target: leagues, enter: "bottom top", leave: "55% top", sync: true }),
+    ease: "inOut(1.5)",
+    autoplay: onScroll({ target: leagues, enter: "bottom top", leave: "20% top", sync: true }),
   });
 }
 

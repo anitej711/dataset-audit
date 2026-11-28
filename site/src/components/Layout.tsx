@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { api, useResource } from "../data/api";
 import { href, useRoute } from "../router";
 import { fmtDate } from "../lib/format";
@@ -49,9 +49,36 @@ function useHeaderHeightVar() {
   return ref;
 }
 
+/**
+ * On the home page the header starts see-through, so the grass behind the hero runs up under it, and turns into the
+ * usual translucent bar over the first few hundred pixels of scrolling (--hdr goes 0 → 1). Everywhere else it is 1.
+ */
+function useHeaderFade(ref: RefObject<HTMLElement | null>, on: boolean) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !on) return;
+    let frame = 0;
+    const write = () => {
+      frame = 0;
+      el.style.setProperty("--hdr", Math.min(1, window.scrollY / 320).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(write);
+    };
+    write();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      el.style.removeProperty("--hdr");
+    };
+  }, [ref, on]);
+}
+
 export function Header() {
   const ref = useHeaderHeightVar();
   const route = useRoute();
+  useHeaderFade(ref, route.name === "home");
   const inLeagues = route.name === "home" || route.name === "league" || route.name === "club";
   return (
     <header className="site-header" ref={ref}>
