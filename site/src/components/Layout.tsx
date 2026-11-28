@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { api, useResource } from "../data/api";
-import { href } from "../router";
+import { href, useRoute } from "../router";
 import { fmtDate } from "../lib/format";
 
 export const FRESHNESS = "Refreshed historical data (updated weekly), not live scores";
@@ -13,12 +13,16 @@ function useFreshness() {
   };
 }
 
+/** The freshness label in full on wide screens, shortened on narrow ones (screen readers always get it in full). */
 export function FreshnessPill() {
   const { label } = useFreshness();
   return (
-    <p className="freshness" title="Built from historical match files. Nothing on this site is live.">
+    <p className="freshness" title={`${label}. Built from historical match files; nothing on this site is live.`}>
       <span className="freshness__dot" aria-hidden="true" />
-      {label}
+      <span className="freshness__full">{label}</span>
+      <span className="freshness__short" aria-hidden="true">
+        Weekly data · not live
+      </span>
     </p>
   );
 }
@@ -47,9 +51,11 @@ function useHeaderHeightVar() {
 
 export function Header() {
   const ref = useHeaderHeightVar();
+  const route = useRoute();
+  const inLeagues = route.name === "home" || route.name === "league" || route.name === "club";
   return (
     <header className="site-header" ref={ref}>
-      <div className="wrap site-header__inner">
+      <div className="site-header__inner">
         <a className="wordmark" href={href.home()}>
           <svg className="wordmark__mark" viewBox="0 0 100 120" aria-hidden="true">
             <path d="M50 3 94 15v41c0 30-20 48-44 61C26 104 6 86 6 56V15Z" fill="currentColor" />
@@ -61,12 +67,15 @@ export function Header() {
             <span className="wordmark__sub">Home advantage · 11 leagues</span>
           </span>
         </a>
-        <div className="site-header__right">
-          <a className="site-nav" href={href.compare()}>
-            Compare clubs
+        <nav className="site-nav" aria-label="Main">
+          <a href={href.home()} aria-current={inLeagues ? "page" : undefined}>
+            Leagues
           </a>
-          <FreshnessPill />
-        </div>
+          <a href={href.compare()} aria-current={route.name === "compare" ? "page" : undefined}>
+            Compare<span className="site-nav__more"> clubs</span>
+          </a>
+        </nav>
+        <FreshnessPill />
       </div>
     </header>
   );
@@ -102,10 +111,12 @@ export function Footer() {
           {generated && <p className="muted">Data files built {fmtDate(generated)}.</p>}
         </section>
         <section>
-          <h2 className="site-footer__h">About the badges</h2>
+          <h2 className="site-footer__h">About the logos</h2>
           <p className="muted">
-            Badges are generated shields in approximate kit colours, not official crests. This site is not affiliated
-            with any club, league or data provider.
+            Club crests and league logos come from Wikipedia and Wikimedia Commons (
+            <a href={`${import.meta.env.BASE_URL}crests/SOURCES.json`}>sources and licences</a>). They are trademarks of
+            their owners, shown only to identify them. Clubs without one get a generated shield in approximate kit
+            colours. This site is not affiliated with any club, league or data provider.
           </p>
         </section>
       </div>

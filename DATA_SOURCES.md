@@ -19,6 +19,16 @@
 - **Licence:** CC0 1.0 (public domain). Attribution isn't required but is given anyway.
 - **Attribution line:** *Cross-check: openfootball (CC0)*
 
+## 3. Wikipedia / Wikimedia Commons — club crests and league logos (site images only)
+
+Images, not data: the site shows each club's crest and each league's logo, taken from the lead image of its English
+Wikipedia article by `tools/fetch_logos.py` (406 of 407 clubs; FC Felgueiras has no usable image and keeps the
+site's generated badge; all 11 leagues). Most are non-free on Wikipedia (327 crests, 7 league logos), which hosts them
+under its own fair-use rules; that does not licence reuse, so they are shown here only to identify the club or league,
+as trademarks of their owners. The rest are public domain or CC BY-SA (5 crests; author and licence link recorded).
+Every file's article, file page, licence and author is in `site/public/crests/SOURCES.json`; every club, matched or
+not, is in `reports/logos.md`.
+
 ## Freshness: historical, refreshed, and *not* live
 
 | Data | Status | How it updates |

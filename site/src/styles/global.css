@@ -173,20 +173,21 @@ code {
 
 /* ---------- header / footer ---------- */
 .site-header {
-  border-bottom: 1px solid var(--border);
-  background: rgb(11 13 18 / 0.85);
-  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 5;
+  border-bottom: 1px solid var(--border);
+  background: rgb(11 13 18 / 0.82);
+  backdrop-filter: blur(12px);
 }
+/* Full width, so the wordmark sits at the top-left of the window; one slim row at every size. */
 .site-header__inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 20px;
-  padding-block: 12px;
+  gap: 8px clamp(12px, 2.5vw, 28px);
+  height: 60px;
+  padding-inline: clamp(14px, 2.6vw, 32px);
 }
 .wordmark {
   display: flex;
@@ -194,35 +195,72 @@ code {
   gap: 10px;
   color: var(--text);
   text-decoration: none;
+  min-width: 0;
 }
 .wordmark__mark {
-  width: 24px;
-  height: 29px;
+  width: 26px;
+  height: 31px;
   color: var(--accent);
   flex: none;
 }
 .wordmark__name {
   display: block;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .wordmark__sub {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--muted);
   line-height: 1.2;
+  white-space: nowrap;
+}
+.site-nav {
+  justify-self: end;
+  display: flex;
+  gap: 4px;
+}
+.site-nav a {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+}
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 .freshness {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--muted);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 4px 12px 4px 10px;
+  padding: 5px 12px 5px 10px;
   background: var(--surface);
+  white-space: nowrap;
 }
 .freshness__dot {
   width: 7px;
@@ -232,14 +270,68 @@ code {
   box-shadow: 0 0 0 3px rgb(139 145 156 / 0.18);
   flex: none;
 }
-@media (max-width: 560px) {
-  /* Tall two-line header on phones: let it scroll away instead of pinning it. */
-  .site-header {
-    position: static;
+.freshness__short {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .freshness__full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
+  .freshness__short {
+    display: inline;
+  }
+}
+@media (max-width: 640px) {
+  .wordmark__sub,
+  .site-nav__more {
+    display: none;
+  }
+  /* The footer carries the full freshness label on every page; on phones the header keeps just the dot. */
   .freshness {
-    width: 100%;
-    border-radius: var(--radius-sm);
+    padding: 8px;
+    border-radius: 50%;
+  }
+  .freshness__short {
+    display: none;
+  }
+  .site-nav a {
+    padding: 8px 9px;
+  }
+  /* Two short lines ("Football / analytics") leave room for the nav. */
+  .wordmark__name {
+    white-space: normal;
+    width: min-content;
+    font-size: 0.95rem;
+    line-height: 1.05;
+  }
+}
+@media (max-width: 400px) {
+  .site-header__inner {
+    column-gap: 8px;
+    padding-inline: 12px;
+  }
+  .wordmark {
+    gap: 8px;
+  }
+  .wordmark__mark {
+    width: 22px;
+    height: 27px;
+  }
+  .site-nav {
+    gap: 0;
+  }
+  .site-nav a {
+    padding: 8px 7px;
+    font-size: 0.82rem;
+  }
+  .site-nav a[aria-current="page"]::after {
+    left: 7px;
+    right: 7px;
   }
 }
 
@@ -499,36 +591,85 @@ code {
   padding: 0;
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
 .league-card {
   position: relative;
   display: grid;
-  gap: 4px;
-  padding: 18px 44px 18px 18px;
+  /* The name row takes any spare height, so plates line up across a row even when a name wraps. */
+  grid-template-rows: 1fr auto auto;
+  gap: 14px;
+  padding: 16px;
   height: 100%;
 }
-.league-card__country {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
+.league-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
 }
 .league-card__name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.league-card__country {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-top: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.flag {
+  width: 21px;
+  height: 14px;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+/* The logo sits on a light plate: most league logos are drawn for white backgrounds. */
+.league-card__plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(120% 120% at 50% 0%, #ffffff, #e6e8ee);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  overflow: hidden;
+}
+.league-card__plate img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78%;
+  height: 76%;
+  object-fit: contain;
+  transition: scale 0.25s ease;
+}
+.league-card:hover .league-card__plate img {
+  scale: 1.05;
+}
+.league-card__mono {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #9aa1ad;
 }
 .league-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   font-size: 0.85rem;
   color: var(--muted);
 }
 .league-card__go {
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  translate: 0 -50%;
   color: var(--muted);
   transition:
     translate 0.15s,
@@ -536,7 +677,7 @@ code {
 }
 .league-card:hover .league-card__go {
   color: var(--accent);
-  translate: 3px -50%;
+  translate: 3px 0;
 }
 
 /* ---------- club picker ---------- */
@@ -553,16 +694,11 @@ code {
 
 .search {
   position: sticky;
-  top: 64px;
+  top: var(--header-h, 60px);
   z-index: 3;
   padding-block: 10px;
   margin-bottom: 18px;
   background: linear-gradient(var(--bg) 75%, rgb(11 13 18 / 0));
-}
-@media (max-width: 560px) {
-  .search {
-    top: 0;
-  }
 }
 .search__label {
   display: block;
@@ -693,6 +829,18 @@ code {
 }
 .badge--crest {
   object-fit: contain;
+  /* A faint light edge keeps dark crests (black, navy) visible on the dark page. */
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.75)) drop-shadow(0 2px 5px rgb(0 0 0 / 0.35));
+}
+/* Crests that are nearly all black or navy sit on a light plate instead (see tools/fetch_logos.py is_dark). */
+.badge--plate {
+  /* The plate grows outward (padding + equal negative margin), so the crest keeps its size and the layout its place. */
+  box-sizing: content-box;
+  padding: calc(var(--bs, 48px) * 0.12);
+  margin: calc(var(--bs, 48px) * -0.12);
+  border-radius: calc(var(--bs, 48px) * 0.24);
+  background: radial-gradient(120% 120% at 50% 0%, #ffffff, #dfe3ea);
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.35));
 }
 .badge__mono {
   font-family: var(--font);
@@ -758,6 +906,7 @@ code {
   .hero__badge {
     width: 92px !important;
     height: 110px !important;
+    --bs: 92px !important; /* beats the inline size, like the width above */
   }
 }
 

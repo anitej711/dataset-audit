@@ -1,0 +1,1630 @@
+{
+ "1-fc-heidenheim": {
+  "title": "1. FC Heidenheim",
+  "pageimage": "1._FC_Heidenheim_1846.svg"
+ },
+ "1-fc-kaiserslautern": {
+  "title": "1. FC Kaiserslautern",
+  "pageimage": "Logo_1_FC_Kaiserslautern.svg"
+ },
+ "1-fc-koln": {
+  "title": "1. FC Köln",
+  "pageimage": "1._FC_Koeln_Logo_2014–.svg"
+ },
+ "1-fc-nurnberg": {
+  "title": "1. FC Nürnberg",
+  "pageimage": "1._FC_Nürnberg_logo.svg"
+ },
+ "1860-munich": {
+  "title": "TSV 1860 Munich",
+  "pageimage": "TSV_1860_München.svg"
+ },
+ "aberdeen": {
+  "title": "Aberdeen F.C.",
+  "pageimage": "Aberdeen_FC_stars_crest.svg"
+ },
+ "ac-ajaccio": {
+  "title": "AC Ajaccio",
+  "pageimage": "AC_Ajaccio_logo.svg"
+ },
+ "ac-arles-avignon": {
+  "title": "AC Arlésien",
+  "pageimage": "AC_Arlésien_logo.svg"
+ },
+ "ac-milan": {
+  "title": "AC Milan",
+  "pageimage": "Logo_of_AC_Milan.svg"
+ },
+ "academica": {
+  "title": "Académica de Coimbra (football)",
+  "pageimage": "Académica_de_Coimbra_(football)_logo.svg"
+ },
+ "academico-de-viseu": {
+  "title": "Académico de Viseu F.C.",
+  "pageimage": "A.C._Viseu.svg"
+ },
+ "accrington-stanley": {
+  "title": "Accrington Stanley F.C.",
+  "pageimage": "Accrington_Stanley_F.C._logo.svg"
+ },
+ "ado-den-haag": {
+  "title": "ADO Den Haag",
+  "pageimage": "ADO_Den_Haag_logo.svg"
+ },
+ "afc-bournemouth": {
+  "title": "AFC Bournemouth",
+  "pageimage": "AFC_Bournemouth_(2013).svg"
+ },
+ "afc-wimbledon": {
+  "title": "AFC Wimbledon",
+  "pageimage": "AFC_Wimbledon_(2020)_logo.svg"
+ },
+ "ajax": {
+  "title": "AFC Ajax",
+  "pageimage": "Logo_AFC_Ajax_(1928-1991,_2025-).png"
+ },
+ "albacete": {
+  "title": "Albacete Balompié",
+  "pageimage": "Albacete_balompie.svg"
+ },
+ "aldershot-town": {
+  "title": "Aldershot Town F.C.",
+  "pageimage": "Aldershot_Town_FC_crest.svg"
+ },
+ "alemannia-aachen": {
+  "title": "Alemannia Aachen",
+  "pageimage": "Alemannia_Aachen_2010.svg"
+ },
+ "almere-city": {
+  "title": "Almere City FC",
+  "pageimage": "Almere_City_FC_logo.svg"
+ },
+ "amiens": {
+  "title": "Amiens SC",
+  "pageimage": "Amiens_SC_logo.svg"
+ },
+ "ancona": {
+  "title": "SSC Ancona ASD",
+  "pageimage": "SSC_Ancona_ASD_logo.svg"
+ },
+ "angers": {
+  "title": "Angers SCO",
+  "pageimage": "Angers_Sporting_Club_de_l'Ouest_logo.svg"
+ },
+ "arminia-bielefeld": {
+  "title": "Arminia Bielefeld",
+  "pageimage": "Arminia_Bielefeld_crest.svg"
+ },
+ "arsenal": {
+  "title": "Arsenal F.C.",
+  "pageimage": "Arsenal_FC.svg"
+ },
+ "ascoli": {
+  "title": "Ascoli Calcio 1898 FC",
+  "pageimage": "Ascoli_Calcio_1898_logo.svg"
+ },
+ "aston-villa": {
+  "title": "Aston Villa F.C.",
+  "pageimage": "Aston_Villa_FC_new_crest.svg"
+ },
+ "atalanta": {
+  "title": "Atalanta BC",
+  "pageimage": "Atalanta_BC_new_logo.svg"
+ },
+ "athletic-club": {
+  "title": "Athletic Bilbao",
+  "pageimage": "Club_Athletic_Bilbao_logo.svg"
+ },
+ "atletico-madrid": {
+  "title": "Atlético Madrid",
+  "pageimage": "Atletico_Madrid_Logo_2024.svg"
+ },
+ "auxerre": {
+  "title": "AJ Auxerre",
+  "pageimage": "AJAuxerreLogo.svg"
+ },
+ "avs": {
+  "title": "AVS Futebol SAD",
+  "pageimage": "AVS_Futebol_SAD_logo.svg"
+ },
+ "az-alkmaar": {
+  "title": "AZ Alkmaar",
+  "pageimage": "AZ_Alkmaar.svg"
+ },
+ "barcelona": {
+  "title": "FC Barcelona",
+  "pageimage": "FC_Barcelona_(crest).svg"
+ },
+ "bari": {
+  "title": "SSC Bari",
+  "pageimage": "SSC_Bari_crest.svg"
+ },
+ "barnet": {
+  "title": "Barnet F.C.",
+  "pageimage": "Barnet_FC.svg"
+ },
+ "barnsley": {
+  "title": "Barnsley F.C.",
+  "pageimage": "Barnsley_FC.svg"
+ },
+ "barrow": {
+  "title": "Barrow A.F.C.",
+  "pageimage": "Barrow_AFC_logo.svg"
+ },
+ "bastia": {
+  "title": "SC Bastia",
+  "pageimage": "SC_Bastia_logo_2024.svg"
+ },
+ "bayer-leverkusen": {
+  "title": "Bayer 04 Leverkusen",
+  "pageimage": "Bayer_04_Leverkusen_logo.svg"
+ },
+ "bayern-munich": {
+  "title": "FC Bayern Munich",
+  "pageimage": "FC_Bayern_München_logo_(2024).svg"
+ },
+ "beira-mar": {
+  "title": "S.C. Beira-Mar",
+  "pageimage": "S.C._Beira-Mar_logo.svg"
+ },
+ "belenenses": {
+  "title": "C.F. Os Belenenses",
+  "pageimage": "C.F._Os_Belenenses_logo.svg"
+ },
+ "benevento": {
+  "title": "Benevento Calcio",
+  "pageimage": "Benevento_Calcio_logo.svg"
+ },
+ "benfica": {
+  "title": "S.L. Benfica",
+  "pageimage": "SL_Benfica_logo.svg"
+ },
+ "birmingham-city": {
+  "title": "Birmingham City F.C.",
+  "pageimage": "Birmingham_City_FC_logo.svg"
+ },
+ "blackburn-rovers": {
+  "title": "Blackburn Rovers F.C.",
+  "pageimage": "Blackburn_Rovers.svg"
+ },
+ "blackpool": {
+  "title": "Blackpool F.C.",
+  "pageimage": "Blackpool_FC_logo.svg"
+ },
+ "boavista": {
+  "title": "Boavista F.C.",
+  "pageimage": "Boavista_F.C._logo.svg"
+ },
+ "bologna": {
+  "title": "Bologna FC 1909",
+  "pageimage": "Bologna_F.C._1909_logo.svg"
+ },
+ "bolton-wanderers": {
+  "title": "Bolton Wanderers F.C.",
+  "pageimage": "Bolton_Wanderers_FC_logo.svg"
+ },
+ "bordeaux": {
+  "title": "FC Girondins de Bordeaux",
+  "pageimage": "FC_Girondins_de_Bordeaux_logo.svg"
+ },
+ "borussia-dortmund": {
+  "title": "Borussia Dortmund",
+  "pageimage": "Borussia_Dortmund_logo.svg"
+ },
+ "borussia-monchengladbach": {
+  "title": "Borussia Mönchengladbach",
+  "pageimage": "Borussia_Mönchengladbach_logo.svg"
+ },
+ "boston-united": {
+  "title": "Boston United F.C.",
+  "pageimage": "Boston_United_FC_logo.svg"
+ },
+ "boulogne": {
+  "title": "US Boulogne",
+  "pageimage": "US_Boulogne_crest.svg"
+ },
+ "bradford-city": {
+  "title": "Bradford City A.F.C.",
+  "pageimage": "Bradford_City_AFC_crest.svg"
+ },
+ "brentford": {
+  "title": "Brentford F.C.",
+  "pageimage": "Brentford_FC_crest.svg"
+ },
+ "brescia": {
+  "title": "Brescia Calcio",
+  "pageimage": "Brescia_calcio_badge.svg"
+ },
+ "brest": {
+  "title": "Stade Brestois 29",
+  "pageimage": "Stade_Brestois_29_logo.svg"
+ },
+ "brighton-hove-albion": {
+  "title": "Brighton & Hove Albion F.C.",
+  "pageimage": "Brighton_and_Hove_Albion_FC_crest.svg"
+ },
+ "bristol-city": {
+  "title": "Bristol City F.C.",
+  "pageimage": "Bristol_City_crest.svg"
+ },
+ "bristol-rovers": {
+  "title": "Bristol Rovers F.C.",
+  "pageimage": "Bristol_Rovers_F.C._logo.svg"
+ },
+ "bromley": {
+  "title": "Bromley F.C.",
+  "pageimage": "Bromley_FC_crest.svg"
+ },
+ "burnley": {
+  "title": "Burnley F.C.",
+  "pageimage": "Burnley_FC_Logo.svg"
+ },
+ "burton-albion": {
+  "title": "Burton Albion F.C.",
+  "pageimage": "Burton_Albion_FC_crest.svg"
+ },
+ "bury": {
+  "title": "Bury F.C.",
+  "pageimage": "Bury_FC_crest.svg"
+ },
+ "cadiz": {
+  "title": "Cádiz CF",
+  "pageimage": "Cádiz_CF_logo.svg"
+ },
+ "caen": {
+  "title": "Stade Malherbe Caen",
+  "pageimage": "SM_Caen_2016_logo.svg"
+ },
+ "cagliari": {
+  "title": "Cagliari Calcio",
+  "pageimage": "Cagliari_Calcio_1920.svg"
+ },
+ "cambridge-united": {
+  "title": "Cambridge United F.C.",
+  "pageimage": "Cambridge_United_FC_crest.png"
+ },
+ "campomaiorense": {
+  "title": "S.C. Campomaiorense",
+  "pageimage": "S.C._Campomaiorense_Logo.png"
+ },
+ "cannes": {
+  "title": "AS Cannes",
+  "pageimage": "AS_Cannes_logo.svg"
+ },
+ "cardiff-city": {
+  "title": "Cardiff City F.C.",
+  "pageimage": "Cardiff_City_crest.svg"
+ },
+ "carlisle-united": {
+  "title": "Carlisle United F.C.",
+  "pageimage": "Carlisle_United_FC_crest.svg"
+ },
+ "carpi": {
+  "title": "AC Carpi",
+  "pageimage": "AC_Carpi_crest.svg"
+ },
+ "casa-pia": {
+  "title": "Casa Pia A.C.",
+  "pageimage": "Casa_Pia_A.C._logo.svg"
+ },
+ "catania": {
+  "title": "Catania FC",
+  "pageimage": "Logo_CATANIA_FC.svg"
+ },
+ "cd-aves": {
+  "title": "C.D. Aves",
+  "pageimage": "CD_Aves_logo.svg"
+ },
+ "cd-leganes": {
+  "title": "CD Leganés",
+  "pageimage": "Club_Deportivo_Leganés_logo.svg"
+ },
+ "cd-logrones": {
+  "title": "CD Logroñés",
+  "pageimage": "Cd_logrones.png"
+ },
+ "cd-numancia": {
+  "title": "CD Numancia",
+  "pageimage": "CD_Numancia_logo.svg"
+ },
+ "cd-tenerife": {
+  "title": "CD Tenerife",
+  "pageimage": "CD_Tenerife_emblem.svg"
+ },
+ "cd-tondela": {
+  "title": "C.D. Tondela",
+  "pageimage": "C.D._Tondela_logo.svg"
+ },
+ "cd-trofense": {
+  "title": "C.D. Trofense",
+  "pageimage": "C.D._Trofense_logo.svg"
+ },
+ "celta-vigo": {
+  "title": "RC Celta de Vigo",
+  "pageimage": "RC_Celta_de_Vigo_logo.svg"
+ },
+ "celtic": {
+  "title": "Celtic F.C.",
+  "pageimage": "Celtic_FC_crest.svg"
+ },
+ "cesena": {
+  "title": "Cesena FC",
+  "pageimage": "Cesena_FC_crest.svg"
+ },
+ "charlton-athletic": {
+  "title": "Charlton Athletic F.C.",
+  "pageimage": "Charlton_Athletic_FC_crest.svg"
+ },
+ "chateauroux": {
+  "title": "LB Châteauroux",
+  "pageimage": "LB_Chateauroux_logo.svg"
+ },
+ "chelsea": {
+  "title": "Chelsea F.C.",
+  "pageimage": "Chelsea_FC.svg"
+ },
+ "cheltenham-town": {
+  "title": "Cheltenham Town F.C.",
+  "pageimage": "Cheltenham_Town_F.C._logo.svg"
+ },
+ "chester": {
+  "title": "Chester City F.C.",
+  "pageimage": "Chester_City_FC.svg"
+ },
+ "chesterfield": {
+  "title": "Chesterfield F.C.",
+  "pageimage": "Chesterfield_FC_crest.svg"
+ },
+ "chievo-verona": {
+  "title": "AC ChievoVerona",
+  "pageimage": "A.C._ChievoVerona_logo.svg"
+ },
+ "clermont-foot": {
+  "title": "Clermont Foot 63",
+  "pageimage": "Clermont_Foot_logo.svg"
+ },
+ "colchester-united": {
+  "title": "Colchester United F.C.",
+  "pageimage": "Colchester_United_FC_crest.svg"
+ },
+ "como": {
+  "title": "Como 1907",
+  "pageimage": "Calcio_Como_-_logo_(Italy,_2019-).svg"
+ },
+ "cordoba": {
+  "title": "Córdoba CF",
+  "pageimage": "Córdoba_CF_logo.svg"
+ },
+ "coventry-city": {
+  "title": "Coventry City F.C.",
+  "pageimage": "Coventry_City_FC_crest.svg"
+ },
+ "cp-merida": {
+  "title": "CP Mérida",
+  "pageimage": "CP_Mérida.png"
+ },
+ "crawley-town": {
+  "title": "Crawley Town F.C.",
+  "pageimage": "Crawley_Town_FC_crest.svg"
+ },
+ "cremonese": {
+  "title": "US Cremonese",
+  "pageimage": "US_Cremonese_logo.svg"
+ },
+ "crewe-alexandra": {
+  "title": "Crewe Alexandra F.C.",
+  "pageimage": "Crewe_Alexandra.svg"
+ },
+ "crotone": {
+  "title": "FC Crotone",
+  "pageimage": "FC_Crotone_logo.svg"
+ },
+ "crystal-palace": {
+  "title": "Crystal Palace F.C.",
+  "pageimage": "Crystal_Palace_FC_logo_(2022).svg"
+ },
+ "dagenham-redbridge": {
+  "title": "Dagenham & Redbridge F.C.",
+  "pageimage": "Dagenham_and_Redbridge_FC_crest.svg"
+ },
+ "darlington": {
+  "title": "Darlington F.C.",
+  "pageimage": "Darlington_FC_crest.svg"
+ },
+ "darmstadt-98": {
+  "title": "SV Darmstadt 98",
+  "pageimage": "SV_Darmstadt_98_logo.svg"
+ },
+ "de-graafschap": {
+  "title": "De Graafschap",
+  "pageimage": "Logo_Betaald_Voetbal_De_Graafschap.svg"
+ },
+ "deportivo-alaves": {
+  "title": "Deportivo Alavés",
+  "pageimage": "Deportivo_Alaves_logo_(2020).svg"
+ },
+ "deportivo-la-coruna": {
+  "title": "Deportivo de A Coruña",
+  "pageimage": "RC_Deportivo_A_Coruña_logo_2026.svg"
+ },
+ "derby-county": {
+  "title": "Derby County F.C.",
+  "pageimage": "Derby_County_crest.svg"
+ },
+ "dijon": {
+  "title": "Dijon FCO",
+  "pageimage": "Dijon_FCO_logo.svg"
+ },
+ "doncaster-rovers": {
+  "title": "Doncaster Rovers F.C.",
+  "pageimage": "Doncaster_Rovers_F.C._logo.svg"
+ },
+ "dundee": {
+  "title": "Dundee F.C.",
+  "pageimage": "Dundee_FC_2025_Crest.svg"
+ },
+ "dundee-united": {
+  "title": "Dundee United F.C.",
+  "pageimage": "Dundee_United_FC_crest.svg"
+ },
+ "dunfermline-athletic": {
+  "title": "Dunfermline Athletic F.C.",
+  "pageimage": "Dunfermline_Athletic_FC_crest.svg"
+ },
+ "dynamo-dresden": {
+  "title": "Dynamo Dresden",
+  "pageimage": "Dynamo_Dresden_crest.svg"
+ },
+ "eintracht-braunschweig": {
+  "title": "Eintracht Braunschweig",
+  "pageimage": "Eintracht_Braunschweig_logo.svg"
+ },
+ "eintracht-frankfurt": {
+  "title": "Eintracht Frankfurt",
+  "pageimage": "Eintracht_Frankfurt_crest.svg"
+ },
+ "elche": {
+  "title": "Elche CF",
+  "pageimage": "Elche_CF_logo.svg"
+ },
+ "empoli": {
+  "title": "Empoli FC",
+  "pageimage": "Empoli_FC_crest.svg"
+ },
+ "energie-cottbus": {
+  "title": "FC Energie Cottbus",
+  "pageimage": "Logo_Energie_Cottbus.svg"
+ },
+ "espanyol": {
+  "title": "RCD Espanyol",
+  "pageimage": "RCD_Espanyol_crest.svg"
+ },
+ "estoril-praia": {
+  "title": "G.D. Estoril Praia",
+  "pageimage": "GD_Estoril_Praia_logo.svg"
+ },
+ "estrela-da-amadora": {
+  "title": "C.F. Estrela da Amadora",
+  "pageimage": "Símbolo_Estrela_da_Amadora.svg"
+ },
+ "estrela-da-amadora-2": {
+  "title": "C.F. Estrela da Amadora",
+  "pageimage": "Símbolo_Estrela_da_Amadora.svg"
+ },
+ "everton": {
+  "title": "Everton F.C.",
+  "pageimage": "Everton_FC_logo.svg"
+ },
+ "evian-thonon-gaillard": {
+  "title": "Thonon Evian Grand Genève FC",
+  "pageimage": "Thonon_Evian_Grand_Genève_FC_logo.svg"
+ },
+ "excelsior": {
+  "title": "Excelsior Rotterdam",
+  "pageimage": "Excelsior_Rotterdam_logo_2021.svg"
+ },
+ "exeter-city": {
+  "title": "Exeter City F.C.",
+  "pageimage": "Exeter_City_FC.svg"
+ },
+ "extremadura": {
+  "title": "CD Extremadura",
+  "pageimage": "CD_Extremadura_logo.svg"
+ },
+ "falkirk": {
+  "title": "Falkirk F.C.",
+  "pageimage": "Falkirk_FC_logo.svg"
+ },
+ "famalicao": {
+  "title": "F.C. Famalicão",
+  "pageimage": "F.C._Famalicão_logo.svg"
+ },
+ "farense": {
+  "title": "S.C. Farense",
+  "pageimage": "S.C._Farense_logo.svg"
+ },
+ "fc-alverca": {
+  "title": "F.C. Alverca",
+  "pageimage": "F.C._Alverca_logo.svg"
+ },
+ "fc-arouca": {
+  "title": "F.C. Arouca",
+  "pageimage": "F.C._Arouca_logo.svg"
+ },
+ "fc-augsburg": {
+  "title": "FC Augsburg",
+  "pageimage": "FC_Augsburg_logo.svg"
+ },
+ "fc-den-bosch": {
+  "title": "FC Den Bosch",
+  "pageimage": "FC_Den_Bosch_logo.svg"
+ },
+ "fc-dordrecht": {
+  "title": "FC Dordrecht",
+  "pageimage": "FC_Dordrecht_logo.svg"
+ },
+ "fc-emmen": {
+  "title": "FC Emmen",
+  "pageimage": "FC_Emmen_logo.svg"
+ },
+ "fc-felgueiras": {
+  "title": "F.C. Felgueiras",
+  "pageimage": ""
+ },
+ "fc-groningen": {
+  "title": "FC Groningen",
+  "pageimage": "FC_Groningen_logo.svg"
+ },
+ "fc-halifax-town": {
+  "title": "FC Halifax Town",
+  "pageimage": "FC_Halifax_Town_crest.svg"
+ },
+ "fc-ingolstadt": {
+  "title": "FC Ingolstadt 04",
+  "pageimage": "FC_Ingolstadt_04_logo.svg"
+ },
+ "fc-martigues": {
+  "title": "FC Martigues",
+  "pageimage": "FC_Martigues_logo_2026.png"
+ },
+ "fc-st-pauli": {
+  "title": "FC St. Pauli",
+  "pageimage": "FC_St._Pauli_logo_(2018).svg"
+ },
+ "fc-tirsense": {
+  "title": "F.C. Tirsense",
+  "pageimage": "F.C._Tirsense_logo.svg"
+ },
+ "fc-twente": {
+  "title": "FC Twente",
+  "pageimage": "FC_Twente.svg"
+ },
+ "fc-utrecht": {
+  "title": "FC Utrecht",
+  "pageimage": "Logo_FC_Utrecht.svg"
+ },
+ "fc-vizela": {
+  "title": "F.C. Vizela",
+  "pageimage": "F.C._Vizela_logo.svg"
+ },
+ "fc-volendam": {
+  "title": "FC Volendam",
+  "pageimage": "FC_Volendam_logoo.svg"
+ },
+ "feirense": {
+  "title": "C.D. Feirense",
+  "pageimage": "C.D._Feirense_logo.svg"
+ },
+ "feyenoord": {
+  "title": "Feyenoord",
+  "pageimage": "Feyenoord_logo_since_2024.svg"
+ },
+ "fiorentina": {
+  "title": "ACF Fiorentina",
+  "pageimage": "ACF_Fiorentina_-_logo_(Italy,_2022).svg"
+ },
+ "fleetwood-town": {
+  "title": "Fleetwood Town F.C.",
+  "pageimage": "Fleetwood_Town_F.C._logo.svg"
+ },
+ "foggia": {
+  "title": "Calcio Foggia 1920",
+  "pageimage": "Calcio_Foggia_1920_crest.svg"
+ },
+ "forest-green-rovers": {
+  "title": "Forest Green Rovers F.C.",
+  "pageimage": "Forest_Green_Rovers_crest.svg"
+ },
+ "fortuna-dusseldorf": {
+  "title": "Fortuna Düsseldorf",
+  "pageimage": "Fortuna_Düsseldorf.svg"
+ },
+ "fortuna-sittard": {
+  "title": "Fortuna Sittard",
+  "pageimage": "Fortuna_Sittard_Logo.svg"
+ },
+ "frosinone": {
+  "title": "Frosinone Calcio",
+  "pageimage": "Frosinone_Calcio_logo.svg"
+ },
+ "fulham": {
+  "title": "Fulham F.C.",
+  "pageimage": "Fulham_FC_(shield).svg"
+ },
+ "gazelec-ajaccio": {
+  "title": "Gazélec Ajaccio",
+  "pageimage": "Gazelec_Ajaccio_logo.svg"
+ },
+ "gd-chaves": {
+  "title": "G.D. Chaves",
+  "pageimage": "G.D._Chaves_logo.svg"
+ },
+ "genoa": {
+  "title": "Genoa CFC",
+  "pageimage": "Genoa_CFC_crest.svg"
+ },
+ "getafe": {
+  "title": "Getafe CF",
+  "pageimage": "Getafe_logo.svg"
+ },
+ "gil-vicente": {
+  "title": "Gil Vicente F.C.",
+  "pageimage": "Gil_Vicente_F.C._logo.svg"
+ },
+ "gillingham": {
+  "title": "Gillingham F.C.",
+  "pageimage": "FC_Gillingham_Logo.svg"
+ },
+ "gimnastic-de-tarragona": {
+  "title": "Gimnàstic de Tarragona",
+  "pageimage": "Gimnàstic_de_Tarragona_logo.svg"
+ },
+ "girona": {
+  "title": "Girona FC",
+  "pageimage": "Girona_FC_Logo.svg"
+ },
+ "go-ahead-eagles": {
+  "title": "Go Ahead Eagles",
+  "pageimage": "Go_Ahead_Eagles_logo.svg"
+ },
+ "granada": {
+  "title": "Granada CF",
+  "pageimage": "Logo_of_Granada_Club_de_Fútbol.svg"
+ },
+ "grenoble": {
+  "title": "Grenoble Foot 38",
+  "pageimage": "Grenoble_Foot_38_logo.svg"
+ },
+ "gretna": {
+  "title": "Gretna F.C.",
+  "pageimage": "GretnaFC_crest.png"
+ },
+ "greuther-furth": {
+  "title": "SpVgg Greuther Fürth",
+  "pageimage": "SpVgg_Greuther_Fürth_logo_(2017).svg"
+ },
+ "grimsby-town": {
+  "title": "Grimsby Town F.C.",
+  "pageimage": "Grimsby_Town_F.C._logo.svg"
+ },
+ "gueugnon": {
+  "title": "FC Gueugnon",
+  "pageimage": "FC_Gueugnon_logo.svg"
+ },
+ "guingamp": {
+  "title": "En Avant Guingamp",
+  "pageimage": "En_Avant_Guingamp_logo.svg"
+ },
+ "hamburger-sv": {
+  "title": "Hamburger SV",
+  "pageimage": "Hamburger_SV_logo.svg"
+ },
+ "hamilton-academical": {
+  "title": "Hamilton Academical F.C.",
+  "pageimage": "Hamilton_Academical_FC_crest.svg"
+ },
+ "hannover-96": {
+  "title": "Hannover 96",
+  "pageimage": "Hannover_96_Logo.svg"
+ },
+ "hansa-rostock": {
+  "title": "FC Hansa Rostock",
+  "pageimage": "F.C._Hansa_Rostock_Logo.svg"
+ },
+ "harrogate-town": {
+  "title": "Harrogate Town A.F.C.",
+  "pageimage": "Harrogate_Town_AFC.svg"
+ },
+ "hartlepool-united": {
+  "title": "Hartlepool United F.C.",
+  "pageimage": "Hartlepool_United_FC_crest.svg"
+ },
+ "heart-of-midlothian": {
+  "title": "Heart of Midlothian F.C.",
+  "pageimage": "Heart_of_Midlothian_FC_logo.svg"
+ },
+ "hellas-verona": {
+  "title": "Hellas Verona FC",
+  "pageimage": "Hellas_Verona_FC_logo_(2020).svg"
+ },
+ "heracles-almelo": {
+  "title": "Heracles Almelo",
+  "pageimage": "Heracles_Almelo_logo.svg"
+ },
+ "hercules": {
+  "title": "Hércules CF",
+  "pageimage": "Hercules_CF_crest.svg"
+ },
+ "hereford-united": {
+  "title": "Hereford United F.C.",
+  "pageimage": "Hereford_United_FC.svg"
+ },
+ "hertha-bsc": {
+  "title": "Hertha BSC",
+  "pageimage": "Hertha_BSC_Logo_2012.svg"
+ },
+ "hibernian": {
+  "title": "Hibernian F.C.",
+  "pageimage": "Hibernian_FC_2026_crest.svg"
+ },
+ "holstein-kiel": {
+  "title": "Holstein Kiel",
+  "pageimage": "Holstein_Kiel_Logo.svg"
+ },
+ "huddersfield-town": {
+  "title": "Huddersfield Town A.F.C.",
+  "pageimage": "Huddersfield_Town_AFC_crest.svg"
+ },
+ "hull-city": {
+  "title": "Hull City A.F.C.",
+  "pageimage": "Hull_City_A.F.C._logo.svg"
+ },
+ "inter": {
+  "title": "Inter Milan",
+  "pageimage": "FC_Internazionale_Milano_2021.svg"
+ },
+ "inverness-caledonian-thistle": {
+  "title": "Inverness Caledonian Thistle F.C.",
+  "pageimage": "Inverness_Caledonian_Thistle.svg"
+ },
+ "ipswich-town": {
+  "title": "Ipswich Town F.C.",
+  "pageimage": "Ipswich_Town.svg"
+ },
+ "istres": {
+  "title": "Istres FC",
+  "pageimage": "Istres_FC_crest.svg"
+ },
+ "juventus": {
+  "title": "Juventus FC",
+  "pageimage": "Juventus_FC_-_logo_black_(Italy,_2020).svg"
+ },
+ "karlsruher-sc": {
+  "title": "Karlsruher SC",
+  "pageimage": "Karlsruher_SC_Logo_2.svg"
+ },
+ "kfc-uerdingen": {
+  "title": "KFC Uerdingen 05",
+  "pageimage": "Logo_KFC_Uerdingen_05.svg"
+ },
+ "kidderminster-harriers": {
+  "title": "Kidderminster Harriers F.C.",
+  "pageimage": "Kidderminster_Harriers_FC_crest.svg"
+ },
+ "kilmarnock": {
+  "title": "Kilmarnock F.C.",
+  "pageimage": "Kilmarnock_FC_crest.svg"
+ },
+ "lazio": {
+  "title": "SS Lazio",
+  "pageimage": "S.S._Lazio_badge.svg"
+ },
+ "le-havre": {
+  "title": "Le Havre AC",
+  "pageimage": "Le_Havre_AC_logo.svg"
+ },
+ "le-mans": {
+  "title": "Le Mans FC",
+  "pageimage": "Le_Mans_FC_logo.svg"
+ },
+ "leca": {
+  "title": "Leça F.C.",
+  "pageimage": "Leça_F.C._logo.svg"
+ },
+ "lecce": {
+  "title": "US Lecce",
+  "pageimage": "US_Lecce_crest.svg"
+ },
+ "leeds-united": {
+  "title": "Leeds United F.C.",
+  "pageimage": "Leeds_United_F.C._logo.svg"
+ },
+ "leicester-city": {
+  "title": "Leicester City F.C.",
+  "pageimage": "Leicester_City_crest.svg"
+ },
+ "leixoes": {
+  "title": "Leixões S.C.",
+  "pageimage": "Leixões_S.C._logo.svg"
+ },
+ "lens": {
+  "title": "RC Lens",
+  "pageimage": "RC_Lens_logo.svg"
+ },
+ "levante": {
+  "title": "Levante UD",
+  "pageimage": "Levante_Unión_Deportiva,_S.A.D._logo.svg"
+ },
+ "leyton-orient": {
+  "title": "Leyton Orient F.C.",
+  "pageimage": "Leyton_Orient_F.C._logo.svg"
+ },
+ "lille": {
+  "title": "Lille OSC",
+  "pageimage": "Lille_OSC_2018_logo.svg"
+ },
+ "lincoln-city": {
+  "title": "Lincoln City F.C.",
+  "pageimage": "Lincoln_City_FC_2024_crest.svg"
+ },
+ "liverpool": {
+  "title": "Liverpool F.C.",
+  "pageimage": "Liverpool_FC.svg"
+ },
+ "livingston": {
+  "title": "Livingston F.C.",
+  "pageimage": "Livingston_FC_crest.svg"
+ },
+ "livorno": {
+  "title": "US Livorno 1915",
+  "pageimage": "Livorno-Stemma_semplificato.svg"
+ },
+ "lorient": {
+  "title": "FC Lorient",
+  "pageimage": "FC_Lorient_logo.svg"
+ },
+ "luton-town": {
+  "title": "Luton Town F.C.",
+  "pageimage": "Luton_Town_logo.svg"
+ },
+ "lyon": {
+  "title": "Olympique Lyonnais",
+  "pageimage": "Olympique_Lyonnais_logo.svg"
+ },
+ "macclesfield-town": {
+  "title": "Macclesfield Town F.C.",
+  "pageimage": "Macclesfield_Town_FC.svg"
+ },
+ "mainz-05": {
+  "title": "1. FSV Mainz 05",
+  "pageimage": "1._FSV_Mainz_05_logo.svg"
+ },
+ "malaga": {
+  "title": "Málaga CF",
+  "pageimage": "Málaga_CF.svg"
+ },
+ "mallorca": {
+  "title": "RCD Mallorca",
+  "pageimage": "Rcd_mallorca.svg"
+ },
+ "manchester-city": {
+  "title": "Manchester City F.C.",
+  "pageimage": "Manchester_City_FC_badge.svg"
+ },
+ "manchester-united": {
+  "title": "Manchester United F.C.",
+  "pageimage": "Manchester_United_FC_crest.svg"
+ },
+ "mansfield-town": {
+  "title": "Mansfield Town F.C.",
+  "pageimage": "Mansfield_Town_FC.svg"
+ },
+ "maritimo": {
+  "title": "C.S. Marítimo",
+  "pageimage": "C.S._Marítimo_logo.svg"
+ },
+ "marseille": {
+  "title": "Olympique de Marseille",
+  "pageimage": "Olympique_de_Marseille_2026_logo.svg"
+ },
+ "messina": {
+  "title": "ACR Messina",
+  "pageimage": "Logo_of_ACR_Messina.svg"
+ },
+ "metz": {
+  "title": "FC Metz",
+  "pageimage": "FC_Metz_2021_Logo.svg"
+ },
+ "middlesbrough": {
+  "title": "Middlesbrough F.C.",
+  "pageimage": "Middlesbrough_FC_crest.svg"
+ },
+ "millwall": {
+  "title": "Millwall F.C.",
+  "pageimage": "Millwall_FC_crest.svg"
+ },
+ "mk-dons": {
+  "title": "Milton Keynes Dons F.C.",
+  "pageimage": "Milton_Keynes_Dons_FC_2025_crest.svg"
+ },
+ "modena": {
+  "title": "Modena FC 2018",
+  "pageimage": "Modena_FC_2018_crest.svg"
+ },
+ "monaco": {
+  "title": "AS Monaco FC",
+  "pageimage": "LogoASMonacoFC2021.svg"
+ },
+ "montpellier": {
+  "title": "Montpellier HSC",
+  "pageimage": "Montpellier_HSC_logo.svg"
+ },
+ "monza": {
+  "title": "AC Monza",
+  "pageimage": "AC_Monza_logo_(2021).svg"
+ },
+ "morecambe": {
+  "title": "Morecambe F.C.",
+  "pageimage": "Morecambe_FC_crest.svg"
+ },
+ "moreirense": {
+  "title": "Moreirense F.C.",
+  "pageimage": "Moreirense_Futebol_Clube_logo.svg"
+ },
+ "motherwell": {
+  "title": "Motherwell F.C.",
+  "pageimage": "Motherwell_FC_crest.svg"
+ },
+ "msv-duisburg": {
+  "title": "MSV Duisburg",
+  "pageimage": "Msv_duisburg(new).svg"
+ },
+ "mvv-maastricht": {
+  "title": "MVV Maastricht",
+  "pageimage": "MVV_Maastricht_logo.svg"
+ },
+ "nac-breda": {
+  "title": "NAC Breda",
+  "pageimage": "Logo_NAC_Breda.svg"
+ },
+ "nacional": {
+  "title": "C.D. Nacional",
+  "pageimage": "C.D._Nacional_logo.svg"
+ },
+ "nancy": {
+  "title": "AS Nancy Lorraine",
+  "pageimage": "AS_Nancy_logo.svg"
+ },
+ "nantes": {
+  "title": "FC Nantes",
+  "pageimage": "Logo_FC_Nantes_(avec_fond)_-_2019.svg"
+ },
+ "napoli": {
+  "title": "SSC Napoli",
+  "pageimage": "SSC_Napoli_2025_(white_and_azure).svg"
+ },
+ "naval-1o-de-maio": {
+  "title": "Associação Naval 1º de Maio",
+  "pageimage": "Associação_Naval_1º_de_Maio_logo.svg"
+ },
+ "nec-nijmegen": {
+  "title": "NEC Nijmegen",
+  "pageimage": "NEC_Nijmegen_logo.svg"
+ },
+ "newcastle-united": {
+  "title": "Newcastle United F.C.",
+  "pageimage": "Newcastle_United_FC_2026_crest.svg"
+ },
+ "newport-county": {
+  "title": "Newport County A.F.C.",
+  "pageimage": "Newport_County_AFC_crest.svg"
+ },
+ "nice": {
+  "title": "OGC Nice",
+  "pageimage": "OGC_Nice_logo.svg"
+ },
+ "nimes": {
+  "title": "Nîmes Olympique",
+  "pageimage": "Nîmes_Olympique_2018_logo.svg"
+ },
+ "northampton-town": {
+  "title": "Northampton Town F.C.",
+  "pageimage": "Northampton_Town_F.C._logo.svg"
+ },
+ "norwich-city": {
+  "title": "Norwich City F.C.",
+  "pageimage": "Norwich_City_FC_logo.svg"
+ },
+ "nottingham-forest": {
+  "title": "Nottingham Forest F.C.",
+  "pageimage": "Nottingham_Forest_F.C._logo.svg"
+ },
+ "notts-county": {
+  "title": "Notts County F.C.",
+  "pageimage": "Notts_County_Logo.svg"
+ },
+ "novara": {
+  "title": "Novara FC",
+  "pageimage": "Novara_FC_crest.svg"
+ },
+ "oldham-athletic": {
+  "title": "Oldham Athletic A.F.C.",
+  "pageimage": "Oldham_Athletic_AFC_(emblem).svg"
+ },
+ "olhanense": {
+  "title": "S.C. Olhanense",
+  "pageimage": "SC_Olhanense.png"
+ },
+ "osasuna": {
+  "title": "CA Osasuna",
+  "pageimage": "CA_Osasuna_2024_crest.svg"
+ },
+ "oxford-united": {
+  "title": "Oxford United F.C.",
+  "pageimage": "Oxford_United_FC_logo.svg"
+ },
+ "pacos-de-ferreira": {
+  "title": "F.C. Paços de Ferreira",
+  "pageimage": "F.C._Paços_de_Ferreira.svg"
+ },
+ "padova": {
+  "title": "Calcio Padova",
+  "pageimage": "Calcio_Padova_logo.svg"
+ },
+ "palermo": {
+  "title": "Palermo FC",
+  "pageimage": "Palermo_Calcio_logo_(2019).svg"
+ },
+ "paris-fc": {
+  "title": "Paris FC",
+  "pageimage": "Paris_Football_Club_logo_(2024).svg"
+ },
+ "paris-saint-germain": {
+  "title": "Paris Saint-Germain FC",
+  "pageimage": "Paris_Saint-Germain_F.C..svg"
+ },
+ "parma": {
+  "title": "Parma Calcio 1913",
+  "pageimage": "Logo_Parma_Calcio_1913_(adozione_2016).svg"
+ },
+ "partick-thistle": {
+  "title": "Partick Thistle F.C.",
+  "pageimage": "Partick_Thistle_FC_logo.svg"
+ },
+ "pec-zwolle": {
+  "title": "PEC Zwolle",
+  "pageimage": "PEC_Zwolle_logo.svg"
+ },
+ "penafiel": {
+  "title": "F.C. Penafiel",
+  "pageimage": "F.C._Penafiel_logo.svg"
+ },
+ "perugia": {
+  "title": "AC Perugia Calcio",
+  "pageimage": "Ac_Perugia_logo.svg"
+ },
+ "pescara": {
+  "title": "Delfino Pescara 1936",
+  "pageimage": "Delfino_Pescara_logo.svg"
+ },
+ "peterborough-united": {
+  "title": "Peterborough United F.C.",
+  "pageimage": "Peterborough_United_FC_crest.svg"
+ },
+ "piacenza": {
+  "title": "Piacenza Calcio 1919",
+  "pageimage": "Piacenza_Calcio_1919_crest.svg"
+ },
+ "pisa": {
+  "title": "Pisa SC",
+  "pageimage": "Pisa_SC_crest.svg"
+ },
+ "plymouth-argyle": {
+  "title": "Plymouth Argyle F.C.",
+  "pageimage": "Plymouth_Argyle_F.C._logo.svg"
+ },
+ "port-vale": {
+  "title": "Port Vale F.C.",
+  "pageimage": "Port_Vale_logo.svg"
+ },
+ "portimonense": {
+  "title": "Portimonense S.C.",
+  "pageimage": "Portimonense_Sporting_Clube_logo.svg"
+ },
+ "porto": {
+  "title": "FC Porto",
+  "pageimage": "FC_Porto.svg"
+ },
+ "portsmouth": {
+  "title": "Portsmouth F.C.",
+  "pageimage": "Portsmouth_FC_logo.svg"
+ },
+ "preston-north-end": {
+  "title": "Preston North End F.C.",
+  "pageimage": "Preston_North_End_FC.svg"
+ },
+ "psv": {
+  "title": "PSV Eindhoven",
+  "pageimage": "PSV_Eindhoven.svg"
+ },
+ "queens-park-rangers": {
+  "title": "Queens Park Rangers F.C.",
+  "pageimage": "Queens_Park_Rangers_crest.svg"
+ },
+ "racing-santander": {
+  "title": "Racing de Santander",
+  "pageimage": "Racing_de_Santander_logo.svg"
+ },
+ "raith-rovers": {
+  "title": "Raith Rovers F.C.",
+  "pageimage": "Raith_Rovers_FC_crest.svg"
+ },
+ "rangers": {
+  "title": "Rangers F.C.",
+  "pageimage": "Rangers_FC.svg"
+ },
+ "rayo-vallecano": {
+  "title": "Rayo Vallecano",
+  "pageimage": "Rayo_Vallecano_logo.svg"
+ },
+ "rb-leipzig": {
+  "title": "RB Leipzig",
+  "pageimage": "RB_Leipzig_2014_logo.svg"
+ },
+ "rbc-roosendaal": {
+  "title": "RBC Roosendaal",
+  "pageimage": "New-rbc-logo.png"
+ },
+ "reading": {
+  "title": "Reading F.C.",
+  "pageimage": "Reading_FC.svg"
+ },
+ "real-betis": {
+  "title": "Real Betis",
+  "pageimage": "Real_Betis_2022_logo.svg"
+ },
+ "real-madrid": {
+  "title": "Real Madrid CF",
+  "pageimage": "Real_Madrid_CF.svg"
+ },
+ "real-murcia": {
+  "title": "Real Murcia CF",
+  "pageimage": "Real_Murcia_CF_logo.svg"
+ },
+ "real-oviedo": {
+  "title": "Real Oviedo",
+  "pageimage": "Real_Oviedo_logo.svg"
+ },
+ "real-sociedad": {
+  "title": "Real Sociedad",
+  "pageimage": "Real_Sociedad_logo.svg"
+ },
+ "real-valladolid": {
+  "title": "Real Valladolid",
+  "pageimage": "Real_Valladolid_CF_crest.svg"
+ },
+ "real-zaragoza": {
+  "title": "Real Zaragoza",
+  "pageimage": "Real_Zaragoza_logo.svg"
+ },
+ "recreativo-de-huelva": {
+  "title": "Recreativo de Huelva",
+  "pageimage": "Recreativo_de_Huelva.svg"
+ },
+ "reggiana": {
+  "title": "AC Reggiana 1919",
+  "pageimage": "AC_Reggiana_1919_crest.svg"
+ },
+ "reggina": {
+  "title": "AS Reggina 1914",
+  "pageimage": "AS_Reggina_1914_crest.svg"
+ },
+ "reims": {
+  "title": "Stade de Reims",
+  "pageimage": "Stade_de_Reims_logo.svg"
+ },
+ "rennes": {
+  "title": "Stade Rennais FC",
+  "pageimage": "Stade_Rennais_FC.svg"
+ },
+ "rio-ave": {
+  "title": "Rio Ave F.C.",
+  "pageimage": "Rio_Ave_FC_logo.svg"
+ },
+ "rkc-waalwijk": {
+  "title": "RKC Waalwijk",
+  "pageimage": "RKC_Waalwijk_logo.svg"
+ },
+ "rochdale": {
+  "title": "Rochdale A.F.C.",
+  "pageimage": "Rochdale_AFC_crest.svg"
+ },
+ "roda-jc": {
+  "title": "Roda JC Kerkrade",
+  "pageimage": "Roda_JC_Kerkrade_logo.svg"
+ },
+ "roma": {
+  "title": "AS Roma",
+  "pageimage": "AS_Roma_logo_(2017).svg"
+ },
+ "ross-county": {
+  "title": "Ross County F.C.",
+  "pageimage": "Ross_County_FC_crest.svg"
+ },
+ "rotherham-united": {
+  "title": "Rotherham United F.C.",
+  "pageimage": "Rotherham_United_F.C._svg.svg"
+ },
+ "rushden-diamonds": {
+  "title": "Rushden & Diamonds F.C.",
+  "pageimage": "Rushden_&_Diamonds.svg"
+ },
+ "saint-etienne": {
+  "title": "AS Saint-Étienne",
+  "pageimage": "AS_Saint-Étienne_logo.svg"
+ },
+ "salernitana": {
+  "title": "US Salernitana 1919",
+  "pageimage": "US_Salernitana_1919_logo.svg"
+ },
+ "salford-city": {
+  "title": "Salford City F.C.",
+  "pageimage": "Salford_City_F.C._new_logo.svg"
+ },
+ "salgueiros": {
+  "title": "S.C. Salgueiros",
+  "pageimage": "S.C._Salgueiros_logo.svg"
+ },
+ "sampdoria": {
+  "title": "UC Sampdoria",
+  "pageimage": "U.C._Sampdoria_logo.svg"
+ },
+ "santa-clara": {
+  "title": "C.D. Santa Clara",
+  "pageimage": "C.D._Santa_Clara_logo.svg"
+ },
+ "sassuolo": {
+  "title": "US Sassuolo Calcio",
+  "pageimage": "US_Sassuolo_Calcio_logo.svg"
+ },
+ "sc-cambuur": {
+  "title": "SC Cambuur",
+  "pageimage": "SC_Cambuur_logo.svg"
+ },
+ "sc-espinho": {
+  "title": "S.C. Espinho",
+  "pageimage": "Sporting_Espinho.png"
+ },
+ "sc-freiburg": {
+  "title": "SC Freiburg",
+  "pageimage": "SC_Freiburg_logo.svg"
+ },
+ "sc-heerenveen": {
+  "title": "SC Heerenveen",
+  "pageimage": "SC_Heerenveen_logo.svg"
+ },
+ "sc-paderborn": {
+  "title": "SC Paderborn 07",
+  "pageimage": "SC_Paderborn_07_Logo_new.svg"
+ },
+ "scarborough": {
+  "title": "Scarborough F.C.",
+  "pageimage": "Scarborough_FC_crest.svg"
+ },
+ "schalke-04": {
+  "title": "FC Schalke 04",
+  "pageimage": "FC_Schalke_04_Logo.svg"
+ },
+ "scunthorpe-united": {
+  "title": "Scunthorpe United F.C.",
+  "pageimage": "Scunthorpe_United_FC_crest.svg"
+ },
+ "sd-compostela": {
+  "title": "SD Compostela",
+  "pageimage": "SD_Compostela_logo.svg"
+ },
+ "sd-eibar": {
+  "title": "SD Eibar",
+  "pageimage": "SD_Eibar_logo_2016.svg"
+ },
+ "sd-huesca": {
+  "title": "SD Huesca",
+  "pageimage": "Logo_of_SD_Huesca.svg"
+ },
+ "sedan": {
+  "title": "CS Sedan Ardennes",
+  "pageimage": "CS_Sedan_Ardennes_logo.svg"
+ },
+ "sevilla": {
+  "title": "Sevilla FC",
+  "pageimage": "Sevilla_FC_logo.svg"
+ },
+ "sg-wattenscheid-09": {
+  "title": "SG Wattenscheid 09",
+  "pageimage": "SG_Wattenscheid_09_crest.svg"
+ },
+ "sheffield-united": {
+  "title": "Sheffield United F.C.",
+  "pageimage": "Sheffield_United_FC_logo.svg"
+ },
+ "sheffield-wednesday": {
+  "title": "Sheffield Wednesday F.C.",
+  "pageimage": "Sheffield_Wednesday_FC_2026_crest.svg"
+ },
+ "shrewsbury-town": {
+  "title": "Shrewsbury Town F.C.",
+  "pageimage": "Shrewsbury_Town_F.C._logo.svg"
+ },
+ "siena": {
+  "title": "Siena FC",
+  "pageimage": "Siena_FC_SSD_crest.svg"
+ },
+ "sochaux": {
+  "title": "FC Sochaux-Montbéliard",
+  "pageimage": "FC_Sochaux-Montbeliard_logo.svg"
+ },
+ "southampton": {
+  "title": "Southampton F.C.",
+  "pageimage": "FC_Southampton.svg"
+ },
+ "southend-united": {
+  "title": "Southend United F.C.",
+  "pageimage": "Southend_United.svg"
+ },
+ "spal": {
+  "title": "Ars et Labor Ferrara Calcio",
+  "pageimage": "SPAL_Ferrara.svg"
+ },
+ "sparta-rotterdam": {
+  "title": "Sparta Rotterdam",
+  "pageimage": "Sparta_Rotterdam_logo.svg"
+ },
+ "spezia": {
+  "title": "Spezia Calcio",
+  "pageimage": "Spezia_Calcio_crest.svg"
+ },
+ "sporting-braga": {
+  "title": "S.C. Braga",
+  "pageimage": "S.C._Braga_logo.svg"
+ },
+ "sporting-cp": {
+  "title": "Sporting CP",
+  "pageimage": "Sporting_Clube_de_Portugal_logo_(2026).svg"
+ },
+ "sporting-gijon": {
+  "title": "Sporting de Gijón",
+  "pageimage": "Real_Sporting_de_Gijon.svg"
+ },
+ "spvgg-unterhaching": {
+  "title": "SpVgg Unterhaching",
+  "pageimage": "SpVgg_Unterhaching_logo.svg"
+ },
+ "ssv-ulm": {
+  "title": "SSV Ulm 1846",
+  "pageimage": "SSV_Ulm_1846_Fussball.svg"
+ },
+ "st-johnstone": {
+  "title": "St Johnstone F.C.",
+  "pageimage": "St_Johnstone_FC_crest.svg"
+ },
+ "st-mirren": {
+  "title": "St Mirren F.C.",
+  "pageimage": "St_Mirren_FC_crest.svg"
+ },
+ "stevenage": {
+  "title": "Stevenage F.C.",
+  "pageimage": "Stevenage_FC_crest.svg"
+ },
+ "stockport-county": {
+  "title": "Stockport County F.C.",
+  "pageimage": "Stockport_County_FC_logo_2020.svg"
+ },
+ "stoke-city": {
+  "title": "Stoke City F.C.",
+  "pageimage": "Stoke_City_FC_crest_2026.svg"
+ },
+ "strasbourg": {
+  "title": "RC Strasbourg Alsace",
+  "pageimage": "Racing_Club_de_Strasbourg_logo.svg"
+ },
+ "sunderland": {
+  "title": "Sunderland A.F.C.",
+  "pageimage": "Logo_Sunderland.svg"
+ },
+ "sutton-united": {
+  "title": "Sutton United F.C.",
+  "pageimage": "Sutton_United_FC_crest.svg"
+ },
+ "sv-elversberg": {
+  "title": "SV Elversberg",
+  "pageimage": "SV_Elversberg_Logo_2021.svg"
+ },
+ "swansea-city": {
+  "title": "Swansea City A.F.C.",
+  "pageimage": "Swansea_City_AFC_logo.svg"
+ },
+ "swindon-town": {
+  "title": "Swindon Town F.C.",
+  "pageimage": "Swindon_Town_FC.svg"
+ },
+ "telstar": {
+  "title": "SC Telstar",
+  "pageimage": "SC_Telstar_logo.svg"
+ },
+ "torino": {
+  "title": "Torino FC",
+  "pageimage": "Torino_FC_Logo.svg"
+ },
+ "torquay-united": {
+  "title": "Torquay United F.C.",
+  "pageimage": "Torquay_United_FC_crest.svg"
+ },
+ "tottenham-hotspur": {
+  "title": "Tottenham Hotspur F.C.",
+  "pageimage": "Tottenham_Hotspur.svg"
+ },
+ "toulouse": {
+  "title": "Toulouse FC",
+  "pageimage": "Toulouse_FC_2018_logo.svg"
+ },
+ "tranmere-rovers": {
+  "title": "Tranmere Rovers F.C.",
+  "pageimage": "Tranmere_Rovers_FC_crest.svg"
+ },
+ "treviso": {
+  "title": "Treviso FBC",
+  "pageimage": "Treviso_FBC_1993_logo.svg"
+ },
+ "troyes": {
+  "title": "ES Troyes AC",
+  "pageimage": "ESTAC_Troyes_Logo.svg"
+ },
+ "tsg-hoffenheim": {
+  "title": "TSG 1899 Hoffenheim",
+  "pageimage": "Logo_TSG_Hoffenheim.svg"
+ },
+ "ud-almeria": {
+  "title": "UD Almería",
+  "pageimage": "UD_Almeria_logo.svg"
+ },
+ "ud-las-palmas": {
+  "title": "UD Las Palmas",
+  "pageimage": "UD_Las_Palmas_logo.svg"
+ },
+ "ud-salamanca": {
+  "title": "UD Salamanca",
+  "pageimage": "UD_Salamanca_logo.svg"
+ },
+ "udinese": {
+  "title": "Udinese Calcio",
+  "pageimage": "Udinese_Calcio_logo.svg"
+ },
+ "ue-lleida": {
+  "title": "UE Lleida",
+  "pageimage": "UE_Lleida_escudo.png"
+ },
+ "uniao-da-madeira": {
+  "title": "C.F. União",
+  "pageimage": "UMadeira.png"
+ },
+ "uniao-de-leiria": {
+  "title": "U.D. Leiria",
+  "pageimage": "U.D._Leiria_logo.svg"
+ },
+ "union-berlin": {
+  "title": "1. FC Union Berlin",
+  "pageimage": "1._FC_Union_Berlin_Logo.svg"
+ },
+ "valencia": {
+  "title": "Valencia CF",
+  "pageimage": "Valenciacf.svg"
+ },
+ "valenciennes": {
+  "title": "Valenciennes FC",
+  "pageimage": "Valenciennes_FC.svg"
+ },
+ "varzim": {
+  "title": "Varzim S.C.",
+  "pageimage": "Varzim_S.C._logo.svg"
+ },
+ "venezia": {
+  "title": "Venezia FC",
+  "pageimage": "Venezia_FC_crest.svg"
+ },
+ "vfb-leipzig": {
+  "title": "1. FC Lokomotive Leipzig",
+  "pageimage": "Logo_1._FC_Lokomotive_Leipzig.svg"
+ },
+ "vfb-stuttgart": {
+  "title": "VfB Stuttgart",
+  "pageimage": "VfB_Stuttgart_1893_Logo.svg"
+ },
+ "vfl-bochum": {
+  "title": "VfL Bochum",
+  "pageimage": "VfL_Bochum_logo.svg"
+ },
+ "vfl-wolfsburg": {
+  "title": "VfL Wolfsburg",
+  "pageimage": "VfL_Wolfsburg_logo_2026.svg"
+ },
+ "vicenza": {
+  "title": "LR Vicenza",
+  "pageimage": "LR_Vicenza_Virtus_(logo).svg"
+ },
+ "villarreal": {
+  "title": "Villarreal CF",
+  "pageimage": "Villarreal_CF_logo-en.svg"
+ },
+ "vitesse": {
+  "title": "SBV Vitesse",
+  "pageimage": "SBV_Vitesse_logo.svg"
+ },
+ "vitoria-de-guimaraes": {
+  "title": "Vitória S.C.",
+  "pageimage": "Vitória_Guimarães.svg"
+ },
+ "vitoria-de-setubal": {
+  "title": "Vitória F.C.",
+  "pageimage": "Vitória_F.C._logo.svg"
+ },
+ "vvv-venlo": {
+  "title": "VVV-Venlo",
+  "pageimage": "VVV_Venlo.svg"
+ },
+ "walsall": {
+  "title": "Walsall F.C.",
+  "pageimage": "Walsall_FC.svg"
+ },
+ "watford": {
+  "title": "Watford F.C.",
+  "pageimage": "Watford.svg"
+ },
+ "werder-bremen": {
+  "title": "SV Werder Bremen",
+  "pageimage": "SV-Werder-Bremen-Logo.svg"
+ },
+ "west-bromwich-albion": {
+  "title": "West Bromwich Albion F.C.",
+  "pageimage": "West_Bromwich_Albion.svg"
+ },
+ "west-ham-united": {
+  "title": "West Ham United F.C.",
+  "pageimage": "West_Ham_United_FC_logo.svg"
+ },
+ "wigan-athletic": {
+  "title": "Wigan Athletic F.C.",
+  "pageimage": "Wigan_Athletic.svg"
+ },
+ "willem-ii": {
+  "title": "Willem II Tilburg",
+  "pageimage": "Willem_II_logo.svg"
+ },
+ "wimbledon": {
+  "title": "Wimbledon F.C.",
+  "pageimage": "Wimbledon_FC_crest.svg"
+ },
+ "wolverhampton-wanderers": {
+  "title": "Wolverhampton Wanderers F.C.",
+  "pageimage": "Wolverhampton_Wanderers_FC_crest.svg"
+ },
+ "wrexham": {
+  "title": "Wrexham A.F.C.",
+  "pageimage": "Wrexham_A.F.C._Logo.svg"
+ },
+ "wycombe-wanderers": {
+  "title": "Wycombe Wanderers F.C.",
+  "pageimage": "Wycombe_Wanderers_FC_logo.svg"
+ },
+ "xerez-cd": {
+  "title": "Xerez CD",
+  "pageimage": "Xerez_CD_logo.svg"
+ },
+ "yeovil-town": {
+  "title": "Yeovil Town F.C.",
+  "pageimage": "Yeovil_Town_FC_crest.svg"
+ },
+ "york-city": {
+  "title": "York City F.C.",
+  "pageimage": "York_City_FC.svg"
+ }
+}

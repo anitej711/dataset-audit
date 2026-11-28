@@ -1,6 +1,9 @@
-import { useId, useState } from "react";
-import crests from "virtual:crests";
+import { useId, useState, type CSSProperties } from "react";
+import crests, { dark } from "virtual:crests";
 import { badgeSpec, type Pattern } from "../lib/badge";
+
+/** Crests that are nearly all near-black: drawn on a light plate so they don't vanish on the dark page. */
+const DARK = new Set(dark);
 
 interface Props {
   slug: string;
@@ -36,19 +39,20 @@ function PatternShape({ pattern, color }: { pattern: Pattern; color: string }) {
   }
 }
 
-/** Generated shield + monogram in the club's colours. A file in public/crests/{slug}.svg|png overrides it. */
+/** Generated shield + monogram in the club's colours. A file in public/crests/{slug}.svg|webp|png overrides it. */
 export function Badge({ slug, name, primary, secondary, monogram, size = 48, decorative = false, className }: Props) {
   const uid = useId().replace(/:/g, "");
   const [crestFailed, setCrestFailed] = useState(false);
   const crest = crests[slug];
   const label = decorative ? undefined : `${name} badge`;
-  const style = { width: size, height: size * 1.2 };
+  // --bs lets CSS size the light plate behind dark crests relative to the badge.
+  const style = { width: size, height: size * 1.2, "--bs": `${size}px` } as CSSProperties;
   const cls = ["badge", className].filter(Boolean).join(" ");
 
   if (crest && !crestFailed) {
     return (
       <img
-        className={cls + " badge--crest"}
+        className={cls + " badge--crest" + (DARK.has(slug) ? " badge--plate" : "")}
         style={style}
         src={`${import.meta.env.BASE_URL}crests/${crest}`}
         alt={label ?? ""}

@@ -3,7 +3,7 @@
 // touches elements inside the element it's given; HomePage runs them inside an anime scope and reverts it on unmount.
 import { animate } from "animejs/animation";
 import { createTimeline } from "animejs/timeline";
-import { random, stagger } from "animejs/utils";
+import { random, set, stagger } from "animejs/utils";
 import { createDrawable, createMotionPath } from "animejs/svg";
 import { onScroll } from "animejs/events";
 import { createDraggable } from "animejs/draggable";
@@ -51,14 +51,8 @@ export function heroIntro(hero: HTMLElement) {
     .add(all(hero, ".hero-reveal"), { opacity: [0, 1], y: [18, 0], duration: 700, delay: stagger(120) }, 950);
 
   // Letters hop when the pointer passes over them.
-  const hop = (e: Event) => {
-    const el = e.currentTarget as HTMLElement;
-    animate(el, {
-      y: [{ to: "-22%", duration: 160, ease: "out(3)" }, { to: "0%", duration: 700, ease: "outElastic(1, .45)" }],
-      rotate: [{ to: random(-14, 14), duration: 160 }, { to: 0, duration: 700, ease: "outElastic(1, .45)" }],
-    });
-  };
-  for (const l of letters) l.addEventListener("pointerenter", hop);
+  const onEnter = (e: Event) => hop(e.currentTarget as HTMLElement);
+  for (const l of letters) l.addEventListener("pointerenter", onEnter);
 
   // Scrolling away: the two title lines drift up and fade, out of step with each other.
   animate(all(hero, ".hero-line"), {
@@ -67,36 +61,128 @@ export function heroIntro(hero: HTMLElement) {
     ease: "linear",
     autoplay: onScroll({ target: hero, enter: "top top", leave: "bottom top", sync: 0.3 }),
   });
-  return () => letters.forEach((l) => l.removeEventListener("pointerenter", hop));
+  return () => letters.forEach((l) => l.removeEventListener("pointerenter", onEnter));
 }
 
-/** The ball drops onto the title, then it can be grabbed and flung around the hero. */
+/** One title letter jumps and wobbles back (pointer hover, or the ball rolling over it). */
+function hop(el: HTMLElement) {
+  animate(el, {
+    y: [{ to: "-22%", duration: 160, ease: "out(3)" }, { to: "0%", duration: 700, ease: "outElastic(1, .45)" }],
+    rotate: [{ to: random(-14, 14), duration: 160 }, { to: 0, duration: 700, ease: "outElastic(1, .45)" }],
+  });
+}
+
+/**
+ * Returns a check to run every frame the ball moves: letters the ball newly touches hop. It tests points along the
+ * path since the last frame too, so a fast throw (or a dropped frame) can't skip over a letter.
+ */
+function kicker(letters: HTMLElement[], ball: HTMLElement) {
+  const touching = new Set<HTMLElement>();
+  const last = new Map<HTMLElement, number>();
+  let prev: [number, number] | null = null;
+  return () => {
+    const b = ball.getBoundingClientRect();
+    const r = b.width * 0.44;
+    const cx = b.left + b.width / 2;
+    const cy = b.top + b.height / 2;
+    const [px, py] = prev ?? [cx, cy];
+    prev = [cx, cy];
+    const steps = Math.min(40, Math.ceil(Math.hypot(cx - px, cy - py) / (r * 0.5)));
+    const now = performance.now();
+    for (const l of letters) {
+      const q = l.getBoundingClientRect();
+      let hit = false;
+      for (let k = steps; k >= 0 && !hit; k--) {
+        const x = cx + ((px - cx) * k) / Math.max(1, steps);
+        const y = cy + ((py - cy) * k) / Math.max(1, steps);
+        const nx = Math.max(q.left, Math.min(x, q.right));
+        const ny = Math.max(q.top, Math.min(y, q.bottom));
+        hit = (nx - x) ** 2 + (ny - y) ** 2 < r * r;
+      }
+      if (hit && !touching.has(l) && now - (last.get(l) ?? 0) > 450) {
+        hop(l);
+        last.set(l, now);
+      }
+      if (hit) touching.add(l);
+      else touching.delete(l);
+    }
+  };
+}
+
+/**
+ * On arrival the ball rolls in from the left along the top of FOOTBALL (each letter hops as it passes), then bounces
+ * to its resting place. From then on it can be grabbed and thrown; letters it touches hop the same way.
+ */
 export function heroBall(hero: HTMLElement, ball: HTMLElement, hint: HTMLElement | null) {
   const inner = ball.querySelector<SVGElement>(".ball-svg")!;
-  animate(ball, { y: [-520, 0], duration: 1500, delay: 600, ease: "outBounce" });
-  animate(inner, { rotate: [-300, 0], duration: 1500, delay: 600, ease: "out(3)" });
-  if (hint) animate(hint, { opacity: [0, 1], duration: 500, delay: 2200 });
-  let grabbed = false;
-  createDraggable(ball, {
-    container: hero,
-    containerPadding: 8,
-    releaseStiffness: 40,
-    releaseDamping: 7,
-    velocityMultiplier: 1.4,
-    onGrab: () => {
-      if (!grabbed && hint) animate(hint, { opacity: 0, duration: 300 });
-      grabbed = true;
-    },
-    onUpdate: (d) => {
-      inner.style.transform = `rotate(${d.x * 1.4}deg)`;
-    },
-  });
+  const word = all(hero, ".hero-line:not(.hero-line--accent) .hl");
+  const kick = kicker(all(hero, ".hl"), ball);
+  const W = ball.offsetWidth;
+  // Park the ball off the left edge (the hero clips it) until the letters have landed.
+  set(ball, { x: -ball.offsetLeft - W * 2 });
+
+  let drag: ReturnType<typeof createDraggable> | null = null;
+  let tl: ReturnType<typeof createTimeline> | null = null;
+  let gone = false;
+  const enableDrag = () => {
+    if (gone) return;
+    let grabbed = false;
+    drag = createDraggable(ball, {
+      container: hero,
+      containerPadding: 8,
+      releaseStiffness: 40,
+      releaseDamping: 7,
+      velocityMultiplier: 1.4,
+      onGrab: () => {
+        if (!grabbed && hint) animate(hint, { opacity: 0, duration: 300 });
+        grabbed = true;
+      },
+      onUpdate: (d) => {
+        inner.style.transform = `rotate(${d.x * 1.4}deg)`;
+        kick();
+      },
+    });
+  };
+
+  const roll = () => {
+    const h = hero.getBoundingClientRect();
+    const first = word[0]?.getBoundingClientRect();
+    const lastL = word.at(-1)?.getBoundingClientRect();
+    if (!first || !lastL) return enableDrag();
+    const restX = ball.offsetLeft;
+    const restY = ball.offsetTop;
+    // Hero coordinates of the ball's top-left corner along the roll: resting on the letters, slightly sunk in.
+    const rollY = first.top - h.top - W * 0.72;
+    const startX = -W * 1.6;
+    const endX = lastL.right - h.left + W * 0.15;
+    const dist = endX - startX;
+    const dur = Math.max(900, Math.min(1700, dist / 0.85));
+    const turns = Math.round(dist / (Math.PI * W));
+    set(ball, { x: startX - restX, y: rollY - restY });
+    tl = createTimeline({ onComplete: enableDrag });
+    tl.add(ball, { x: endX - restX, duration: dur, ease: "inOut(1.3)", onUpdate: kick }, 0)
+      .add(inner, { rotate: [0, turns * 360], duration: dur, ease: "inOut(1.3)" }, 0)
+      // Then a little hop up and a bounce down into its resting place.
+      .add(ball, { x: 0, duration: 900, ease: "out(2)", onUpdate: kick }, dur)
+      .add(ball, { y: [{ to: Math.min(rollY, restY) - restY - W * 0.6, duration: 320, ease: "out(2)" }, { to: 0, duration: 680, ease: "outBounce" }] }, dur)
+      .add(inner, { rotate: (turns + 1) * 360, duration: 1000, ease: "out(2)" }, dur);
+    if (hint) tl.add(hint, { opacity: [0, 1], duration: 500 }, dur + 900);
+  };
+  // Start once the title's letters have (nearly) settled.
+  const t = window.setTimeout(roll, 1500);
+
   // The little ball under "Scroll" keeps bouncing.
   animate(all(hero, ".cue-ball"), {
     y: [{ to: -14, duration: 380, ease: "out(2)" }, { to: 0, duration: 520, ease: "outBounce" }],
     loop: true,
     loopDelay: 400,
   });
+  return () => {
+    gone = true;
+    window.clearTimeout(t);
+    tl?.cancel();
+    drag?.revert();
+  };
 }
 
 /* ---------------------------------------------------------------- scenes */
@@ -174,6 +260,15 @@ export function crowdScene(section: HTMLElement, counters: Counter[], cols: numb
     io.disconnect();
     wave.pause();
   };
+}
+
+/** The grass behind the hero and scenes fades out while the league picker scrolls up into view. */
+export function grassFade(grass: HTMLElement, leagues: HTMLElement) {
+  animate(grass, {
+    opacity: [1, 0],
+    ease: "linear",
+    autoplay: onScroll({ target: leagues, enter: "bottom top", leave: "55% top", sync: true }),
+  });
 }
 
 /* ---------------------------------------------------------------- leagues */

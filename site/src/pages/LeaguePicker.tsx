@@ -4,6 +4,17 @@ import { href } from "../router";
 import { plural } from "../lib/format";
 import { ErrorCard, Loading, Skeleton } from "../components/States";
 import { Page } from "../components/Layout";
+import { Flag } from "../components/Flag";
+import logos from "virtual:league-logos";
+
+/** "Scottish Premiership" → "SP": shown on the plate when a league has no logo file. */
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
 
 export function LeagueCard({ l }: { l: LeagueSummary }) {
   return (
@@ -14,15 +25,33 @@ export function LeagueCard({ l }: { l: LeagueSummary }) {
         onPointerEnter={() => prefetch(() => api.league(l.slug))}
         onFocus={() => prefetch(() => api.league(l.slug))}
       >
-        <span className="league-card__country">
-          {l.country} <span aria-hidden="true">· {l.code}</span>
+        <span className="league-card__top">
+          <span className="league-card__name">{l.name}</span>
+          <span className="league-card__country">
+            <Flag country={l.country} />
+            {l.country}
+          </span>
         </span>
-        <span className="league-card__name">{l.name}</span>
+        <span className="league-card__plate">
+          {logos[l.slug] ? (
+            <img
+              src={`${import.meta.env.BASE_URL}leagues/${logos[l.slug]}`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          ) : (
+            <span className="league-card__mono" aria-hidden="true">
+              {initials(l.name)}
+            </span>
+          )}
+        </span>
         <span className="league-card__meta">
           {plural(l.current_clubs, "club")} this season · {l.clubs} in total
-        </span>
-        <span className="league-card__go" aria-hidden="true">
-          →
+          <span className="league-card__go" aria-hidden="true">
+            →
+          </span>
         </span>
       </a>
     </li>

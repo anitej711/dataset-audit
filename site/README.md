@@ -57,8 +57,13 @@ checked for every pair of clubs in `test/pair.test.ts`).
 ## Home page
 
 `src/home/`: a giant animated "Football analytics" title (letters drop in with an elastic bounce and hop when the
-pointer passes; a ball drops onto the page and can be grabbed and thrown), then two scroll-linked scenes, then the
-league picker. Scenes are anime.js timelines tied to scroll (`onScroll` with `sync`) on pinned stages:
+pointer passes), then two scroll-linked scenes, then the league picker. Once the letters land, a ball rolls in from
+the left along the top of FOOTBALL, knocking each letter into a hop as it passes, and bounces to its resting place;
+from then on it can be grabbed and thrown, and any letter it touches hops the same way (`heroBall` in `scenes.ts`;
+the hit test sweeps the ball's path between frames, so a fast throw can't skip a letter). A faint mown-grass pitch
+(CSS stripes plus an SVG turbulence texture, no image file) sits behind the hero and both scenes and fades out as the
+league picker scrolls into view. Scenes are anime.js timelines tied to scroll (`onScroll` with `sync`) on pinned
+stages:
 
 1. **The pitch:** the markings draw themselves, the players arrive, and a passing move is played upfield along an SVG
    path into the net ("GOAL"), while captions count up the number of games, clubs and leagues.
@@ -67,7 +72,9 @@ league picker. Scenes are anime.js timelines tied to scroll (`onScroll` with `sy
 
 Every number is computed in the browser from the league files (`summary.ts`, tested in `test/home.test.tsx`): games
 in completed seasons, home and away points per game, the 2020/21 home edge, and whether 2020/21 really was the lowest
-season. The league cards ripple in from the centre and tilt toward the pointer. The page is its own chunk (about
+season. Each league card leads with the league's name, its country and flag in the top-right corner (simplified
+inline SVG flags, `src/components/Flag.tsx`) and a large logo on a light plate; the cards ripple in from the centre
+and tilt toward the pointer, the plate lifting off the card. The page is its own chunk (about
 20 KB gzip plus anime.js); the plain league picker shows while it loads. With reduced motion it is an ordinary page:
 the drawings appear finished and every caption is listed.
 
@@ -111,10 +118,20 @@ routing mean it works at any sub-path with no server rewrites.
 
 The league average is always grey (`--league`). `test/data.test.ts` checks every club in the data.
 
-## Badges and crests
+## Badges, crests and league logos
 
-Every club gets an original generated shield (kit colours + monogram from the JSON); no real crests are bundled.
+Club crests and league logos are downloaded from Wikipedia / Wikimedia Commons by `python tools/fetch_logos.py`
+(run from the repository root; `--dry-run` matches without downloading, `--reuse` reuses the last run's matches).
+For each club it finds the English Wikipedia article and accepts it only if the short description says it is a
+football club in the right country; a few matches are set by hand in `OVERRIDES` (reserve and women's teams,
+namesakes abroad). Only lead images that are PNG, SVG or GIF are used (crests; photos are JPEG). Each is trimmed of
+empty margins and saved as WebP: `public/crests/<club-slug>.webp` and `public/leagues/<league-slug>.webp`.
+`public/crests/SOURCES.json` records every file's article, file page and licence, and `reports/logos.md` lists every
+club, matched or not. The logos are trademarks of their owners, shown only to identify them; the footer says so and
+links to `SOURCES.json`.
 
-To use a real crest for a club, add `public/crests/<club-slug>.svg` (or `.png`). The build picks it up automatically
-(`virtual:crests` in `vite.config.ts`; SVG wins over PNG) and the generated shield is used for every club without one.
-Only add crest files you have the rights to publish.
+The build picks the files up automatically (`virtual:crests` and `virtual:league-logos` in `vite.config.ts`; SVG
+wins, then WebP, then PNG), so only existing files are requested. Every club without a crest keeps an original
+generated shield (kit colours + monogram from the JSON), and a league without a logo shows its initials, so the site
+still looks complete with no image files at all. Crests get a faint light edge so dark ones stay visible on the dark
+page; league logos sit on a light plate.

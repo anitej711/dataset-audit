@@ -1,28 +1,4 @@
 /* Header link + comparison page. Club A uses --ca, club B --cb (src/lib/color.ts pairAccents); league marks are grey. */
-.site-header__right {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-}
-.site-nav {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-}
-.site-nav:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-@media (max-width: 560px) {
-  .site-header__right {
-    width: 100%;
-  }
-}
 .btn--small {
   padding: 5px 12px;
   font-size: 0.82rem;

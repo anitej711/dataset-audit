@@ -10,7 +10,7 @@ import { LeagueCard } from "../pages/LeaguePicker";
 import { ErrorCard, Loading, Skeleton } from "../components/States";
 import { pointsWords } from "../story/plain";
 import { summarise, type HomeSummary } from "./summary";
-import { crowdScene, heroBall, heroIntro, leagueGrid, pitchScene, type Counter } from "./scenes";
+import { crowdScene, grassFade, heroBall, heroIntro, leagueGrid, pitchScene, type Counter } from "./scenes";
 import "../styles/home.css";
 
 const Letters = ({ text, cls }: { text: string; cls: string }) => (
@@ -154,6 +154,7 @@ export default function HomePage() {
   const s1 = useRef<HTMLElement>(null);
   const s2 = useRef<HTMLElement>(null);
   const lg = useRef<HTMLElement>(null);
+  const grass = useRef<HTMLDivElement>(null);
   const nums = useRef<Record<string, HTMLSpanElement | null>>({});
   const live = useRef({ summary, clubs, leagues });
   live.current = { summary, clubs, leagues };
@@ -181,11 +182,13 @@ export default function HomePage() {
       ];
       redraws.current = [...c1, ...c2];
       const offHero = heroIntro(hero.current!);
-      heroBall(hero.current!, ball.current!, hint.current);
+      const offBall = heroBall(hero.current!, ball.current!, hint.current);
       pitchScene(s1.current!, c1);
       const offCrowd = crowdScene(s2.current!, c2, cols, rows * 2);
+      grassFade(grass.current!, lg.current!);
       return () => {
         offHero();
+        offBall();
         offCrowd();
       };
     });
@@ -226,6 +229,8 @@ export default function HomePage() {
 
   return (
     <div className={`home ${motion ? "home--motion" : "home--static"}`} ref={root}>
+      {/* A faint mown-grass pitch behind the hero and both scenes; it fades out as the league picker arrives. */}
+      <div className="home-grass" ref={grass} aria-hidden="true" />
       {/* ------------------------------------------------ hero */}
       <section className="hero-x" ref={hero} aria-labelledby="home-title">
         <svg className="hero-pitch" viewBox="0 0 1100 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
