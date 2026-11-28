@@ -1,0 +1,5 @@
+team trailing at half-time,outcome,rate,ci_low,ci_high,n
+Home,avoided defeat,0.3018,0.285,0.3191,2780
+Home,won,0.1022,0.0914,0.114,2780
+Away,avoided defeat,0.1992,0.1874,0.2117,4151
+Away,won,0.0544,0.0479,0.0618,4151

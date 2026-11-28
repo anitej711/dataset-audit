@@ -1,0 +1,5 @@
+measure,before,after,rate_ratio,ci_low,ci_high,p
+Goals per match,2.7928,2.9877,1.0698,1.0241,1.1175,0.0025
+First-half goals,1.2428,1.3044,1.0496,0.9819,1.1219,0.1545
+Second-half goals,1.55,1.6833,1.086,1.0259,1.1497,0.0045
+Yellow cards per match,3.3099,3.9904,1.2056,1.1556,1.2577,0.0

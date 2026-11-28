@@ -1,0 +1,16 @@
+# Raw and processed match data stay out of Git: Football-Data.co.uk states no
+# redistribution licence. Re-create them with `python run_pipeline.py`.
+data/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# notebook run artefacts
+outputs/
+outputs.zip
+notebook/data/
+notebook/outputs/
+
+# generated dashboard data (rebuild with python build_site_data.py)
+build/

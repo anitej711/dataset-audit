@@ -1,0 +1,871 @@
+==========================================================================================
+  CROWDS, REFEREES AND RULES
+  An Exploratory Analysis of Home Advantage in the English Premier League
+  ---------------------------------------------------------------------------------------
+  explain.txt  -  a plain-English guide to the whole project
+  (for teammates, the professor, and anyone who has to present or defend it)
+==========================================================================================
+
+HOW TO USE THIS FILE
+  Part 1  The project in 60 seconds
+  Part 2  The big picture: what we built and why
+  Part 3  The data: where it comes from and what is in it
+  Part 4  Getting the data ready (and the problems we found)
+  Part 5  The notebook, section by section
+  Part 6  THE TEN ANALYSES (A1-A10) - what each one asks, does, finds, and can't claim
+  Part 7  The statistics, explained simply
+  Part 8  The code outside the notebook (pipeline, package, tests, dashboard data)
+  Part 9  How to run everything
+  Part 10 Key numbers cheat sheet
+  Part 11 Questions the professor is likely to ask, with answers
+  Part 12 Limitations (say these before anyone else does)
+  Part 13 Glossary of column codes and terms
+  Part 14 How the rubric is covered, and a suggested split for presenting
+
+All numbers below come from the verified notebook run of 29 October 2026. Completed
+seasons (1993/94-2025/26) never change between runs. The current season (2026/27) is
+still being played, so its numbers grow every week.
+
+
+==========================================================================================
+PART 1 - THE PROJECT IN 60 SECONDS
+==========================================================================================
+
+What we asked:
+  Why do football teams do better at home? Is it the crowd, the referee, the rules,
+  or something else?
+
+What we used:
+  12,704 completed English Premier League matches (1993/94 to 2025/26) from
+  Football-Data.co.uk, checked match by match against a second source (openfootball).
+  The two sources agreed on all 6,130 results they share.
+
+What we found (headline results):
+  1. Playing at home is worth about 0.50 extra points per match, and that bonus has
+     been slowly shrinking for 30 years.
+  2. When COVID forced matches behind closed doors (June 2020 - May 2021), home
+     advantage in points disappeared (+0.45 -> +0.01), and the usual pattern of
+     referees giving home teams fewer fouls reversed.
+  3. Away teams get about 0.25 more yellow cards per match even when both teams had
+     the same number of shots on target. Almost every referee shows this pattern, and
+     the gap was about two-thirds smaller without crowds.
+  4. After the 2023/24 rule changes (more stoppage time, a stricter line on dissent),
+     yellow cards rose 21% and goals rose 7%. The goal rise is not unusual by
+     historical standards, so we cannot prove the rule caused it.
+  5. A simple prediction model (52.9% accurate) falls short of the betting market
+     (55.0%). Trained on seasons with crowds, it over-predicted home wins in the
+     closed-doors season (46.6% predicted vs 37.9% actual).
+
+The honest bottom line:
+  This is observational data. Our results are associations, not proof of cause.
+  The COVID period is a "natural experiment" that makes the crowd explanation more
+  plausible, but other things changed at the same time.
+
+
+==========================================================================================
+PART 2 - THE BIG PICTURE: WHAT WE BUILT AND WHY
+==========================================================================================
+
+There are TWO deliverables:
+
+  (A) COLLEGE PROJECT  ->  notebook/crowds_referees_rules.ipynb  (Google Colab)
+      - This is what gets graded.
+      - It downloads its own data, cleans it, validates it, runs 10 analyses,
+        draws 13 figures, and exports 23 tables for the report.
+      - It is SELF-CONTAINED: one file, runs top to bottom in Colab, no setup.
+
+  (B) PORTFOLIO DASHBOARD  ->  not built yet (Milestone 4)
+      - A website that will show the same results interactively.
+      - It will read pre-computed JSON files made by the Python package.
+
+The work was done in milestones, each approved before the next:
+  Milestone 1  Data audit + validation pipeline      (done)
+  Milestone 2  College notebook                      (done)  <- the graded part
+  Milestone 3  Shared Python package + 87 tests      (done)
+  Milestone 4  Dashboard website                     (not started)
+  Milestone 5  Deployment, documentation, demo       (not started)
+
+Why the topic matters ("emerging aspect pertaining to society"):
+  - Crowds and referees: do officials make different decisions under social
+    pressure? This is a fairness question, and peer-reviewed studies have asked it
+    (see Part 11).
+  - Rules: the 2023/24 stoppage-time and dissent rules are a recent policy change.
+    Did they do anything measurable?
+  - COVID gave the world an accidental experiment: football with no fans.
+
+
+==========================================================================================
+PART 3 - THE DATA
+==========================================================================================
+
+SOURCE 1: Football-Data.co.uk  (PRIMARY)
+  - One CSV file per season. File name pattern: mmz4281/2526/E0.csv
+    ("2526" = season 2025/26, "E0" = Premier League)
+  - 34 seasons: 1993/94 to 2026/27 (the current season is updated about weekly)
+  - What it contains depends on the season:
+      Full-time score and result ..... from 1993/94
+      Half-time score ................ from 1995/96
+      Shots, shots on target, corners,
+      fouls, yellow/red cards, referee  from 2000/01
+      Bet365 odds .................... from 2002/03
+      Market closing odds ............ from 2019/20
+      Expected goals (xG) ............ 2026/27 only (source not documented -> NOT used)
+  - Licence: free to use, but NO redistribution licence is stated. That's why the raw
+    files are never uploaded to GitHub, and the notebook downloads them each time.
+
+SOURCE 2: openfootball  (CROSS-CHECK)
+  - JSON files on GitHub, public domain (CC0 licence).
+  - Seasons 2010/11 to 2026/27: dates, teams, full-time and half-time scores.
+  - One extra file with goal MINUTES, for 2025/26 only.
+  - Used for three things: (1) checking Football-Data's results are correct,
+    (2) the 2025/26 goal-timing chart, (3) upcoming fixtures for the future dashboard.
+
+WHAT THE DATA CANNOT DO (important for honesty)
+  - No player data, no possession, no passes, no tactics.
+  - No attendance figures (we can't see how many fans were at a match).
+  - No stoppage-time minutes, and goal minutes for one season only.
+  - Fouls and cards are what the REFEREE gave, not what players actually did.
+  - No live scores. Even the current season is "refreshed historical data".
+
+
+==========================================================================================
+PART 4 - GETTING THE DATA READY (AND THE PROBLEMS WE FOUND)
+==========================================================================================
+
+This is worth 10/40 rubric marks, and it's where we did the most careful work.
+Loading the files the obvious way (pandas.read_csv) would have silently given WRONG data.
+
+PROBLEMS FOUND IN THE RAW FILES, AND HOW WE FIXED THEM
+  1. MISSING MATCHES (the big one)
+     In 2003/04 and 2004/05, the last 45 rows of each file have more commas than the
+     header row. pandas.read_csv quietly SKIPS those rows: 335 matches instead of 380.
+     That is 90 matches lost without any error message.
+     FIX: read the file line by line with Python's csv module. Check the extra fields
+     are empty, then trim them. All 380 matches are kept.
+     (The notebook prints this comparison: "naive read_csv keeps 335 rows; robust
+     parser keeps 380".)
+
+  2. BLANK COLUMN NAMES
+     Files from 1993/94 to 2002/03 have unnamed columns at the end of the header.
+     FIX: check the values under them are empty, then ignore them.
+
+  3. DIFFERENT ENCODINGS
+     Some files start with a hidden "BOM" character (2021/22 onwards). One file
+     (2004/05) is in Latin-1 instead of UTF-8.
+     FIX: try UTF-8 first (BOM-aware), fall back to Latin-1.
+
+  4. TWO DATE FORMATS
+     Some seasons write 16/08/03, others 16/08/2003. They don't switch at one point
+     in time: 2002/03, 2015/16 and 2017/18 onwards use 4-digit years.
+     FIX: parse each date by its own pattern. Never guess.
+
+  5. HIDDEN SPACES IN NAMES
+     Some 2004/05 referee names start with a "non-breaking space", so "U Rennie"
+     doesn't match "U Rennie".
+     FIX: normalise all text.
+
+  6. THE SAME REFEREE UNDER MANY SPELLINGS
+     "M Dean", "Mike Dean", "M. L Dean", "Dean, M. L." are all one person.
+     FIX: convert every name to "first initial + surname". 165 spellings -> 91 referees.
+
+  7. A BUG IN THE CROSS-CHECK SOURCE
+     openfootball writes most scores as {"ht":[1,0],"ft":[2,1]} but writes 0-0 draws
+     as a bare [0,0]. Code expecting the first format silently loses every 0-0.
+     FIX: handle all formats. We verified all 32 bare-list scores really are 0-0
+     in Football-Data.
+
+  8. TEAM NAMES DIFFER BETWEEN SOURCES
+     "Man United" vs "Manchester United FC".
+     FIX: a mapping written out by hand (no fuzzy matching, so no team can be
+     matched to the wrong one silently). Any unmatched name is reported.
+
+GENUINE ERRORS IN THE SOURCE DATA (we report them, never hide them)
+  - 3 matches where "shots on target" is bigger than "total shots", which is
+    impossible:
+      Coventry v Tottenham (2000/01), Bradford v Charlton (2000/01),
+      Newcastle v West Ham (2021/22).
+    DECISION: keep them in the dataset and leave them out ONLY of analyses that use
+    shots. This is check "FD-16".
+  - 66 openfootball matches from July 2020 are dated July 2019, which is before the
+    season even started. That's openfootball's mistake, so we use Football-Data's dates.
+
+THE VALIDATION CHECKS (Section 4 of the notebook: 20 checks)
+  - No record discarded (records + blank lines = lines in the file)
+  - Every season has the right number of matches (462 in the two 22-team seasons,
+    380 otherwise)
+  - Every team plays every other team once at home and once away
+  - No duplicate matches; no team plays itself
+  - The result letter (H/D/A) agrees with the goals
+  - Half-time goals <= full-time goals; shots on target <= shots
+  - No missing values in required fields
+  - Every date falls inside its season (1 Aug - 31 Jul)
+  - Cross-source: full-time scores agree 6,130/6,130; half-time 5,717/5,717
+  Result: 17 PASS, 1 FAIL (handled: the 3 shot rows), 1 WARN (openfootball dates),
+  1 INFO (openfootball hasn't caught up on recent results).
+
+THE CROWD PERIODS (defined by date, because there's no attendance data)
+  closed  = 17 Jun 2020 - 17 May 2021   (452 matches, behind closed doors)
+  limited = 18-23 May 2021              (20 matches, up to 10,000 fans) -> excluded
+  crowds  = everything else
+  Note: from 2 Dec 2020 some grounds allowed up to 2,000 fans. We can't tell which
+  matches had fans, so A2 runs a "sensitivity check" with December 2020 removed.
+
+THE GOLDEN RULE
+  No row is ever deleted or invented. Problem rows are flagged and kept. The table
+  "tab02_analysis_windows" lists, for each analysis, which seasons it uses and which
+  rows it leaves out, and why.
+
+
+==========================================================================================
+PART 5 - THE NOTEBOOK, SECTION BY SECTION
+==========================================================================================
+
+Section 0  Title, abstract, the 4 research questions, data attribution.
+
+Section 1  SETUP
+           - Imports the libraries (all pre-installed on Colab).
+           - Sets a fixed random seed (42) so every run gives the same numbers.
+           - Defines colours (home = blue, away = orange throughout).
+           - Defines helper functions:
+               save_fig()     saves a 300-dpi PNG with a "Data: ..." source line
+               save_table()   saves a CSV for the report
+               boot_mean_ci() bootstrap confidence interval (Part 7)
+               wilson()       confidence interval for a percentage (Part 7)
+           - Contains a table justifying each tool (worth 5 rubric marks).
+
+Section 2  DATA ACQUISITION
+           - Downloads 34 Football-Data CSVs + 18 openfootball JSON files (about 6 MB).
+           - Records each file's URL, size, time and SHA-256 "fingerprint", so we can
+             prove exactly which bytes a run used.
+           - Reads the "Last updated" date from Football-Data's website.
+
+Section 3  DATA PREPARATION  (everything in Part 4 above)
+           3.1 robust CSV parser   3.2 openfootball + team names
+           3.3 referee names       3.4 derived fields (points, gaps, crowd periods)
+
+Section 4  DATA QUALITY AND VALIDATION
+           - The 20 checks, the list of the 3 bad shot rows, a heatmap of which
+             fields exist in which season, the analysis-window table, limitations.
+
+Section 5  ANALYSES A1-A9   (Part 6)
+Section 6  ANALYSIS A10 (prediction)   (Part 6)
+Section 7  CONCLUSIONS: a key-findings table generated from the results, plus
+           answers to each research question.
+Section 8  EXPORTS: 13 figures, 23 tables, a captions file, all zipped into outputs.zip.
+Section 9  REFERENCES.
+
+EVERY ANALYSIS CELL FOLLOWS THE SAME PATTERN
+  1. FILTER   keep only the seasons and rows where the needed columns exist
+  2. COMPUTE  group, average, count, or fit a model
+  3. UNCERTAINTY  add a 95% confidence interval or a statistical test
+  4. PLOT     draw the chart and save it
+  5. PRINT    show the key numbers
+  6. EXPLAIN  a text cell below: what it shows, and its caveats
+
+Two variables you'll see everywhere:
+  fd = every match, including the current season
+  M  = completed seasons only (1993/94-2025/26). Used for ALL comparisons.
+
+
+==========================================================================================
+PART 6 - THE TEN ANALYSES (A1 TO A10)
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+A1 - HOW BIG IS HOME ADVANTAGE, AND HAS IT CHANGED?            (Research question 1)
+------------------------------------------------------------------------------------------
+QUESTION   How much better do home teams do, and is that changing over time?
+DATA       All 12,704 completed matches, 1993/94-2025/26. Only goals and results.
+WHAT THE CODE DOES
+  1. Groups matches by season.
+  2. For each season, calculates the % of home wins, draws and away wins.
+  3. Calculates the "points gap" per match = home points - away points.
+     (Home win = +3, draw = 0, away win = -3.) Its average tells you how many extra
+     points the home side gets per match.
+  4. Bootstraps a 95% confidence interval for each season (Part 7).
+  5. Fits a straight trend line through every match (OLS regression) to measure how
+     fast the gap is changing, reported "per decade".
+CHART      fig02: top = home/draw/away % by season; bottom = points gap with its
+           confidence band, trend line, and the closed-doors season shaded grey.
+RESULT
+  - Home win 45.6%, draw 25.6%, away win 28.8%.
+  - Home teams average 1.62 points per match, away teams 1.12: a gap of 0.50.
+  - The gap shrinks by 0.072 points per decade (95% CI -0.119 to -0.025; the whole
+    interval is below zero, so the decline is real, not noise).
+  - 2020/21 (no crowds) is the ONLY season where away wins (40.3%) beat home wins
+    (37.9%).
+HOW TO SAY IT  "Home advantage is real and large, but it's been slowly fading."
+CAN'T CLAIM  WHY it's fading: tactics, travel, better pitches, VAR (from 2019/20)
+             and more are all possible, and the data can't separate them.
+
+------------------------------------------------------------------------------------------
+A2 - WHAT CHANGED WITHOUT CROWDS?                               (Research question 2)
+------------------------------------------------------------------------------------------
+QUESTION   When fans disappeared, did home advantage and refereeing change?
+DESIGN     A "natural experiment": COVID removed crowds for reasons unrelated to football.
+           Closed = 452 matches (17 Jun 2020 - 17 May 2021).
+           Crowds = 1,808 matches from the surrounding seasons 2017/18-2022/23.
+           Excluded: 20 limited-crowd matches (May 2021). 2023/24 onwards is left out
+           because the rule changes (A4) would muddy the comparison.
+MEASURES   8 gaps per match, all "home minus away": points, goals, shots, shots on
+           target, corners, fouls, yellow cards, red cards.
+WHAT THE CODE DOES
+  1. Builds the 8 gap columns (shot gaps skip the 3 bad FD-16 rows).
+  2. For each gap: average with crowds, average closed, and the difference.
+  3. Bootstrap 95% CI for the difference.
+  4. Welch t-test p-value (is the difference bigger than chance?).
+  5. Holm correction: because we ran 8 tests, we tighten the p-values so we don't
+     "find" something by luck (Part 7).
+  6. Sensitivity checks: repeat with (i) December 2020 removed (some fans),
+     (ii) only the 2020/21 season, (iii) only 2018/19 and 2021/22 as the baseline.
+CHART      fig03: eight small panels, crowds (grey) vs closed (green), each with its
+           confidence interval, plus the difference and adjusted p-value underneath.
+RESULT (difference, then Holm-adjusted p)
+  Points gap      +0.45 -> +0.01   (diff -0.43, p = 0.013)  SIGNIFICANT
+  Shots gap       +2.57 -> +1.23   (diff -1.35, p = 0.024)  SIGNIFICANT
+  Fouls gap       -0.28 -> +0.50   (diff +0.78, p = 0.010)  SIGNIFICANT
+                  (home teams usually get FEWER fouls called; without crowds, MORE)
+  Yellow cards    -0.16 -> 0.00    (diff +0.16, p = 0.17)   NOT significant after correction
+  Goals, shots on target, corners: moved the same way, but not significant.
+  Red cards: no change.
+  Sensitivity: points and fouls hold in all 4 versions. Yellow cards hold in only 2 of 4.
+HOW TO SAY IT  "Without crowds, home advantage vanished, and foul calls stopped
+               favouring the home side."
+CAN'T CLAIM  That crowds CAUSED it. At the same time, teams could use 5 substitutes,
+             the schedule was packed, and players had a 3-month break. Also, "fouls"
+             are the referee's calls, so we can't tell whether players or referees
+             changed. Our result agrees with published studies (Part 11).
+
+------------------------------------------------------------------------------------------
+A3 - DO REFEREES DISCIPLINE AWAY TEAMS MORE?                    (Research question 3)
+------------------------------------------------------------------------------------------
+QUESTION   Do away teams get more cards, and is it just because they defend more?
+DATA       2000/01-2025/26 (when referee, foul and card data exist).
+MEASURE    "Yellow gap" = away yellow cards - home yellow cards (positive = away booked more).
+WHAT THE CODE DOES, in three views
+  View 1 - TREND: the yellow gap and foul gap by season, plus "yellow cards per foul"
+           for each side (how often a foul is punished with a card).
+  View 2 - REGRESSION (does the gap survive after accounting for who dominated?):
+           Model 1 predicts the yellow gap from:
+             sot_gap    = home - away shots on target (who was on top)
+             closed     = 1 if played without crowds
+             rules_2023 = 1 if 2023/24 or later
+             trend      = a slow drift over time
+           Model 2 adds the foul gap.
+           The "intercept" is the gap left over when both teams had equal shots on
+           target, in a crowd match, around 2012.
+  View 3 - REFEREES (funnel plot): for each of the 49 referees with >= 50 crowd
+           matches, their average yellow gap (adjusted for the season's average).
+           The funnel lines show how far a referee can drift from zero by CHANCE alone,
+           given how many matches they've done.
+CHARTS     fig04 (trends, cards per foul), fig05 (referee funnel)
+RESULT
+  - Away teams get +0.34 more yellows per match (95% CI +0.31 to +0.38).
+  - Per foul: away 0.154 cards vs home 0.131, so an away foul is about 18% more
+    likely to earn a card.
+  - Model 1: at equal shots on target the gap is still +0.25 (CI +0.22 to +0.29).
+    Without crowds it was 0.17 smaller (CI -0.32 to -0.02), about two-thirds of the gap.
+  - Model 2 (with fouls): the closed-doors effect shrinks to -0.09 and is no longer
+    clear (CI -0.23 to +0.06). So most of the closed-doors change came through fouls.
+  - Referees: 94% of the 49 booked away teams more on average. 6 sit outside the 95%
+    chance lines (about 2.5 would be expected by luck), and none outside 99.8%.
+    It's a league-wide pattern, not a few referees.
+HOW TO SAY IT  "Away teams are punished more, even when the match is level, and the
+               gap shrank when fans weren't there."
+CAN'T CLAIM  "Referees are biased." Cards and fouls are both referee decisions,
+             referees aren't randomly assigned to matches, and shots on target is a
+             crude measure of dominance. The models explain little of the match-to-
+             match variation (R-squared 0.03 and 0.12), because cards are noisy.
+             We deliberately do NOT name individual referees.
+
+------------------------------------------------------------------------------------------
+A4 - DID THE 2023/24 RULE CHANGES LEAVE A MARK?                 (Research question 4)
+------------------------------------------------------------------------------------------
+BACKGROUND From 2023/24, referees added much more stoppage time and cracked down on
+           time-wasting and dissent.
+PROBLEM    The data has no stoppage-time minutes, and no goal minutes across seasons.
+PROXY      First-half vs second-half goals (known from half-time scores). If extra
+           stoppage time mostly created late goals, the second-half share should rise.
+DESIGN     Before = 2017/18, 2018/19, 2021/22, 2022/23 (COVID seasons left out)
+           After  = 2023/24, 2024/25, 2025/26
+WHAT THE CODE DOES
+  1. Poisson regression (the standard model for counts like goals) gives a "rate
+     ratio": 1.07 means 7% more.
+  2. Bootstraps the change in second-half share.
+  3. PLACEBO TEST: compares every 3-season window in history with the 4 seasons
+     before it, to see whether a +7% jump is unusual.
+  4. Supplement: for 2025/26 only, uses openfootball's goal minutes to count goals
+     in stoppage time (checked first: all 380 matches match Football-Data's scores).
+CHARTS     fig06 (goals per season, by half, placebo bars), fig07 (2025/26 goal minutes)
+RESULT
+  - Goals: 2.79 -> 2.99 per match, rate ratio 1.07 (CI 1.02-1.12).
+  - Second-half goals rose (1.09) more clearly than first-half goals (1.05, not clear).
+  - BUT the second-half SHARE barely moved: 55.5% -> 56.3% (CI -1.2 to +3.0 points).
+  - Placebo: the rise ranks 5th of 25 windows. The window starting 2009/10 rose more (+11%).
+  - Yellow cards: 3.31 -> 3.99, rate ratio 1.21 (CI 1.16-1.26). The clearest change.
+  - 2025/26: 14.1% of goals came in stoppage time (4.1% first half, 10.0% second half).
+HOW TO SAY IT  "Cards clearly rose. Goals rose too, but by an amount we've seen before,
+               and we can't isolate the stoppage-time rule as the cause."
+CAN'T CLAIM  That the rule caused the goal increase. The same seasons also had weak
+             promoted teams and tactical changes, and the 2025/26 minutes cover one
+             season with nothing to compare against.
+
+------------------------------------------------------------------------------------------
+A5 - DO GOALS FOLLOW A POISSON DISTRIBUTION?                    (supports RQ1)
+------------------------------------------------------------------------------------------
+QUESTION   Are goals "random rare events"? Most football models assume they are.
+WHAT THE CODE DOES
+  1. Counts how often teams score 0, 1, 2, ... 6+ goals, separately home and away.
+  2. Compares with what a Poisson distribution with the same average predicts.
+  3. Chi-square test of fit; "dispersion index" = variance / mean (exactly 1 for Poisson).
+  4. Correlation between home and away goals.
+CHART      fig08: bars = observed, dots = Poisson prediction.
+RESULT
+  - Home teams average 1.53 goals, away 1.17: home teams score 1.31x as many.
+  - The fit is close: no goal count is off by more than 2.2 percentage points.
+  - Slight over-dispersion (1.11 home, 1.13 away), partly from mixing eras.
+  - Home and away goals are almost unrelated (r = -0.06).
+  - The chi-square test "rejects" Poisson, but with 12,704 matches even tiny
+    differences come out significant. The size of the gap is what matters.
+HOW TO SAY IT  "Poisson is a good working model, and home teams score 31% more."
+
+------------------------------------------------------------------------------------------
+A6 - HOW OFTEN IS THE HALF-TIME RESULT OVERTURNED?              (supports RQ1)
+------------------------------------------------------------------------------------------
+DATA       1995/96-2025/26 (half-time scores exist).
+WHAT THE CODE DOES
+  1. A 3x3 table: half-time state (home ahead / level / away ahead) vs final result.
+  2. Comebacks: when trailing at half-time, how often does the team avoid defeat or win?
+     Compared for home vs away, with Wilson confidence intervals.
+CHART      fig09: heatmap + comeback comparison.
+RESULT
+  - A home lead at half-time ends in a home win 80.1% of the time; an away lead in an
+    away win 69.8%.
+  - Trailing at half-time: home teams avoid defeat 30.2% vs away teams 19.9%, and win
+    10.2% vs 5.4%.
+HOW TO SAY IT  "Home advantage keeps working during the match: home teams come back
+               about 1.5x as often."
+CAN'T CLAIM  It's causal: the trailing teams differ in strength.
+
+------------------------------------------------------------------------------------------
+A7 - DOES SHOT DOMINANCE EXPLAIN HOME ADVANTAGE?                (supports RQ1)
+------------------------------------------------------------------------------------------
+DATA       2000/01-2025/26, minus the 3 bad FD-16 rows (9,877 matches).
+WHAT THE CODE DOES
+  1. Home team's share of all shots and shots on target, by season.
+  2. Conversion: goals per shot on target, home vs away.
+  3. Result rates by shots-on-target difference, especially when it's equal (0).
+CHART      fig10
+RESULT
+  - Home teams take 55.8% of shots on average. The lowest seasons are 2020/21 (53.0%)
+    and 2024/25 (53.1%).
+  - Finishing is almost identical: 0.259 goals per shot on target at home vs 0.254 away.
+  - With equal shots on target (917 matches): home wins 35.6% vs away wins 33.0%,
+    and the confidence intervals overlap.
+HOW TO SAY IT  "Home teams don't finish better; they create more chances."
+CAN'T CLAIM  It's the full story: goals are themselves shots on target (so the link is
+             partly built in), and shot quality isn't in the data.
+
+------------------------------------------------------------------------------------------
+A8 - ARE CORNERS A SIGN OF DOMINANCE?                           (supporting)
+------------------------------------------------------------------------------------------
+WHAT THE CODE DOES  For every match where one team had more corners: how often did that
+                    team win, draw or lose? The same for shots on target. Plus a rank
+                    correlation with goal difference.
+CHART      fig11
+RESULT
+  - Team with more corners: won 41.6%, drew 24.9%, lost 33.5%.
+  - Team with more shots on target: won 58.0%, drew 24.1%, lost 17.8%.
+  - Correlation with goal difference: corners 0.08, shots on target 0.51.
+HOW TO SAY IT  "Corners are a poor sign of dominance."
+CAN'T CLAIM  Why. A likely reason is that losing teams push forward and win corners,
+             but the data has no game state, so we can't test that.
+
+------------------------------------------------------------------------------------------
+A9 - IS THE LEAGUE BECOMING MORE UNEQUAL? WHO BENEFITS FROM HOME?
+------------------------------------------------------------------------------------------
+WHAT THE CODE DOES
+  1. Rebuilds every season's league table from the results (3 points for a win,
+     1 for a draw). These are on-pitch points: points deductions aren't in the data.
+  2. Sanity checks against well-known facts: Arsenal unbeaten in 2003/04, Leicester
+     champions 2015/16, Man City 100 points in 2017/18. All three pass.
+  3. Competitive balance = spread (standard deviation) of points per game across
+     teams. Bigger = more unequal. Points per game is used because early seasons had
+     42 games instead of 38.
+  4. Each team-season's "home edge" (home points per game - away points per game)
+     against how strong the team was.
+CHART      fig12
+RESULT
+  - The league is getting more unequal: the spread rises by +0.042 per decade
+    (CI +0.025 to +0.060). It went from 0.37 (1993/94) to a peak of 0.55 (2018/19),
+    and was 0.42 in 2025/26.
+  - Home edge doesn't depend clearly on team strength (r = 0.07, p = 0.06). For the
+    619 team-seasons between 0.6 and 2.2 points per game, the edge stays between 0.44
+    and 0.57. Only the very weakest 12 team-seasons look different, and that's too
+    few to conclude anything.
+HOW TO SAY IT  "Home advantage works like a roughly constant bonus for most teams."
+
+------------------------------------------------------------------------------------------
+A10 - HOW PREDICTABLE ARE RESULTS BEFORE KICK-OFF?   (compact; secondary to the EDA)
+------------------------------------------------------------------------------------------
+PURPOSE    Not to build a betting tool. To ask: (a) how much does pre-match information
+           explain? and (b) does a model that has learned home advantage break when
+           crowds disappear?
+FEATURES (all known BEFORE the match)
+  - Elo rating difference. Elo is a team-strength score that goes up when you win and
+    down when you lose, by more when the result is a surprise. Settings: K = 20, home
+    bonus = 60, ratings pulled 20% back toward 1500 each summer. Promoted teams start
+    at the average of the previous season's three lowest ratings. The settings were
+    fixed in advance, NOT tuned on the test data.
+  - Form: each team's average over its previous 5 matches (points, goals for and
+    against, shots on target for and against), home team minus away team.
+MODEL      Multinomial logistic regression: outputs P(home win), P(draw), P(away win).
+EVALUATION Walk-forward: to predict season t, train only on 2001/02 up to season t-1.
+           Repeated for t = 2019/20 ... 2025/26 (2,660 test matches).
+LEAKAGE PROTECTION (leakage = accidentally using future information; each item below
+is checked by code)
+  - Form features use only EARLIER matches.
+  - Training seasons always end before the test season.
+  - Filling missing values and scaling are learned from training data only.
+  - Betting odds are NEVER inputs. They're only a benchmark.
+  - The current (unfinished) season is never evaluated.
+CHART      fig13: calibration (when the model says 60%, does it happen ~60% of the
+           time?) + predicted vs actual home-win rate by season.
+RESULT
+                            Log loss   RPS     Accuracy   (lower log loss/RPS = better)
+    Base rates (no model)    1.073    0.234    43.4%
+    Elo only                 0.989    0.205    52.9%
+    Elo + form               0.987    0.204    52.9%
+    Betting market           0.964    0.197    55.0%   <- benchmark, better every season
+  - Form adds almost nothing on top of Elo.
+  - In 2020/21 the model expected 46.6% home wins, but there were 37.9%: the biggest
+    miss of the 7 test seasons. A model that learned home advantage from crowd seasons
+    over-predicts home wins when crowds vanish. That links back to A1 and A2.
+HOW TO SAY IT  "A simple model gets 53% right, the market gets 55%, and the model's
+               worst season is the one without crowds."
+
+
+==========================================================================================
+PART 7 - THE STATISTICS, EXPLAINED SIMPLY
+==========================================================================================
+
+95% CONFIDENCE INTERVAL (CI)
+  A range that probably contains the true value. If the whole range is above (or
+  below) zero, the effect is unlikely to be just chance.
+
+BOOTSTRAP
+  A way to get a confidence interval without formulas. Take our matches, randomly
+  re-draw the same number WITH replacement (some matches picked twice, some not at
+  all), recompute the average, and repeat 2,000-4,000 times. The middle 95% of those
+  averages is the CI. The random seed (42) makes it reproducible.
+
+WELCH T-TEST
+  Tests whether two group averages differ by more than chance. "Welch" means it
+  doesn't assume the two groups have equal spread.
+
+P-VALUE
+  If there were really no difference, how surprising would our data be?
+  Small (< 0.05) = surprising = evidence of a real difference.
+  It is NOT "the probability that we're wrong".
+
+HOLM CORRECTION
+  Run 8 tests and one may look significant by luck alone. Holm adjusts the p-values
+  upwards to control for that. That's why the yellow-card result in A2 (raw p = 0.04)
+  becomes not significant (adjusted p = 0.17).
+
+WILSON INTERVAL
+  A confidence interval for a percentage (e.g. "home win rate = 35.6%"). It behaves
+  better than the simple textbook formula when samples are small.
+
+OLS REGRESSION WITH HC3 ERRORS
+  Fits a straight-line relationship between an outcome and several inputs at once,
+  so the effect of each input is measured while holding the others fixed. HC3 is a
+  "robust" way of computing the uncertainty that doesn't assume all matches are
+  equally noisy.
+
+POISSON REGRESSION / RATE RATIO
+  The standard model for counts (goals, cards). A rate ratio of 1.21 means "21% more".
+
+PLACEBO TEST
+  Apply the same before/after comparison at dates where NOTHING special happened.
+  If those "fake" changes are often as big as the real one, the real one isn't special.
+
+FUNNEL PLOT
+  Plots each referee's average against how many matches they've done. Referees with
+  few matches naturally swing more, so the "chance limits" are wider on the left and
+  narrow as matches increase. Points outside the lines are unusual; inside is normal.
+
+CHI-SQUARE GOODNESS OF FIT
+  Tests whether observed counts match a theory (here, Poisson). With huge samples it
+  rejects almost everything, so we also report the size of the gap.
+
+ELO RATING
+  A strength score. Expected result = a formula of the rating difference.
+  After the match: new rating = old rating + K x (actual result - expected result).
+
+LOG LOSS / RPS / BRIER
+  Scores for probability predictions; lower is better.
+    Log loss: harshly punishes being confidently wrong.
+    RPS: respects the order home > draw > away (predicting "draw" when it's a home
+         win is less wrong than predicting "away win").
+    Brier: average squared error of the probabilities.
+  Accuracy only checks the most likely outcome, so it ignores confidence.
+
+CALIBRATION
+  Do predicted probabilities match reality? Among matches given ~60% home-win chance,
+  the home team should win ~60% of the time.
+
+DATA LEAKAGE
+  Accidentally letting the model see information it wouldn't have before kick-off
+  (e.g. the match's own result inside its "form"). It makes models look far better
+  than they really are. We guard against it with code that stops the run if it happens.
+
+CORRELATION vs CAUSATION
+  Two things moving together doesn't mean one causes the other. We say "associated
+  with", never "caused by".
+
+
+==========================================================================================
+PART 8 - THE CODE OUTSIDE THE NOTEBOOK
+==========================================================================================
+
+You don't need these to run the college notebook. They exist for reproducibility,
+testing and the future dashboard.
+
+football-analytics/
+  notebook/
+    crowds_referees_rules.ipynb  THE COLLEGE DELIVERABLE (executed, with outputs)
+    src/part1..part4_*.py        readable source of the notebook (same code as .py files)
+    build_notebook.py            turns the .py sources into the .ipynb and can run it
+  run_pipeline.py                Milestone 1: downloads data, runs 30 checks, writes
+                                 reports/validation_report.md
+  footy/                         the Python package (Milestones 1 and 3)
+    config.py                    seasons, URLs, which columns are required when
+    download.py                  downloads + caches files; records fingerprints
+    football_data.py             the robust CSV parser (Part 4)
+    openfootball.py              the JSON parser (all score formats)
+    teams.py                     team-name mapping
+    checks.py                    the 30 validation checks
+    report.py                    writes the validation report
+    prepare.py                   builds the clean match table
+    stats.py                     bootstrap + Wilson helpers
+    analyses.py                  A1-A9 as plain functions (no charts)
+    model.py                     A10: Elo, form, walk-forward, upcoming predictions
+    site_data.py                 builds and validates the dashboard JSON
+  build_site_data.py             makes build/site_data/*.json for the dashboard
+  tests/                         87 automated tests
+    golden/                      tables exported by the verified notebook run
+  reports/validation_report.md   the full Milestone 1 data-quality report
+  DATA_SOURCES.md                sources, licences, known data problems
+
+WHY BOTH A NOTEBOOK AND A PACKAGE?
+  The notebook must run on its own in Colab (one file). The dashboard needs the same
+  logic as reusable code. Duplicate code can drift apart, so "parity tests" check that
+  the package reproduces the notebook's numbers exactly. We also proved the tests
+  work: deliberately changing one setting (the Elo home bonus 60 -> 61, or the crowd
+  period's end date) makes them fail.
+
+THE TESTS (87)
+  66 unit tests on small hand-made data where the right answer is known (e.g.
+     "Dean, M. L." must become "M Dean"; a 0-0 bare list must be read as 0-0;
+     a team's form must never include the match being predicted).
+  21 tests on the real data, including parity with the notebook. These skip
+     automatically if the data hasn't been downloaded.
+
+DASHBOARD DATA RULES (for Milestone 4)
+  - Aggregates only (team x season). No individual Football-Data match rows are
+    published, because there's no redistribution licence.
+  - No referee names.
+  - Every page says "refreshed historical data, not live scores".
+
+
+==========================================================================================
+PART 9 - HOW TO RUN EVERYTHING
+==========================================================================================
+
+THE COLLEGE NOTEBOOK (all you need for the project)
+  1. Go to https://colab.research.google.com
+  2. File -> Upload notebook -> choose crowds_referees_rules.ipynb
+  3. Runtime -> Run all
+  4. Wait 2-4 minutes. It downloads the data itself.
+  5. outputs.zip (13 figures + 23 tables + captions) downloads at the end.
+  Note: it was tested on a normal Python setup with Colab-like library versions,
+  but not inside Colab itself. If something breaks, it'll most likely be a library
+  version difference.
+
+THE FULL PROJECT (on a laptop)
+  pip install -r requirements.txt
+  python run_pipeline.py        # download + validation report
+  python -m pytest -q           # 87 tests
+  python build_site_data.py     # dashboard JSON
+
+
+==========================================================================================
+PART 10 - KEY NUMBERS CHEAT SHEET
+==========================================================================================
+
+DATA
+  Matches (completed seasons) ......... 12,704   (1993/94-2025/26)
+  Matches incl. current season ........ 12,784   (at the 29 Oct run)
+  Matches naive loading would lose .... 90       (2003/04 + 2004/05)
+  Cross-source agreement .............. 6,130 / 6,130 full-time, 5,717 / 5,717 half-time
+  Bad shot rows (kept, flagged) ....... 3
+  Referee spellings -> referees ....... 165 -> 91
+  Closed-doors matches ................ 452
+
+FINDINGS
+  Home win / draw / away win .......... 45.6% / 25.6% / 28.8%
+  Home advantage ...................... +0.50 points per match
+  Trend ............................... -0.072 per decade
+  2020/21 home win vs away win ........ 37.9% vs 40.3%
+  Closed-doors points gap ............. +0.45 -> +0.01  (p = 0.013)
+  Closed-doors foul gap ............... -0.28 -> +0.50  (p = 0.010)
+  Away yellow-card excess ............. +0.34 per match; +0.25 at equal shots on target
+  Referees booking away teams more .... 94% of 49
+  2023/24+ yellow cards ............... +21%
+  2023/24+ goals ...................... +7% (ranks 5th of 25 windows)
+  2025/26 stoppage-time goals ......... 14.1%
+  Home goals vs away goals ............ 1.53 vs 1.17 (1.31x)
+  Comeback (avoid defeat) home vs away  30.2% vs 19.9%
+  Home share of shots ................. 55.8%
+  Corner leader wins vs SOT leader wins 41.6% vs 58.0%
+  Model vs market accuracy ............ 52.9% vs 55.0%
+  2020/21 home wins predicted vs actual 46.6% vs 37.9%
+
+
+==========================================================================================
+PART 11 - QUESTIONS THE PROFESSOR IS LIKELY TO ASK
+==========================================================================================
+
+Q: Isn't football data analysis a common, already-done topic?
+A: Basic stats, yes. Our angle is societal and recent: social pressure on referees,
+   the COVID natural experiment, and evaluating a 2023/24 rule change. We also
+   reproduce a peer-reviewed result (McCarrick et al., 2021, which also used
+   Football-Data) with our own pipeline.
+
+Q: How do you know the data is correct?
+A: 20 validation checks in the notebook (30 in the full pipeline), plus an
+   independent second source: all 6,130 shared results agree exactly. We also found
+   and handled errors in both sources instead of hiding them.
+
+Q: Why not just use pandas.read_csv?
+A: Because it silently drops 90 matches from 2003/04 and 2004/05. The notebook shows
+   the comparison.
+
+Q: Did you delete or fill in missing data?
+A: Neither. Missing fields are structural (stats don't exist before 2000/01), so each
+   analysis only uses the seasons where its fields exist. The 3 impossible rows are
+   kept and excluded only from shot analyses.
+
+Q: Can you say crowds cause home advantage?
+A: No. COVID is a natural experiment, which makes it more plausible, but five
+   substitutes, a packed schedule and the long break changed at the same time. We
+   say "associated with".
+
+Q: Can you say referees are biased?
+A: No. Away teams are carded more even at equal shots on target, and the gap shrank
+   without crowds. But cards and fouls are both referee decisions, referees aren't
+   randomly assigned, and shots on target is a crude measure of dominance.
+
+Q: Why is the yellow-card result in A2 "not significant" when its CI excludes zero?
+A: We ran 8 tests. After Holm correction for multiple testing its p-value is 0.17,
+   so we call it suggestive only. That's the conservative choice.
+
+Q: Why a placebo test in A4?
+A: To check whether a +7% goal rise is unusual. Historically it isn't (5th of 25
+   windows), so we don't attribute it to the rule.
+
+Q: How did you prevent data leakage in the model?
+A: Features use only earlier matches (checked by code), training always ends before
+   the test season, preprocessing is fitted on training data only, odds are never
+   inputs, and we evaluate season by season, forward in time.
+
+Q: Why is your model worse than the bookmakers?
+A: Bookmakers use far more information (injuries, line-ups, money flows). Beating
+   them was never the goal. The model shows that pre-match strength explains about
+   half of results, and that a crowd-trained model fails in the no-crowd season.
+
+Q: Why these tools?
+A: pandas for tables, matplotlib for print-quality figures, SciPy for tests,
+   statsmodels for regression inference (confidence intervals and p-values), and
+   scikit-learn for a leakage-safe prediction pipeline. All free and pre-installed
+   on Colab.
+
+Q: Is any of the data live?
+A: No. The current season is refreshed weekly from Football-Data. It is labelled
+   "refreshed historical, not live" and kept out of every comparison.
+
+REFERENCES TO MENTION
+  - McCarrick, Bilalic, Neave & Wolfson (2021), "Home advantage during the COVID-19
+    pandemic: Analyses of European football leagues", Psychology of Sport and Exercise.
+  - Reade, Schreyer & Singleton, "Eliminating supportive crowds reduces referee bias",
+    Economic Inquiry, DOI 10.1111/ecin.13063.
+  - Premier League (2024), statistics on 2023/24 stoppage time and goals.
+
+
+==========================================================================================
+PART 12 - LIMITATIONS (say these before anyone else does)
+==========================================================================================
+  1. Observational data: associations, not causes.
+  2. Only one closed-doors season, so confidence intervals are wide.
+  3. No attendance data: "closed doors" is defined by date.
+  4. Fouls and cards measure referee decisions, not player behaviour.
+  5. Proxies: second-half goals for stoppage-time goals; shots on target for dominance.
+  6. Team-level data only: no players, possession, line-ups or injuries.
+  7. League tables ignore points deductions.
+  8. Goal minutes exist for one season only.
+  9. The prediction model has untuned settings and only 7 test seasons.
+
+
+==========================================================================================
+PART 13 - GLOSSARY OF COLUMN CODES AND TERMS
+==========================================================================================
+  FTHG / FTAG   full-time home / away goals
+  FTR           full-time result: H = home win, D = draw, A = away win
+  HTHG / HTAG   half-time home / away goals;  HTR = half-time result
+  HS / AS       home / away shots
+  HST / AST     home / away shots on target
+  HF / AF       home / away fouls committed (as given by the referee)
+  HC / AC       home / away corners
+  HY / AY       home / away yellow cards;  HR / AR = red cards
+  AvgCH/CD/CA   average closing betting odds for home / draw / away
+  pts_gap       home points - away points in a match (+3 / 0 / -3)
+  goal_gap      home goals - away goals
+  sot_gap       home shots on target - away shots on target
+  shots_valid   False for the 3 impossible rows (check FD-16)
+  crowd         crowds / closed / limited
+  complete      True for finished seasons (1993/94-2025/26)
+  FD-16         the validation check "shots on target <= shots"
+  PPG           points per game
+  Elo           team-strength rating (see Part 7)
+  Natural experiment  a real-world event that changes one thing (crowds) for reasons
+                unrelated to what we study
+
+
+==========================================================================================
+PART 14 - RUBRIC COVERAGE AND A SUGGESTED PRESENTING SPLIT
+==========================================================================================
+
+RUBRIC (out of 40) -> where it is covered
+  Topic selection (5) ........ societal + recent angle: Part 2; notebook Section 0
+  Data acquisition/prep (10) . Parts 3-4; notebook Sections 2-4 (parser, 20 checks,
+                               cross-source agreement, exclusions)
+  Tools (5) .................. tools table in notebook Section 1; Part 11
+  Findings + visuals (10) .... the 10 analyses, 13 figures, CIs and tests (Part 6)
+  Report (5) ................. figures are numbered and have a captions file; tables
+                               are exported as CSV (style guide still to be confirmed)
+  Oral (5) ................... follow Part 1, then one finding per speaker
+
+SUGGESTED SPLIT FOR A TEAM PRESENTATION (adapt to your team size)
+  Speaker 1  Topic, research questions, data sources, why it matters (Parts 1-3)
+  Speaker 2  Data preparation and validation: the 90 missing matches, 20 checks,
+             cross-source agreement (Part 4)
+  Speaker 3  A1 + A2 + A3: home advantage, the COVID experiment, referees
+  Speaker 4  A4-A10: rule changes, supporting analyses, prediction, limitations
+
+Everyone should know: Part 1, Part 10 (numbers), Part 12 (limitations), and the two
+"can't claim" points (no causation; no referee-bias claim).
+
+==========================================================================================
+END OF FILE
+==========================================================================================

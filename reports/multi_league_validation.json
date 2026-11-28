@@ -1,0 +1,6265 @@
+{
+ "E0": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "PASS",
+    "detail": "12,814 records. Empty extra fields trimmed in 3294 rows. Short rows only missing betting-odds columns: none. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "WARN",
+    "detail": "0 negative, 3 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": [
+     {
+      "season": "2000/01",
+      "date_raw": "14/10/00",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Tottenham",
+      "HS": "0.0",
+      "HST": "5.0",
+      "AS": "4.0",
+      "AST": "5.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "13/04/01",
+      "HomeTeam": "Bradford",
+      "AwayTeam": "Charlton",
+      "HS": "4.0",
+      "HST": "8.0",
+      "AS": "3.0",
+      "AST": "8.0"
+     },
+     {
+      "season": "2021/22",
+      "date_raw": "15/08/2021",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "West Ham",
+      "HS": "17.0",
+      "HST": "3.0",
+      "AS": "8.0",
+      "AST": "9.0"
+     }
+    ]
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1995/96\u20132026/27; shots: 2000/01\u20132026/27; corners: 2000/01\u20132026/27; fouls: 2000/01\u20132026/27; cards: 2000/01\u20132026/27; referee: 2000/01\u20132026/27; closing_odds: 2019/20\u20132026/27.",
+    "examples": []
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "PASS",
+    "detail": "17 seasons; full-time 6,130/6,130 agree; half-time 5,717/5,717; dates differ in 66; 0 openfootball play-off matches left out (not league games); 75 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: none. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": []
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 92; 2020/21: closed 360, limited 20",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 17,
+   "compared": 6130,
+   "ft_agree": 6130,
+   "playoff_excluded": 0,
+   "ht_compared": 5717,
+   "ht_agree": 5717,
+   "date_diff": 66,
+   "mismatch_kinds": {},
+   "mismatch_by_season": {}
+  },
+  "mismatches": [],
+  "n_matches": 12814
+ },
+ "E1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "18,420 records. Empty extra fields trimmed in 4056 rows. Short rows only missing betting-odds columns: {'2002/03': ['B365<2.5', 'B365>2.5']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "WARN",
+    "detail": "0 negative, 6 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": [
+     {
+      "season": "2000/01",
+      "date_raw": "17/09/00",
+      "HomeTeam": "West Brom",
+      "AwayTeam": "Birmingham",
+      "HS": "4.0",
+      "HST": "5.0",
+      "AS": "7.0",
+      "AST": "5.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "28/10/00",
+      "HomeTeam": "Wolves",
+      "AwayTeam": "Watford",
+      "HS": "8.0",
+      "HST": "8.0",
+      "AS": "6.0",
+      "AST": "7.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "02/12/00",
+      "HomeTeam": "Wolves",
+      "AwayTeam": "Barnsley",
+      "HS": "5.0",
+      "HST": "11.0",
+      "AS": "4.0",
+      "AST": "3.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "10/03/01",
+      "HomeTeam": "Birmingham",
+      "AwayTeam": "Crewe",
+      "HS": "12.0",
+      "HST": "11.0",
+      "AS": "2.0",
+      "AST": "10.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "28/04/01",
+      "HomeTeam": "West Brom",
+      "AwayTeam": "Huddersfield",
+      "HS": "7.0",
+      "HST": "4.0",
+      "AS": "3.0",
+      "AST": "4.0"
+     },
+     {
+      "season": "2024/25",
+      "date_raw": "10/11/2024",
+      "HomeTeam": "Burnley",
+      "AwayTeam": "Swansea",
+      "HS": "2.0",
+      "HST": "7.0",
+      "AS": "9.0",
+      "AST": "4.0"
+     }
+    ]
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1997/98\u20132026/27; shots: 2000/01\u20132026/27; corners: 2000/01\u20132026/27; fouls: 2000/01\u20132026/27; cards: 2000/01\u20132026/27; referee: 2000/01\u20132011/12, 2013/14\u20132026/27; closing_odds: 2019/20\u20132026/27. 6 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "2018/19",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2018/19",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2018/19",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2018/19",
+      "missing_rows": 1
+     },
+     {
+      "field": "cards",
+      "season": "2018/19",
+      "missing_rows": 1
+     },
+     {
+      "field": "referee",
+      "season": "2018/19",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "PASS",
+    "detail": "15 seasons; full-time 7,823/7,823 agree; half-time 7,218/7,225; dates differ in 77; 25 openfootball play-off matches left out (not league games); 93 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: none. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": []
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 108; 2020/21: closed 552",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 15,
+   "compared": 7823,
+   "ft_agree": 7823,
+   "playoff_excluded": 25,
+   "ht_compared": 7225,
+   "ht_agree": 7218,
+   "date_diff": 77,
+   "mismatch_kinds": {},
+   "mismatch_by_season": {}
+  },
+  "mismatches": [],
+  "n_matches": 18420
+ },
+ "E2": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "18,243 records. Empty extra fields trimmed in 4289 rows. Short rows only missing betting-odds columns: {'2003/04': ['B365AH', 'B365AHA', 'B365AHH', 'GB<2.5', 'GB>2.5', 'GBAH', 'GBAHA', 'GBAHH']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "INFO",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: ['2019/20'].",
+    "examples": [
+     {
+      "season": "2019/20",
+      "teams": 23,
+      "matches": 400,
+      "games_per_team": [
+       34,
+       35,
+       36
+      ],
+      "note": "2019/20 curtailed (final table on points per game); Bury expelled - 23 teams"
+     }
+    ]
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "WARN",
+    "detail": "0 negative, 3 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": [
+     {
+      "season": "2000/01",
+      "date_raw": "01/01/01",
+      "HomeTeam": "Notts County",
+      "AwayTeam": "Stoke",
+      "HS": "7.0",
+      "HST": "5.0",
+      "AS": "4.0",
+      "AST": "6.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "20/01/01",
+      "HomeTeam": "Walsall",
+      "AwayTeam": "Swansea",
+      "HS": "3.0",
+      "HST": "8.0",
+      "AS": "5.0",
+      "AST": "6.0"
+     },
+     {
+      "season": "2022/23",
+      "date_raw": "15/04/2023",
+      "HomeTeam": "Accrington",
+      "AwayTeam": "Fleetwood Town",
+      "HS": "15.0",
+      "HST": "3.0",
+      "AS": "2.0",
+      "AST": "6.0"
+     }
+    ]
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 2000/01\u20132026/27; shots: 2000/01\u20132026/27; corners: 2000/01\u20132026/27; fouls: 2000/01\u20132026/27; cards: 2000/01\u20132026/27; referee: 2000/01\u20132011/12, 2013/14\u20132026/27; closing_odds: 2019/20\u20132026/27. 4 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "shots",
+      "season": "2002/03",
+      "missing_rows": 2
+     },
+     {
+      "field": "corners",
+      "season": "2002/03",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2002/03",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "11 seasons; full-time 5,629/5,724 agree; half-time 5,142/5,229; dates differ in 97; 0 openfootball play-off matches left out (not league games); 105 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'openfootball_block': 95}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2025/26",
+      "date": "2025-11-06",
+      "HomeTeam": "Reading",
+      "AwayTeam": "Stevenage",
+      "FTHG": "1.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Northampton",
+      "AwayTeam": "Mansfield",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Wycombe",
+      "AwayTeam": "Leyton Orient",
+      "FTHG": "4.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Blackpool",
+      "AwayTeam": "Cardiff",
+      "FTHG": "3.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Bolton",
+      "AwayTeam": "Port Vale",
+      "FTHG": "4.0",
+      "FTAG": "0.0",
+      "ft_home": "3",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Bradford",
+      "AwayTeam": "Burton",
+      "FTHG": "1.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Exeter",
+      "AwayTeam": "Wigan",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Huddersfield",
+      "AwayTeam": "Plymouth",
+      "FTHG": "3.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Peterboro",
+      "AwayTeam": "AFC Wimbledon",
+      "FTHG": "5.0",
+      "FTAG": "0.0",
+      "ft_home": "3",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Rotherham",
+      "AwayTeam": "Lincoln",
+      "FTHG": "3.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Stockport",
+      "AwayTeam": "Luton",
+      "FTHG": "0.0",
+      "FTAG": "3.0",
+      "ft_home": "2",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Burton",
+      "AwayTeam": "Blackpool",
+      "FTHG": "1.0",
+      "FTAG": "0.0",
+      "ft_home": "1",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Leyton Orient",
+      "AwayTeam": "Exeter",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Lincoln",
+      "AwayTeam": "Doncaster",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Luton",
+      "AwayTeam": "Rotherham",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Port Vale",
+      "AwayTeam": "Wycombe",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-20",
+      "HomeTeam": "Peterboro",
+      "AwayTeam": "Stockport",
+      "FTHG": "3.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Port Vale",
+      "AwayTeam": "Plymouth",
+      "FTHG": "0.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "AFC Wimbledon",
+      "AwayTeam": "Wigan",
+      "FTHG": "1.0",
+      "FTAG": "2.0",
+      "ft_home": "0",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Barnsley",
+      "AwayTeam": "Luton",
+      "FTHG": "5.0",
+      "FTAG": "0.0",
+      "ft_home": "1",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Bolton",
+      "AwayTeam": "Bradford",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Leyton Orient",
+      "AwayTeam": "Blackpool",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Northampton",
+      "AwayTeam": "Cardiff",
+      "FTHG": "1.0",
+      "FTAG": "3.0",
+      "ft_home": "0",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Stevenage",
+      "AwayTeam": "Doncaster",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Wycombe",
+      "AwayTeam": "Lincoln",
+      "FTHG": "3.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-29",
+      "HomeTeam": "Blackpool",
+      "AwayTeam": "Reading",
+      "FTHG": "0.0",
+      "FTAG": "3.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-29",
+      "HomeTeam": "Stockport",
+      "AwayTeam": "Barnsley",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-29",
+      "HomeTeam": "Bradford",
+      "AwayTeam": "Exeter",
+      "FTHG": "1.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-29",
+      "HomeTeam": "Burton",
+      "AwayTeam": "Leyton Orient",
+      "FTHG": "0.0",
+      "FTAG": "4.0",
+      "ft_home": "2",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-29",
+      "HomeTeam": "Doncaster",
+      "AwayTeam": "Peterboro",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "3",
+      "kind": "openfootball_block"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2020/21: closed 552",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 11,
+   "compared": 5724,
+   "ft_agree": 5629,
+   "playoff_excluded": 0,
+   "ht_compared": 5229,
+   "ht_agree": 5142,
+   "date_diff": 97,
+   "mismatch_kinds": {
+    "openfootball_block": 95
+   },
+   "mismatch_by_season": {
+    "2025/26": 95
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2025/26",
+    "date": "2025-11-06",
+    "HomeTeam": "Reading",
+    "AwayTeam": "Stevenage",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Northampton",
+    "AwayTeam": "Mansfield",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Wycombe",
+    "AwayTeam": "Leyton Orient",
+    "FTHG": "4.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Blackpool",
+    "AwayTeam": "Cardiff",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Bolton",
+    "AwayTeam": "Port Vale",
+    "FTHG": "4.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Bradford",
+    "AwayTeam": "Burton",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Exeter",
+    "AwayTeam": "Wigan",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Huddersfield",
+    "AwayTeam": "Plymouth",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Peterboro",
+    "AwayTeam": "AFC Wimbledon",
+    "FTHG": "5.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Rotherham",
+    "AwayTeam": "Lincoln",
+    "FTHG": "3.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Stockport",
+    "AwayTeam": "Luton",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Burton",
+    "AwayTeam": "Blackpool",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Leyton Orient",
+    "AwayTeam": "Exeter",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Lincoln",
+    "AwayTeam": "Doncaster",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Luton",
+    "AwayTeam": "Rotherham",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Port Vale",
+    "AwayTeam": "Wycombe",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-20",
+    "HomeTeam": "Peterboro",
+    "AwayTeam": "Stockport",
+    "FTHG": "3.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Port Vale",
+    "AwayTeam": "Plymouth",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "AFC Wimbledon",
+    "AwayTeam": "Wigan",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Barnsley",
+    "AwayTeam": "Luton",
+    "FTHG": "5.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Bolton",
+    "AwayTeam": "Bradford",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Leyton Orient",
+    "AwayTeam": "Blackpool",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Northampton",
+    "AwayTeam": "Cardiff",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Stevenage",
+    "AwayTeam": "Doncaster",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Wycombe",
+    "AwayTeam": "Lincoln",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Blackpool",
+    "AwayTeam": "Reading",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Stockport",
+    "AwayTeam": "Barnsley",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Bradford",
+    "AwayTeam": "Exeter",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Burton",
+    "AwayTeam": "Leyton Orient",
+    "FTHG": "0.0",
+    "FTAG": "4.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Doncaster",
+    "AwayTeam": "Peterboro",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Huddersfield",
+    "AwayTeam": "AFC Wimbledon",
+    "FTHG": "3.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Plymouth",
+    "AwayTeam": "Northampton",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Rotherham",
+    "AwayTeam": "Wycombe",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Wigan",
+    "AwayTeam": "Stevenage",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-02",
+    "HomeTeam": "Wigan",
+    "AwayTeam": "Burton",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-06",
+    "HomeTeam": "Cardiff",
+    "AwayTeam": "Huddersfield",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-06",
+    "HomeTeam": "Plymouth",
+    "AwayTeam": "Bradford",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Leyton Orient",
+    "AwayTeam": "Luton",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Lincoln",
+    "AwayTeam": "Barnsley",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Mansfield",
+    "AwayTeam": "Bolton",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Northampton",
+    "AwayTeam": "Huddersfield",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Wycombe",
+    "AwayTeam": "Plymouth",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Reading",
+    "AwayTeam": "Peterboro",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "3",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Stevenage",
+    "AwayTeam": "Cardiff",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-10",
+    "HomeTeam": "Rotherham",
+    "AwayTeam": "Blackpool",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "AFC Wimbledon",
+    "AwayTeam": "Mansfield",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Huddersfield",
+    "AwayTeam": "Wigan",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Barnsley",
+    "AwayTeam": "Leyton Orient",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Blackpool",
+    "AwayTeam": "Lincoln",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Bolton",
+    "AwayTeam": "Exeter",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Bradford",
+    "AwayTeam": "Reading",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Burton",
+    "AwayTeam": "Wycombe",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Cardiff",
+    "AwayTeam": "Doncaster",
+    "FTHG": "4.0",
+    "FTAG": "3.0",
+    "ft_home": "4",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Luton",
+    "AwayTeam": "Port Vale",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Peterboro",
+    "AwayTeam": "Northampton",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Plymouth",
+    "AwayTeam": "Rotherham",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Stockport",
+    "AwayTeam": "Stevenage",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-18",
+    "HomeTeam": "Reading",
+    "AwayTeam": "Luton",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-19",
+    "HomeTeam": "Northampton",
+    "AwayTeam": "AFC Wimbledon",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Stevenage",
+    "AwayTeam": "Burton",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Wigan",
+    "AwayTeam": "Blackpool",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Doncaster",
+    "AwayTeam": "Plymouth",
+    "FTHG": "1.0",
+    "FTAG": "5.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Exeter",
+    "AwayTeam": "Barnsley",
+    "FTHG": "3.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Leyton Orient",
+    "AwayTeam": "Bradford",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Lincoln",
+    "AwayTeam": "Cardiff",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Mansfield",
+    "AwayTeam": "Stockport",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Port Vale",
+    "AwayTeam": "Peterboro",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Rotherham",
+    "AwayTeam": "Huddersfield",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Wycombe",
+    "AwayTeam": "Bolton",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "AFC Wimbledon",
+    "AwayTeam": "Stevenage",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Barnsley",
+    "AwayTeam": "Mansfield",
+    "FTHG": "2.0",
+    "FTAG": "3.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Blackpool",
+    "AwayTeam": "Doncaster",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Bolton",
+    "AwayTeam": "Rotherham",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Bradford",
+    "AwayTeam": "Wigan",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Burton",
+    "AwayTeam": "Northampton",
+    "FTHG": "5.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Cardiff",
+    "AwayTeam": "Exeter",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Huddersfield",
+    "AwayTeam": "Port Vale",
+    "FTHG": "5.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Luton",
+    "AwayTeam": "Wycombe",
+    "FTHG": "4.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Peterboro",
+    "AwayTeam": "Leyton Orient",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "4",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Plymouth",
+    "AwayTeam": "Reading",
+    "FTHG": "1.0",
+    "FTAG": "4.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Stockport",
+    "AwayTeam": "Lincoln",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "AFC Wimbledon",
+    "AwayTeam": "Exeter",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Barnsley",
+    "AwayTeam": "Lincoln",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Blackpool",
+    "AwayTeam": "Rotherham",
+    "FTHG": "4.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Bolton",
+    "AwayTeam": "Mansfield",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Cardiff",
+    "AwayTeam": "Stevenage",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Luton",
+    "AwayTeam": "Leyton Orient",
+    "FTHG": "3.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Peterboro",
+    "AwayTeam": "Reading",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Plymouth",
+    "AwayTeam": "Wycombe",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Stockport",
+    "AwayTeam": "Doncaster",
+    "FTHG": "4.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-02-10",
+    "HomeTeam": "Mansfield",
+    "AwayTeam": "Peterboro",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "4",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-02-10",
+    "HomeTeam": "Wigan",
+    "AwayTeam": "Reading",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-03-03",
+    "HomeTeam": "Exeter",
+    "AwayTeam": "Burton",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-03-11",
+    "HomeTeam": "Port Vale",
+    "AwayTeam": "Bradford",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-04-15",
+    "HomeTeam": "AFC Wimbledon",
+    "AwayTeam": "Stockport",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   }
+  ],
+  "n_matches": 18243
+ },
+ "E3": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "18,112 records. Empty extra fields trimmed in 4644 rows. Short rows only missing betting-odds columns: {'2003/04': ['B365AH', 'B365AHA', 'B365AHH', 'GB<2.5', 'GB>2.5', 'GBAH', 'GBAHA', 'GBAHH']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): {'2025/26': [416]}.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "INFO",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: ['2019/20'].",
+    "examples": [
+     {
+      "season": "2019/20",
+      "teams": 24,
+      "matches": 440,
+      "games_per_team": [
+       36,
+       37
+      ],
+      "note": "2019/20 curtailed (final table on points per game)"
+     }
+    ]
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "WARN",
+    "detail": "0 negative, 2 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": [
+     {
+      "season": "2000/01",
+      "date_raw": "02/12/00",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Halifax",
+      "HS": "0.0",
+      "HST": "6.0",
+      "AS": "2.0",
+      "AST": "5.0"
+     },
+     {
+      "season": "2000/01",
+      "date_raw": "10/02/01",
+      "HomeTeam": "Kidderminster",
+      "AwayTeam": "Barnet",
+      "HS": "5.0",
+      "HST": "6.0",
+      "AS": "5.0",
+      "AST": "2.0"
+     }
+    ]
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 2000/01\u20132026/27; shots: 2000/01\u20132026/27; corners: 2000/01\u20132026/27; fouls: 2000/01\u20132026/27; cards: 2000/01\u20132026/27; referee: 2000/01\u20132011/12, 2013/14\u20132026/27; closing_odds: 2019/20\u20132026/27. 11 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "shots",
+      "season": "2002/03",
+      "missing_rows": 4
+     },
+     {
+      "field": "corners",
+      "season": "2002/03",
+      "missing_rows": 2
+     },
+     {
+      "field": "fouls",
+      "season": "2002/03",
+      "missing_rows": 2
+     },
+     {
+      "field": "fouls",
+      "season": "2016/17",
+      "missing_rows": 2
+     },
+     {
+      "field": "cards",
+      "season": "2002/03",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "11 seasons; full-time 5,586/5,684 agree; half-time 5,131/5,214; dates differ in 7; 0 openfootball play-off matches left out (not league games); 80 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'openfootball_block': 98}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Colchester",
+      "AwayTeam": "Bromley",
+      "FTHG": "0.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Crewe",
+      "AwayTeam": "Shrewsbury",
+      "FTHG": "3.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Barnet",
+      "AwayTeam": "Milton Keynes Dons",
+      "FTHG": "2.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "3",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Barrow",
+      "AwayTeam": "Grimsby",
+      "FTHG": "2.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Bristol Rvs",
+      "AwayTeam": "Gillingham",
+      "FTHG": "0.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Chesterfield",
+      "AwayTeam": "Accrington",
+      "FTHG": "3.0",
+      "FTAG": "3.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Crawley Town",
+      "AwayTeam": "Fleetwood Town",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Harrogate",
+      "AwayTeam": "Oldham",
+      "FTHG": "0.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Newport County",
+      "AwayTeam": "Walsall",
+      "FTHG": "2.0",
+      "FTAG": "4.0",
+      "ft_home": "1",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Salford",
+      "AwayTeam": "Cambridge",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "3",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-08",
+      "HomeTeam": "Swindon",
+      "AwayTeam": "Tranmere",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-10",
+      "HomeTeam": "Cheltenham",
+      "AwayTeam": "Notts County",
+      "FTHG": "1.0",
+      "FTAG": "2.0",
+      "ft_home": "0",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Accrington",
+      "AwayTeam": "Bristol Rvs",
+      "FTHG": "3.0",
+      "FTAG": "1.0",
+      "ft_home": "0",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Bromley",
+      "AwayTeam": "Barrow",
+      "FTHG": "2.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Cambridge",
+      "AwayTeam": "Barnet",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Fleetwood Town",
+      "AwayTeam": "Swindon",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Grimsby",
+      "AwayTeam": "Chesterfield",
+      "FTHG": "0.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "3",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Milton Keynes Dons",
+      "AwayTeam": "Salford",
+      "FTHG": "2.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Notts County",
+      "AwayTeam": "Harrogate",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "3",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Oldham",
+      "AwayTeam": "Crewe",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Shrewsbury",
+      "AwayTeam": "Newport County",
+      "FTHG": "1.0",
+      "FTAG": "0.0",
+      "ft_home": "1",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Tranmere",
+      "AwayTeam": "Cheltenham",
+      "FTHG": "3.0",
+      "FTAG": "2.0",
+      "ft_home": "0",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Walsall",
+      "AwayTeam": "Colchester",
+      "FTHG": "0.0",
+      "FTAG": "2.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-15",
+      "HomeTeam": "Gillingham",
+      "AwayTeam": "Crawley Town",
+      "FTHG": "2.0",
+      "FTAG": "2.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Gillingham",
+      "AwayTeam": "Barnet",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "1",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Harrogate",
+      "AwayTeam": "Walsall",
+      "FTHG": "0.0",
+      "FTAG": "2.0",
+      "ft_home": "1",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Barrow",
+      "AwayTeam": "Cambridge",
+      "FTHG": "0.0",
+      "FTAG": "2.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Bromley",
+      "AwayTeam": "Salford",
+      "FTHG": "2.0",
+      "FTAG": "0.0",
+      "ft_home": "2",
+      "ft_away": "2",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Cheltenham",
+      "AwayTeam": "Bristol Rvs",
+      "FTHG": "1.0",
+      "FTAG": "0.0",
+      "ft_home": "0",
+      "ft_away": "3",
+      "kind": "openfootball_block"
+     },
+     {
+      "season": "2025/26",
+      "date": "2025-11-22",
+      "HomeTeam": "Crewe",
+      "AwayTeam": "Chesterfield",
+      "FTHG": "3.0",
+      "FTAG": "3.0",
+      "ft_home": "2",
+      "ft_away": "0",
+      "kind": "openfootball_block"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2020/21: closed 552",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 11,
+   "compared": 5684,
+   "ft_agree": 5586,
+   "playoff_excluded": 0,
+   "ht_compared": 5214,
+   "ht_agree": 5131,
+   "date_diff": 7,
+   "mismatch_kinds": {
+    "openfootball_block": 98
+   },
+   "mismatch_by_season": {
+    "2025/26": 98
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Colchester",
+    "AwayTeam": "Bromley",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Crewe",
+    "AwayTeam": "Shrewsbury",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Barnet",
+    "AwayTeam": "Milton Keynes Dons",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Barrow",
+    "AwayTeam": "Grimsby",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Bristol Rvs",
+    "AwayTeam": "Gillingham",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Chesterfield",
+    "AwayTeam": "Accrington",
+    "FTHG": "3.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Crawley Town",
+    "AwayTeam": "Fleetwood Town",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Harrogate",
+    "AwayTeam": "Oldham",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Newport County",
+    "AwayTeam": "Walsall",
+    "FTHG": "2.0",
+    "FTAG": "4.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Salford",
+    "AwayTeam": "Cambridge",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-08",
+    "HomeTeam": "Swindon",
+    "AwayTeam": "Tranmere",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-10",
+    "HomeTeam": "Cheltenham",
+    "AwayTeam": "Notts County",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Accrington",
+    "AwayTeam": "Bristol Rvs",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Bromley",
+    "AwayTeam": "Barrow",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Cambridge",
+    "AwayTeam": "Barnet",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Fleetwood Town",
+    "AwayTeam": "Swindon",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Grimsby",
+    "AwayTeam": "Chesterfield",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Milton Keynes Dons",
+    "AwayTeam": "Salford",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Notts County",
+    "AwayTeam": "Harrogate",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Oldham",
+    "AwayTeam": "Crewe",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Shrewsbury",
+    "AwayTeam": "Newport County",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Tranmere",
+    "AwayTeam": "Cheltenham",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Walsall",
+    "AwayTeam": "Colchester",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-15",
+    "HomeTeam": "Gillingham",
+    "AwayTeam": "Crawley Town",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Gillingham",
+    "AwayTeam": "Barnet",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Harrogate",
+    "AwayTeam": "Walsall",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Barrow",
+    "AwayTeam": "Cambridge",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Bromley",
+    "AwayTeam": "Salford",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Cheltenham",
+    "AwayTeam": "Bristol Rvs",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Crewe",
+    "AwayTeam": "Chesterfield",
+    "FTHG": "3.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Fleetwood Town",
+    "AwayTeam": "Shrewsbury",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Notts County",
+    "AwayTeam": "Colchester",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "4",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Oldham",
+    "AwayTeam": "Newport County",
+    "FTHG": "3.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Swindon",
+    "AwayTeam": "Grimsby",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-22",
+    "HomeTeam": "Tranmere",
+    "AwayTeam": "Milton Keynes Dons",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-27",
+    "HomeTeam": "Grimsby",
+    "AwayTeam": "Tranmere",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Milton Keynes Dons",
+    "AwayTeam": "Fleetwood Town",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Barnet",
+    "AwayTeam": "Harrogate",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Bristol Rvs",
+    "AwayTeam": "Notts County",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Cambridge",
+    "AwayTeam": "Crewe",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Chesterfield",
+    "AwayTeam": "Swindon",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Colchester",
+    "AwayTeam": "Cheltenham",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Newport County",
+    "AwayTeam": "Barrow",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Salford",
+    "AwayTeam": "Crawley Town",
+    "FTHG": "4.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Shrewsbury",
+    "AwayTeam": "Gillingham",
+    "FTHG": "3.0",
+    "FTAG": "3.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-11-29",
+    "HomeTeam": "Walsall",
+    "AwayTeam": "Bromley",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-06",
+    "HomeTeam": "Colchester",
+    "AwayTeam": "Gillingham",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Barnet",
+    "AwayTeam": "Bristol Rvs",
+    "FTHG": "4.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Barrow",
+    "AwayTeam": "Tranmere",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Bromley",
+    "AwayTeam": "Crawley Town",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Fleetwood Town",
+    "AwayTeam": "Salford",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Harrogate",
+    "AwayTeam": "Accrington",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Notts County",
+    "AwayTeam": "Milton Keynes Dons",
+    "FTHG": "3.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Shrewsbury",
+    "AwayTeam": "Grimsby",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-09",
+    "HomeTeam": "Swindon",
+    "AwayTeam": "Cheltenham",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-10",
+    "HomeTeam": "Crewe",
+    "AwayTeam": "Newport County",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Bristol Rvs",
+    "AwayTeam": "Swindon",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Salford",
+    "AwayTeam": "Colchester",
+    "FTHG": "4.0",
+    "FTAG": "3.0",
+    "ft_home": "4",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Accrington",
+    "AwayTeam": "Bromley",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Cheltenham",
+    "AwayTeam": "Harrogate",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Crawley Town",
+    "AwayTeam": "Oldham",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Gillingham",
+    "AwayTeam": "Barrow",
+    "FTHG": "2.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Grimsby",
+    "AwayTeam": "Notts County",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "0",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Milton Keynes Dons",
+    "AwayTeam": "Cambridge",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Newport County",
+    "AwayTeam": "Fleetwood Town",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Tranmere",
+    "AwayTeam": "Crewe",
+    "FTHG": "1.0",
+    "FTAG": "4.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-13",
+    "HomeTeam": "Walsall",
+    "AwayTeam": "Shrewsbury",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-19",
+    "HomeTeam": "Barrow",
+    "AwayTeam": "Cheltenham",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-19",
+    "HomeTeam": "Crewe",
+    "AwayTeam": "Bristol Rvs",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Bromley",
+    "AwayTeam": "Grimsby",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Notts County",
+    "AwayTeam": "Walsall",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Colchester",
+    "AwayTeam": "Newport County",
+    "FTHG": "4.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Fleetwood Town",
+    "AwayTeam": "Gillingham",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Harrogate",
+    "AwayTeam": "Milton Keynes Dons",
+    "FTHG": "0.0",
+    "FTAG": "4.0",
+    "ft_home": "1",
+    "ft_away": "4",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Oldham",
+    "AwayTeam": "Tranmere",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-20",
+    "HomeTeam": "Shrewsbury",
+    "AwayTeam": "Chesterfield",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Accrington",
+    "AwayTeam": "Barrow",
+    "FTHG": "2.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Bristol Rvs",
+    "AwayTeam": "Bromley",
+    "FTHG": "2.0",
+    "FTAG": "3.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Cheltenham",
+    "AwayTeam": "Shrewsbury",
+    "FTHG": "3.0",
+    "FTAG": "1.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Chesterfield",
+    "AwayTeam": "Notts County",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "3",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Crawley Town",
+    "AwayTeam": "Colchester",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Gillingham",
+    "AwayTeam": "Cambridge",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Grimsby",
+    "AwayTeam": "Oldham",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Milton Keynes Dons",
+    "AwayTeam": "Swindon",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Newport County",
+    "AwayTeam": "Barnet",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Salford",
+    "AwayTeam": "Harrogate",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "4",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Tranmere",
+    "AwayTeam": "Fleetwood Town",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-26",
+    "HomeTeam": "Walsall",
+    "AwayTeam": "Crewe",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Newport County",
+    "AwayTeam": "Crewe",
+    "FTHG": "2.0",
+    "FTAG": "0.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Bristol Rvs",
+    "AwayTeam": "Barnet",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Cheltenham",
+    "AwayTeam": "Swindon",
+    "FTHG": "0.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Chesterfield",
+    "AwayTeam": "Cambridge",
+    "FTHG": "0.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Crawley Town",
+    "AwayTeam": "Bromley",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "0",
+    "ft_away": "2",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Gillingham",
+    "AwayTeam": "Colchester",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Grimsby",
+    "AwayTeam": "Shrewsbury",
+    "FTHG": "1.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Salford",
+    "AwayTeam": "Fleetwood Town",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Tranmere",
+    "AwayTeam": "Barrow",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "openfootball_block"
+   },
+   {
+    "season": "2025/26",
+    "date": "2025-12-29",
+    "HomeTeam": "Walsall",
+    "AwayTeam": "Oldham",
+    "FTHG": "1.0",
+    "FTAG": "2.0",
+    "ft_home": "1",
+    "ft_away": "0",
+    "kind": "openfootball_block"
+   }
+  ],
+  "n_matches": 18112
+ },
+ "SC0": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "33 seasons parsed (1994/95\u20132026/27); not published by the source before 1994/95.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "PASS",
+    "detail": "7,042 records. Empty extra fields trimmed in 1579 rows. Short rows only missing betting-odds columns: none. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "INFO",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: ['2019/20'].",
+    "examples": [
+     {
+      "season": "2019/20",
+      "teams": 12,
+      "matches": 179,
+      "games_per_team": [
+       29,
+       30
+      ],
+      "note": "2019/20 ended early (March 2020)"
+     }
+    ]
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1995/96\u20132026/27; shots: 2000/01\u20132026/27; corners: 2000/01\u20132026/27; fouls: 2000/01\u20132026/27; cards: 2000/01\u20132026/27; referee: 2000/01\u20132011/12, 2013/14\u20132026/27; closing_odds: 2019/20\u20132026/27. 7 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "1996/97",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2000/01",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2002/03",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2000/01",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2002/03",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2000/01",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2002/03",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "PASS",
+    "detail": "5 seasons; full-time 866/866 agree; half-time 803/803; dates differ in 0; 0 openfootball play-off matches left out (not league games); 15 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: none. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": []
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2020/21: closed 228",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 5,
+   "compared": 866,
+   "ft_agree": 866,
+   "playoff_excluded": 0,
+   "ht_compared": 803,
+   "ht_agree": 803,
+   "date_diff": 0,
+   "mismatch_kinds": {},
+   "mismatch_by_season": {}
+  },
+  "mismatches": [],
+  "n_matches": 7042
+ },
+ "D1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "10,188 records. Empty extra fields trimmed in 3382 rows. Short rows only missing betting-odds columns: {'2002/03': ['B365<2.5', 'B365>2.5']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1995/96\u20132026/27; shots: 2000/01\u20132001/02, 2006/07\u20132026/27; corners: 2000/01\u20132001/02, 2003/04\u20132026/27; fouls: 2000/01\u20132001/02, 2003/04\u20132026/27; cards: 2000/01\u20132001/02, 2003/04\u20132026/27; referee: 2000/01\u20132001/02; closing_odds: 2019/20\u20132026/27. 6 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "2024/25",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2024/25",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2024/25",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2024/25",
+      "missing_rows": 1
+     },
+     {
+      "field": "cards",
+      "season": "2024/25",
+      "missing_rows": 1
+     },
+     {
+      "field": "referee",
+      "season": "2000/01",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "PASS",
+    "detail": "17 seasons; full-time 4,932/4,932 agree; half-time 4,642/4,642; dates differ in 0; 0 openfootball play-off matches left out (not league games); 40 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: none. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": []
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "INFO",
+    "detail": "Rows renamed: {\"M'Gladbach -> M'gladbach\": 34, 'Dusseldorf -> Fortuna Dusseldorf': 68}",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 82; 2020/21: closed 253, limited 53; 2021/22: limited 306",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2000,
+    2001,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2000,
+    2001,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2000,
+    2001,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2000,
+    2001,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2000,
+    2001
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 17,
+   "compared": 4932,
+   "ft_agree": 4932,
+   "playoff_excluded": 0,
+   "ht_compared": 4642,
+   "ht_agree": 4642,
+   "date_diff": 0,
+   "mismatch_kinds": {},
+   "mismatch_by_season": {}
+  },
+  "mismatches": [],
+  "n_matches": 10188
+ },
+ "SP1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "12,833 records. Empty extra fields trimmed in 3584 rows. Short rows only missing betting-odds columns: {'2001/02': ['WHA', 'WHD', 'WHH'], '2002/03': ['B365<2.5', 'B365>2.5']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1995/96\u20132026/27; shots: 2005/06\u20132026/27; corners: 2005/06\u20132026/27; fouls: 2005/06\u20132026/27; cards: 2005/06\u20132026/27; referee: not available; closing_odds: 2019/20\u20132026/27. 2 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "1995/96",
+      "missing_rows": 1
+     },
+     {
+      "field": "half_time",
+      "season": "1998/99",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "PASS",
+    "detail": "15 seasons; full-time 5,379/5,379 agree; half-time 4,980/4,981; dates differ in 0; 0 openfootball play-off matches left out (not league games); 44 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: none. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": []
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "INFO",
+    "detail": "Rows renamed: {'Villareal -> Villarreal': 38}",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 110; 2020/21: closed 360, limited 20; 2021/22: limited 380",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 15,
+   "compared": 5379,
+   "ft_agree": 5379,
+   "playoff_excluded": 0,
+   "ht_compared": 4981,
+   "ht_agree": 4980,
+   "date_diff": 0,
+   "mismatch_kinds": {},
+   "mismatch_by_season": {}
+  },
+  "mismatches": [],
+  "n_matches": 12833
+ },
+ "I1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "11,846 records. Empty extra fields trimmed in 3208 rows. Short rows only missing betting-odds columns: {'2002/03': ['B365<2.5', 'B365>2.5']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "WARN",
+    "detail": "0 negative, 1 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": [
+     {
+      "season": "2026/27",
+      "date_raw": "29/10/2026",
+      "HomeTeam": "Fiorentina",
+      "AwayTeam": "Atalanta",
+      "HS": "14.0",
+      "HST": "4.0",
+      "AS": "2.0",
+      "AST": "5.0"
+     }
+    ]
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1995/96\u20132026/27; shots: 2006/07\u20132026/27; corners: 2006/07\u20132026/27; fouls: 2006/07\u20132026/27; cards: 2005/06\u20132026/27; referee: 2005/06\u20132006/07; closing_odds: 2019/20\u20132026/27. 7 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "2012/13",
+      "missing_rows": 1
+     },
+     {
+      "field": "half_time",
+      "season": "2016/17",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2012/13",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2012/13",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2012/13",
+      "missing_rows": 1
+     },
+     {
+      "field": "cards",
+      "season": "2012/13",
+      "missing_rows": 1
+     },
+     {
+      "field": "cards",
+      "season": "2014/15",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "14 seasons; full-time 4,979/4,980 agree; half-time 4,634/4,637; dates differ in 0; 0 openfootball play-off matches left out (not league games); 47 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'awarded_result': 1}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2020/21",
+      "date": "2020-09-19",
+      "HomeTeam": "Verona",
+      "AwayTeam": "Roma",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "3",
+      "ft_away": "0",
+      "kind": "awarded_result"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 124; 2020/21: closed 333, limited 47; 2021/22: limited 380",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [
+    2005,
+    2006
+   ],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 14,
+   "compared": 4980,
+   "ft_agree": 4979,
+   "playoff_excluded": 0,
+   "ht_compared": 4637,
+   "ht_agree": 4634,
+   "date_diff": 0,
+   "mismatch_kinds": {
+    "awarded_result": 1
+   },
+   "mismatch_by_season": {
+    "2020/21": 1
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2020/21",
+    "date": "2020-09-19",
+    "HomeTeam": "Verona",
+    "AwayTeam": "Roma",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "3",
+    "ft_away": "0",
+    "kind": "awarded_result"
+   }
+  ],
+  "n_matches": 11846
+ },
+ "F1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "PASS",
+    "detail": "11,946 records. Empty extra fields trimmed in 3387 rows. Short rows only missing betting-odds columns: none. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "INFO",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: ['2019/20'].",
+    "examples": [
+     {
+      "season": "2019/20",
+      "teams": 20,
+      "matches": 279,
+      "games_per_team": [
+       27,
+       28
+      ],
+      "note": "2019/20 cancelled in March 2020"
+     }
+    ]
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1998/99\u20132026/27; shots: 2005/06\u20132026/27; corners: 2006/07\u20132026/27; fouls: 2007/08\u20132026/27; cards: 2005/06\u20132026/27; referee: not available; closing_odds: 2019/20\u20132026/27. 8 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "2016/17",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2005/06",
+      "missing_rows": 1
+     },
+     {
+      "field": "shots",
+      "season": "2016/17",
+      "missing_rows": 1
+     },
+     {
+      "field": "corners",
+      "season": "2016/17",
+      "missing_rows": 1
+     },
+     {
+      "field": "fouls",
+      "season": "2011/12",
+      "missing_rows": 2
+     },
+     {
+      "field": "fouls",
+      "season": "2016/17",
+      "missing_rows": 1
+     },
+     {
+      "field": "cards",
+      "season": "2016/17",
+      "missing_rows": 1
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "13 seasons; full-time 4,280/4,281 agree; half-time 3,964/3,964; dates differ in 0; 0 openfootball play-off matches left out (not league games); 42 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'awarded_result': 1}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2016/17",
+      "date": "2017-04-16",
+      "HomeTeam": "Bastia",
+      "AwayTeam": "Lyon",
+      "FTHG": "0.0",
+      "FTAG": "3.0",
+      "ft_home": "0",
+      "ft_away": "0",
+      "kind": "awarded_result"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "PASS",
+    "detail": "No aliases for this league.",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2020/21: closed 281, limited 99; 2021/22: limited 380",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 13,
+   "compared": 4281,
+   "ft_agree": 4280,
+   "playoff_excluded": 0,
+   "ht_compared": 3964,
+   "ht_agree": 3964,
+   "date_diff": 0,
+   "mismatch_kinds": {
+    "awarded_result": 1
+   },
+   "mismatch_by_season": {
+    "2016/17": 1
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2016/17",
+    "date": "2017-04-16",
+    "HomeTeam": "Bastia",
+    "AwayTeam": "Lyon",
+    "FTHG": "0.0",
+    "FTAG": "3.0",
+    "ft_home": "0",
+    "ft_away": "0",
+    "kind": "awarded_result"
+   }
+  ],
+  "n_matches": 11946
+ },
+ "N1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "10,141 records. Empty extra fields trimmed in 3574 rows. Short rows only missing betting-odds columns: {'2002/03': ['GB<2.5', 'GB>2.5']}. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): none.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "INFO",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: ['2019/20'].",
+    "examples": [
+     {
+      "season": "2019/20",
+      "teams": 18,
+      "matches": 232,
+      "games_per_team": [
+       25,
+       26
+      ],
+      "note": "2019/20 cancelled in March 2020"
+     }
+    ]
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1997/98\u20132026/27; shots: 2017/18\u20132026/27; corners: 2017/18\u20132026/27; fouls: 2017/18\u20132026/27; cards: 2017/18\u20132026/27; referee: not available; closing_odds: 2019/20\u20132026/27. 4 scattered missing values inside covered seasons (left missing, never imputed).",
+    "examples": [
+     {
+      "field": "half_time",
+      "season": "1997/98",
+      "missing_rows": 4
+     }
+    ]
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "9 seasons; full-time 2,435/2,436 agree; half-time 2,316/2,316; dates differ in 1; 0 openfootball play-off matches left out (not league games); 36 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'isolated': 1}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2023/24",
+      "date": "2023-10-01",
+      "HomeTeam": "Nijmegen",
+      "AwayTeam": "Vitesse",
+      "FTHG": "1.0",
+      "FTAG": "3.0",
+      "ft_home": "1",
+      "ft_away": "2",
+      "kind": "isolated"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "PASS",
+    "detail": "All rows carry this league's division code.",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "INFO",
+    "detail": "Rows renamed: {'Roda JC -> Roda': 578, 'Sparta -> Sparta Rotterdam': 476}",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2020/21: closed 235, limited 71; 2021/22: limited 306",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 9,
+   "compared": 2436,
+   "ft_agree": 2435,
+   "playoff_excluded": 0,
+   "ht_compared": 2316,
+   "ht_agree": 2316,
+   "date_diff": 1,
+   "mismatch_kinds": {
+    "isolated": 1
+   },
+   "mismatch_by_season": {
+    "2023/24": 1
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2023/24",
+    "date": "2023-10-01",
+    "HomeTeam": "Nijmegen",
+    "AwayTeam": "Vitesse",
+    "FTHG": "1.0",
+    "FTAG": "3.0",
+    "ft_home": "1",
+    "ft_away": "2",
+    "kind": "isolated"
+   }
+  ],
+  "n_matches": 10141
+ },
+ "P1": {
+  "checks": [
+   {
+    "id": "L-01",
+    "title": "Season files obtained",
+    "status": "PASS",
+    "detail": "34 seasons parsed (1993/94\u20132026/27); not published by the source before 1993/94.",
+    "examples": []
+   },
+   {
+    "id": "L-02",
+    "title": "No record discarded; no analysis column cut off or non-numeric",
+    "status": "INFO",
+    "detail": "9,362 records. Empty extra fields trimmed in 3547 rows. Short rows only missing betting-odds columns: none. Values sitting in unnamed columns (kept in _unnamed_fields; odds-like, analysis columns unaffected): {'2003/04': [181]}.",
+    "examples": []
+   },
+   {
+    "id": "L-03",
+    "title": "Dates parse and fall inside their season",
+    "status": "PASS",
+    "detail": "0 bad dates.",
+    "examples": []
+   },
+   {
+    "id": "L-04",
+    "title": "Completed seasons have a full fixture structure",
+    "status": "PASS",
+    "detail": "Unexpected: 0. Known curtailed/cancelled seasons: none.",
+    "examples": []
+   },
+   {
+    "id": "L-05",
+    "title": "No duplicate rows or self-matches",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-06",
+    "title": "Full-time result letter agrees with goals",
+    "status": "PASS",
+    "detail": "0 mismatches.",
+    "examples": []
+   },
+   {
+    "id": "L-07",
+    "title": "Half-time letter agrees with half-time goals; HT \u2264 FT",
+    "status": "PASS",
+    "detail": "0 rows.",
+    "examples": []
+   },
+   {
+    "id": "L-08",
+    "title": "Counts non-negative; shots on target \u2264 shots",
+    "status": "PASS",
+    "detail": "0 negative, 0 SOT > shots (kept; excluded from shot analyses only).",
+    "examples": []
+   },
+   {
+    "id": "L-09",
+    "title": "Field coverage by season (an analysis uses only seasons where its fields are \u226598% complete)",
+    "status": "INFO",
+    "detail": "half_time: 1998/99\u20132026/27; shots: 2017/18\u20132026/27; corners: 2017/18\u20132026/27; fouls: 2017/18\u20132026/27; cards: 2017/18\u20132026/27; referee: not available; closing_odds: 2019/20\u20132026/27.",
+    "examples": []
+   },
+   {
+    "id": "L-10",
+    "title": "Cross-check against openfootball (CC0)",
+    "status": "WARN",
+    "detail": "9 seasons; full-time 2,508/2,510 agree; half-time 2,337/2,337; dates differ in 0; 0 openfootball play-off matches left out (not league games); 36 team names mapped by fixture matching, 0 unmapped; 0 completed-season FD matches without an openfootball fixture. Disagreements by kind: {'isolated': 2}. Football-Data is kept as the source of truth (spot checks of disagreements found it correct); match-level lists on the site use only results both sources agree on.",
+    "examples": [
+     {
+      "season": "2025/26",
+      "date": "2026-05-16",
+      "HomeTeam": "Moreirense",
+      "AwayTeam": "AVS",
+      "FTHG": "0.0",
+      "FTAG": "0.0",
+      "ft_home": "0",
+      "ft_away": "1",
+      "kind": "isolated"
+     },
+     {
+      "season": "2025/26",
+      "date": "2026-05-16",
+      "HomeTeam": "Casa Pia",
+      "AwayTeam": "Rio Ave",
+      "FTHG": "1.0",
+      "FTAG": "1.0",
+      "ft_home": "2",
+      "ft_away": "1",
+      "kind": "isolated"
+     }
+    ]
+   },
+   {
+    "id": "L-13",
+    "title": "Every row belongs to this division (Div column)",
+    "status": "WARN",
+    "detail": "Files holding another division's data were set aside (not part of this league): {'1993/94': {'SP1': 380}}",
+    "examples": []
+   },
+   {
+    "id": "L-12",
+    "title": "Same club under two Football-Data spellings merged (footy/corrections.TEAM_ALIASES)",
+    "status": "INFO",
+    "detail": "Rows renamed: {'Campomaior -> Campomaiorense': 34, 'Desp. Chaves -> Chaves': 136, 'Madeira -> Uniao Madeira': 34}",
+    "examples": []
+   },
+   {
+    "id": "L-11",
+    "title": "Crowd periods applied (researched windows)",
+    "status": "INFO",
+    "detail": "2019/20: closed 90; 2020/21: closed 295, limited 11; 2021/22: limited 306",
+    "examples": []
+   }
+  ],
+  "coverage": {
+   "half_time": [
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "shots": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "corners": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "fouls": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "cards": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "referee": [],
+   "closing_odds": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  "cross_source": {
+   "of_seasons": 9,
+   "compared": 2510,
+   "ft_agree": 2508,
+   "playoff_excluded": 0,
+   "ht_compared": 2337,
+   "ht_agree": 2337,
+   "date_diff": 0,
+   "mismatch_kinds": {
+    "isolated": 2
+   },
+   "mismatch_by_season": {
+    "2025/26": 2
+   }
+  },
+  "mismatches": [
+   {
+    "season": "2025/26",
+    "date": "2026-05-16",
+    "HomeTeam": "Moreirense",
+    "AwayTeam": "AVS",
+    "FTHG": "0.0",
+    "FTAG": "0.0",
+    "ft_home": "0",
+    "ft_away": "1",
+    "kind": "isolated"
+   },
+   {
+    "season": "2025/26",
+    "date": "2026-05-16",
+    "HomeTeam": "Casa Pia",
+    "AwayTeam": "Rio Ave",
+    "FTHG": "1.0",
+    "FTAG": "1.0",
+    "ft_home": "2",
+    "ft_away": "1",
+    "kind": "isolated"
+   }
+  ],
+  "n_matches": 9362
+ }
+}

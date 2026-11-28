@@ -1,0 +1,1422 @@
+{
+  "generated_utc": "2026-10-29 16:56 UTC",
+  "summary": {
+    "PASS": 20,
+    "INFO": 7,
+    "WARN": 2,
+    "FAIL": 1
+  },
+  "checks": [
+    {
+      "id": "FD-01",
+      "title": "Every season file obtained and parsed",
+      "status": "PASS",
+      "detail": "34/34 season files parsed.",
+      "examples": []
+    },
+    {
+      "id": "FD-02",
+      "title": "No record discarded (records + blank lines = data lines)",
+      "status": "PASS",
+      "detail": "12784 records from 13481 data lines; 697 fully blank lines (all commas, no values) were not counted as matches.",
+      "examples": []
+    },
+    {
+      "id": "FD-03",
+      "title": "Rows with fields beyond / outside the named header",
+      "status": "INFO",
+      "detail": "Rows whose unnamed fields were all empty (trimmed safely, nothing lost): {'1993/94': 462, '1994/95': 462, '1995/96': 380, '1996/97': 380, '1997/98': 380, '1998/99': 380, '1999/00': 380, '2002/03': 380, '2003/04': 45, '2004/05': 45}. Rows with non-empty unnamed fields (kept in `_unnamed_fields`): 0 seasons.",
+      "examples": []
+    },
+    {
+      "id": "FD-04",
+      "title": "Short rows: no named column cut off",
+      "status": "INFO",
+      "detail": "Rows missing a named column: 0. Rows missing only unnamed trailing columns (nothing lost): {'1993/94': 79, '1994/95': 79}.",
+      "examples": []
+    },
+    {
+      "id": "FD-05",
+      "title": "File encodings detected and decoded",
+      "status": "INFO",
+      "detail": "utf-8 (29 files); latin-1 (1 files): ['2004/05']; utf-8-sig (4 files): ['2021/22', '2024/25', '2025/26', '2026/27']; utf-8 = all other seasons.",
+      "examples": []
+    },
+    {
+      "id": "FD-06",
+      "title": "Text values with non-breaking or repeated spaces normalised",
+      "status": "INFO",
+      "detail": "9 values normalised (shown in examples).",
+      "examples": [
+        {
+          "season": "2004/05",
+          "line": 337,
+          "column": "Referee",
+          "raw": "'\\xa0U Rennie'"
+        },
+        {
+          "season": "2004/05",
+          "line": 338,
+          "column": "Referee",
+          "raw": "'\\xa0C Foy'"
+        },
+        {
+          "season": "2004/05",
+          "line": 339,
+          "column": "Referee",
+          "raw": "'\\xa0A Wiley'"
+        },
+        {
+          "season": "2004/05",
+          "line": 340,
+          "column": "Referee",
+          "raw": "'\\xa0D Gallagher'"
+        },
+        {
+          "season": "2004/05",
+          "line": 341,
+          "column": "Referee",
+          "raw": "\"\\xa0A D'Urso\""
+        },
+        {
+          "season": "2004/05",
+          "line": 342,
+          "column": "Referee",
+          "raw": "'\\xa0H Webb'"
+        },
+        {
+          "season": "2004/05",
+          "line": 343,
+          "column": "Referee",
+          "raw": "'\\xa0M Atkinson'"
+        },
+        {
+          "season": "2004/05",
+          "line": 344,
+          "column": "Referee",
+          "raw": "'\\xa0N Barry'"
+        },
+        {
+          "season": "2004/05",
+          "line": 345,
+          "column": "Referee",
+          "raw": "'\\xa0S Dunn'"
+        }
+      ]
+    },
+    {
+      "id": "FD-07",
+      "title": "Required columns present (core 1993+, half-time 1995+, stats 2000+)",
+      "status": "PASS",
+      "detail": "0 seasons missing a required column. Duplicate header names: none.",
+      "examples": []
+    },
+    {
+      "id": "FD-08",
+      "title": "Dates parse and fall inside their season (1 Aug \u2013 31 Jul)",
+      "status": "PASS",
+      "detail": "0 unparseable, 0 outside season window. dd/mm/yyyy seasons: ['2002/03', '2015/16', '2017/18', '2018/19', '2019/20', '2020/21', '2021/22', '2022/23', '2023/24', '2024/25', '2025/26', '2026/27']; all others dd/mm/yy; seasons mixing both: none. Each date is parsed by its own pattern.",
+      "examples": []
+    },
+    {
+      "id": "FD-09",
+      "title": "Numeric columns contain only numbers",
+      "status": "PASS",
+      "detail": "0 non-numeric values.",
+      "examples": []
+    },
+    {
+      "id": "FD-10",
+      "title": "Match count per season (462 for 22-team seasons, otherwise 380)",
+      "status": "PASS",
+      "detail": "33 complete seasons checked; current season 2026/27 has 80/380 played (partial by design).",
+      "examples": []
+    },
+    {
+      "id": "FD-11",
+      "title": "Complete seasons: right number of teams, each plays n-1 home and n-1 away",
+      "status": "PASS",
+      "detail": "0 seasons unbalanced.",
+      "examples": []
+    },
+    {
+      "id": "FD-12",
+      "title": "No duplicate fixtures, self-matches or wrong division codes",
+      "status": "PASS",
+      "detail": "0 duplicate-fixture rows, 0 self-matches, 0 rows not marked E0.",
+      "examples": []
+    },
+    {
+      "id": "FD-13",
+      "title": "FTR matches full-time goals",
+      "status": "PASS",
+      "detail": "0 mismatches.",
+      "examples": []
+    },
+    {
+      "id": "FD-14",
+      "title": "HTR matches half-time goals (1995/96+)",
+      "status": "PASS",
+      "detail": "0 mismatches.",
+      "examples": []
+    },
+    {
+      "id": "FD-15",
+      "title": "Half-time goals \u2264 full-time goals",
+      "status": "PASS",
+      "detail": "0 violations.",
+      "examples": []
+    },
+    {
+      "id": "FD-16",
+      "title": "Counts non-negative; shots on target \u2264 shots",
+      "status": "FAIL",
+      "detail": "0 rows with negative counts, 3 rows with SOT > shots.",
+      "examples": [
+        {
+          "season": "2000/01",
+          "source_line": "82",
+          "date_raw": "14/10/00",
+          "HomeTeam": "Coventry",
+          "AwayTeam": "Tottenham",
+          "HS": "0",
+          "HST": "5",
+          "AS": "4",
+          "AST": "5"
+        },
+        {
+          "season": "2000/01",
+          "source_line": "319",
+          "date_raw": "13/04/01",
+          "HomeTeam": "Bradford",
+          "AwayTeam": "Charlton",
+          "HS": "4",
+          "HST": "8",
+          "AS": "3",
+          "AST": "8"
+        },
+        {
+          "season": "2021/22",
+          "source_line": "10",
+          "date_raw": "15/08/2021",
+          "HomeTeam": "Newcastle",
+          "AwayTeam": "West Ham",
+          "HS": "17",
+          "HST": "3",
+          "AS": "8",
+          "AST": "9"
+        }
+      ]
+    },
+    {
+      "id": "FD-17",
+      "title": "No missing values in required columns",
+      "status": "PASS",
+      "detail": "0 missing values across 0 season/column pairs. Not imputed.",
+      "examples": []
+    },
+    {
+      "id": "FD-18",
+      "title": "Team names are in the canonical list",
+      "status": "PASS",
+      "detail": "51 distinct names; unknown: none.",
+      "examples": []
+    },
+    {
+      "id": "FD-19",
+      "title": "Optional columns available (not required)",
+      "status": "INFO",
+      "detail": "Time: 2019/20 \u2192 2026/27 (8 seasons); HxG: 2026/27 \u2192 2026/27 (1 seasons); AxG: 2026/27 \u2192 2026/27 (1 seasons); B365H: 2002/03 \u2192 2026/27 (25 seasons); B365D: 2002/03 \u2192 2026/27 (25 seasons); B365A: 2002/03 \u2192 2026/27 (25 seasons); BbAvH: 2005/06 \u2192 2018/19 (14 seasons); BbAvD: 2005/06 \u2192 2018/19 (14 seasons); BbAvA: 2005/06 \u2192 2018/19 (14 seasons); AvgH: 2019/20 \u2192 2026/27 (8 seasons); AvgD: 2019/20 \u2192 2026/27 (8 seasons); AvgA: 2019/20 \u2192 2026/27 (8 seasons); AvgCH: 2019/20 \u2192 2026/27 (8 seasons); AvgCD: 2019/20 \u2192 2026/27 (8 seasons); AvgCA: 2019/20 \u2192 2026/27 (8 seasons)",
+      "examples": []
+    },
+    {
+      "id": "OF-01",
+      "title": "Every openfootball season obtained, 380 fixtures each",
+      "status": "PASS",
+      "detail": "17/17 files parsed.",
+      "examples": []
+    },
+    {
+      "id": "OF-02",
+      "title": "Score representations normalised",
+      "status": "INFO",
+      "detail": "Formats: {'dict_ft_ht': 5717, 'dict_ft_only': 381, 'unplayed': 330, 'bare_list': 32}. Bare-list scores by season: {'2025/26': 27, '2026/27': 5}; values seen: ['0-0'].",
+      "examples": []
+    },
+    {
+      "id": "OF-03",
+      "title": "Every openfootball team name maps to a canonical name",
+      "status": "PASS",
+      "detail": "56 raw home names seen; unmapped: none.",
+      "examples": []
+    },
+    {
+      "id": "OF-04",
+      "title": "No duplicate fixtures in openfootball",
+      "status": "PASS",
+      "detail": "0 duplicate rows.",
+      "examples": []
+    },
+    {
+      "id": "OF-05",
+      "title": "openfootball dates parse and fall inside their season",
+      "status": "WARN",
+      "detail": "66 fixtures dated outside their season window, by season: {'2019/20': 66}.",
+      "examples": [
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Newcastle",
+          "date_raw": "2019-07-01"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Norwich",
+          "date_raw": "2019-07-01"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Leicester",
+          "date_raw": "2019-07-01"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Chelsea",
+          "date_raw": "2019-07-01"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Liverpool",
+          "date_raw": "2019-07-02"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Tottenham",
+          "date_raw": "2019-07-02"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "Brighton",
+          "date_raw": "2019-07-04"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Crystal Palace",
+          "date_raw": "2019-07-04"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "Bournemouth",
+          "date_raw": "2019-07-04"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Arsenal",
+          "date_raw": "2019-07-04"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Watford",
+          "date_raw": "2019-07-04"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "West Ham",
+          "date_raw": "2019-07-05"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Aston Villa",
+          "date_raw": "2019-07-05"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Man City",
+          "date_raw": "2019-07-05"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Sheffield United",
+          "date_raw": "2019-07-05"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Everton",
+          "date_raw": "2019-07-06"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Norwich",
+          "date_raw": "2019-07-07"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Leicester",
+          "date_raw": "2019-07-07"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Chelsea",
+          "date_raw": "2019-07-07"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Newcastle",
+          "date_raw": "2019-07-08"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Wolves",
+          "date_raw": "2019-07-08"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Burnley",
+          "date_raw": "2019-07-08"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Liverpool",
+          "date_raw": "2019-07-08"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Southampton",
+          "date_raw": "2019-07-09"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Man United",
+          "date_raw": "2019-07-09"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Tottenham",
+          "date_raw": "2019-07-09"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Newcastle",
+          "date_raw": "2019-07-11"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Burnley",
+          "date_raw": "2019-07-11"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Chelsea",
+          "date_raw": "2019-07-11"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Man City",
+          "date_raw": "2019-07-11"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "West Ham",
+          "date_raw": "2019-07-11"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Everton",
+          "date_raw": "2019-07-12"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Crystal Palace",
+          "date_raw": "2019-07-12"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Arsenal",
+          "date_raw": "2019-07-12"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Leicester",
+          "date_raw": "2019-07-12"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "Southampton",
+          "date_raw": "2019-07-13"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Norwich",
+          "date_raw": "2019-07-14"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Bournemouth",
+          "date_raw": "2019-07-15"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "Tottenham",
+          "date_raw": "2019-07-15"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Liverpool",
+          "date_raw": "2019-07-15"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Wolves",
+          "date_raw": "2019-07-15"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Aston Villa",
+          "date_raw": "2019-07-16"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Sheffield United",
+          "date_raw": "2019-07-16"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Man United",
+          "date_raw": "2019-07-16"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Brighton",
+          "date_raw": "2019-07-16"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Watford",
+          "date_raw": "2019-07-17"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "Burnley",
+          "date_raw": "2019-07-18"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Leicester",
+          "date_raw": "2019-07-19"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Southampton",
+          "date_raw": "2019-07-19"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Newcastle",
+          "date_raw": "2019-07-20"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Everton",
+          "date_raw": "2019-07-20"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Crystal Palace",
+          "date_raw": "2019-07-20"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Arsenal",
+          "date_raw": "2019-07-21"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Man City",
+          "date_raw": "2019-07-21"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "West Ham",
+          "date_raw": "2019-07-22"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Chelsea",
+          "date_raw": "2019-07-22"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Watford",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Brighton",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Wolves",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Tottenham",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Bournemouth",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Man United",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Norwich",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "Liverpool",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Sheffield United",
+          "date_raw": "2019-07-26"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Aston Villa",
+          "date_raw": "2019-07-26"
+        }
+      ]
+    },
+    {
+      "id": "XS-01",
+      "title": "Fixture coverage: every FD match found in openfootball",
+      "status": "PASS",
+      "detail": "Seasons 2010/11\u20132026/27. Categories: {'FT_AGREE': 6130, 'OF_FUTURE_FIXTURE': 300, 'OF_RESULT_PENDING': 30}.",
+      "examples": []
+    },
+    {
+      "id": "XS-02",
+      "title": "Full-time scores agree",
+      "status": "PASS",
+      "detail": "6130/6130 played matches agree (100.00%).",
+      "examples": []
+    },
+    {
+      "id": "XS-03",
+      "title": "Half-time scores agree (where both sources have one)",
+      "status": "PASS",
+      "detail": "5717/5717 agree. 413 played matches have no openfootball half-time score.",
+      "examples": []
+    },
+    {
+      "id": "XS-04",
+      "title": "openfootball bare-list scores correspond to FD 0-0 results",
+      "status": "PASS",
+      "detail": "32 bare-list matches compared; 0 are not 0-0 in FD.",
+      "examples": []
+    },
+    {
+      "id": "XS-05",
+      "title": "Match dates agree",
+      "status": "WARN",
+      "detail": "66/6130 played matches have different dates (day differences seen: [-366]; seasons: {'2019/20': 66}). In 66 of them the openfootball date falls outside the season, in 0 the FD date does. FD dates are used; scores are unaffected.",
+      "examples": [
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Leicester",
+          "fd_date": "2020-07-07",
+          "of_date": "2019-07-07",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Liverpool",
+          "fd_date": "2020-07-15",
+          "of_date": "2019-07-15",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Norwich",
+          "fd_date": "2020-07-01",
+          "of_date": "2019-07-01",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Arsenal",
+          "away": "Watford",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Arsenal",
+          "fd_date": "2020-07-21",
+          "of_date": "2019-07-21",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Crystal Palace",
+          "fd_date": "2020-07-12",
+          "of_date": "2019-07-12",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Aston Villa",
+          "away": "Man United",
+          "fd_date": "2020-07-09",
+          "of_date": "2019-07-09",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Leicester",
+          "fd_date": "2020-07-12",
+          "of_date": "2019-07-12",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Newcastle",
+          "fd_date": "2020-07-01",
+          "of_date": "2019-07-01",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Southampton",
+          "fd_date": "2020-07-19",
+          "of_date": "2019-07-19",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Bournemouth",
+          "away": "Tottenham",
+          "fd_date": "2020-07-09",
+          "of_date": "2019-07-09",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Liverpool",
+          "fd_date": "2020-07-08",
+          "of_date": "2019-07-08",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Man City",
+          "fd_date": "2020-07-11",
+          "of_date": "2019-07-11",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Brighton",
+          "away": "Newcastle",
+          "fd_date": "2020-07-20",
+          "of_date": "2019-07-20",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Brighton",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Sheffield United",
+          "fd_date": "2020-07-05",
+          "of_date": "2019-07-05",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Burnley",
+          "away": "Wolves",
+          "fd_date": "2020-07-15",
+          "of_date": "2019-07-15",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Norwich",
+          "fd_date": "2020-07-14",
+          "of_date": "2019-07-14",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Watford",
+          "fd_date": "2020-07-04",
+          "of_date": "2019-07-04",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Chelsea",
+          "away": "Wolves",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Chelsea",
+          "fd_date": "2020-07-07",
+          "of_date": "2019-07-07",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Man United",
+          "fd_date": "2020-07-16",
+          "of_date": "2019-07-16",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Crystal Palace",
+          "away": "Tottenham",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Aston Villa",
+          "fd_date": "2020-07-16",
+          "of_date": "2019-07-16",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Bournemouth",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Leicester",
+          "fd_date": "2020-07-01",
+          "of_date": "2019-07-01",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Everton",
+          "away": "Southampton",
+          "fd_date": "2020-07-09",
+          "of_date": "2019-07-09",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Crystal Palace",
+          "fd_date": "2020-07-04",
+          "of_date": "2019-07-04",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Man United",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Leicester",
+          "away": "Sheffield United",
+          "fd_date": "2020-07-16",
+          "of_date": "2019-07-16",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Aston Villa",
+          "fd_date": "2020-07-05",
+          "of_date": "2019-07-05",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Burnley",
+          "fd_date": "2020-07-11",
+          "of_date": "2019-07-11",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Liverpool",
+          "away": "Chelsea",
+          "fd_date": "2020-07-22",
+          "of_date": "2019-07-22",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Bournemouth",
+          "fd_date": "2020-07-15",
+          "of_date": "2019-07-15",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Liverpool",
+          "fd_date": "2020-07-02",
+          "of_date": "2019-07-02",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Newcastle",
+          "fd_date": "2020-07-08",
+          "of_date": "2019-07-08",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man City",
+          "away": "Norwich",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "Bournemouth",
+          "fd_date": "2020-07-04",
+          "of_date": "2019-07-04",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "Southampton",
+          "fd_date": "2020-07-13",
+          "of_date": "2019-07-13",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Man United",
+          "away": "West Ham",
+          "fd_date": "2020-07-22",
+          "of_date": "2019-07-22",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "Liverpool",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "Tottenham",
+          "fd_date": "2020-07-15",
+          "of_date": "2019-07-15",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Newcastle",
+          "away": "West Ham",
+          "fd_date": "2020-07-05",
+          "of_date": "2019-07-05",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "Brighton",
+          "fd_date": "2020-07-04",
+          "of_date": "2019-07-04",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "Burnley",
+          "fd_date": "2020-07-18",
+          "of_date": "2019-07-18",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Norwich",
+          "away": "West Ham",
+          "fd_date": "2020-07-11",
+          "of_date": "2019-07-11",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Chelsea",
+          "fd_date": "2020-07-11",
+          "of_date": "2019-07-11",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Everton",
+          "fd_date": "2020-07-20",
+          "of_date": "2019-07-20",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Tottenham",
+          "fd_date": "2020-07-02",
+          "of_date": "2019-07-02",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Sheffield United",
+          "away": "Wolves",
+          "fd_date": "2020-07-08",
+          "of_date": "2019-07-08",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Brighton",
+          "fd_date": "2020-07-16",
+          "of_date": "2019-07-16",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Man City",
+          "fd_date": "2020-07-05",
+          "of_date": "2019-07-05",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Southampton",
+          "away": "Sheffield United",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Arsenal",
+          "fd_date": "2020-07-12",
+          "of_date": "2019-07-12",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Everton",
+          "fd_date": "2020-07-06",
+          "of_date": "2019-07-06",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Tottenham",
+          "away": "Leicester",
+          "fd_date": "2020-07-19",
+          "of_date": "2019-07-19",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Man City",
+          "fd_date": "2020-07-21",
+          "of_date": "2019-07-21",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Newcastle",
+          "fd_date": "2020-07-11",
+          "of_date": "2019-07-11",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Watford",
+          "away": "Norwich",
+          "fd_date": "2020-07-07",
+          "of_date": "2019-07-07",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Aston Villa",
+          "fd_date": "2020-07-26",
+          "of_date": "2019-07-26",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Burnley",
+          "fd_date": "2020-07-08",
+          "of_date": "2019-07-08",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Chelsea",
+          "fd_date": "2020-07-01",
+          "of_date": "2019-07-01",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "West Ham",
+          "away": "Watford",
+          "fd_date": "2020-07-17",
+          "of_date": "2019-07-17",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Arsenal",
+          "fd_date": "2020-07-04",
+          "of_date": "2019-07-04",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Crystal Palace",
+          "fd_date": "2020-07-20",
+          "of_date": "2019-07-20",
+          "date_diff_days": "-366.0"
+        },
+        {
+          "season": "2019/20",
+          "home": "Wolves",
+          "away": "Everton",
+          "fd_date": "2020-07-12",
+          "of_date": "2019-07-12",
+          "date_diff_days": "-366.0"
+        }
+      ]
+    },
+    {
+      "id": "XS-06",
+      "title": "Matches with an FD result but no openfootball score yet",
+      "status": "INFO",
+      "detail": "30 matches. By season: {'2026/27': 30}. Expected if openfootball updates later than Football-Data; anything outside the current season would need checking.",
+      "examples": [
+        {
+          "season": "2026/27",
+          "home": "Arsenal",
+          "away": "Everton",
+          "fd_date": "2026-10-24"
+        },
+        {
+          "season": "2026/27",
+          "home": "Arsenal",
+          "away": "Leeds",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Aston Villa",
+          "away": "Brentford",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Aston Villa",
+          "away": "Man City",
+          "fd_date": "2026-10-24"
+        },
+        {
+          "season": "2026/27",
+          "home": "Bournemouth",
+          "away": "Sunderland",
+          "fd_date": "2026-10-18"
+        },
+        {
+          "season": "2026/27",
+          "home": "Brentford",
+          "away": "Liverpool",
+          "fd_date": "2026-10-17"
+        },
+        {
+          "season": "2026/27",
+          "home": "Brighton",
+          "away": "Crystal Palace",
+          "fd_date": "2026-10-18"
+        },
+        {
+          "season": "2026/27",
+          "home": "Chelsea",
+          "away": "Bournemouth",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Chelsea",
+          "away": "Tottenham",
+          "fd_date": "2026-10-24"
+        },
+        {
+          "season": "2026/27",
+          "home": "Coventry",
+          "away": "Fulham",
+          "fd_date": "2026-10-24"
+        },
+        {
+          "season": "2026/27",
+          "home": "Coventry",
+          "away": "Newcastle",
+          "fd_date": "2026-10-12"
+        },
+        {
+          "season": "2026/27",
+          "home": "Crystal Palace",
+          "away": "Newcastle",
+          "fd_date": "2026-10-25"
+        },
+        {
+          "season": "2026/27",
+          "home": "Crystal Palace",
+          "away": "Nott'm Forest",
+          "fd_date": "2026-10-11"
+        },
+        {
+          "season": "2026/27",
+          "home": "Everton",
+          "away": "Chelsea",
+          "fd_date": "2026-10-17"
+        },
+        {
+          "season": "2026/27",
+          "home": "Fulham",
+          "away": "Hull",
+          "fd_date": "2026-10-17"
+        },
+        {
+          "season": "2026/27",
+          "home": "Hull",
+          "away": "Brentford",
+          "fd_date": "2026-10-25"
+        },
+        {
+          "season": "2026/27",
+          "home": "Hull",
+          "away": "Everton",
+          "fd_date": "2026-10-11"
+        },
+        {
+          "season": "2026/27",
+          "home": "Ipswich",
+          "away": "Fulham",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Ipswich",
+          "away": "Nott'm Forest",
+          "fd_date": "2026-10-23"
+        },
+        {
+          "season": "2026/27",
+          "home": "Leeds",
+          "away": "Man United",
+          "fd_date": "2026-10-18"
+        },
+        {
+          "season": "2026/27",
+          "home": "Liverpool",
+          "away": "Brighton",
+          "fd_date": "2026-10-25"
+        },
+        {
+          "season": "2026/27",
+          "home": "Liverpool",
+          "away": "Man City",
+          "fd_date": "2026-10-11"
+        },
+        {
+          "season": "2026/27",
+          "home": "Man City",
+          "away": "Ipswich",
+          "fd_date": "2026-10-17"
+        },
+        {
+          "season": "2026/27",
+          "home": "Man United",
+          "away": "Bournemouth",
+          "fd_date": "2026-10-25"
+        },
+        {
+          "season": "2026/27",
+          "home": "Man United",
+          "away": "Tottenham",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Newcastle",
+          "away": "Aston Villa",
+          "fd_date": "2026-10-17"
+        },
+        {
+          "season": "2026/27",
+          "home": "Nott'm Forest",
+          "away": "Arsenal",
+          "fd_date": "2026-10-18"
+        },
+        {
+          "season": "2026/27",
+          "home": "Sunderland",
+          "away": "Brighton",
+          "fd_date": "2026-10-10"
+        },
+        {
+          "season": "2026/27",
+          "home": "Sunderland",
+          "away": "Leeds",
+          "fd_date": "2026-10-25"
+        },
+        {
+          "season": "2026/27",
+          "home": "Tottenham",
+          "away": "Coventry",
+          "fd_date": "2026-10-19"
+        }
+      ]
+    }
+  ],
+  "football_data_page": {
+    "page": "https://www.football-data.co.uk/englandm.php",
+    "checked_at_utc": "2026-10-29T16:56:17Z",
+    "last_updated_text": "29/10/26"
+  }
+}

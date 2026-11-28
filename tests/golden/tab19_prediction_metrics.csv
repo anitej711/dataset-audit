@@ -1,0 +1,5 @@
+model,log_loss,rps,brier,accuracy
+Base rates,1.0728,0.2344,0.6496,0.4342
+Elo only,0.9892,0.2047,0.589,0.5289
+Elo + form,0.987,0.2037,0.5872,0.5289
+Market (closing odds),0.9639,0.1968,0.5717,0.5496
